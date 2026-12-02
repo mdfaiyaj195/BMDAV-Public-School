@@ -66,11 +66,31 @@
                         </a>
                     </li>
                     <li class="nav-item"><a href="{% url 'about-school' %}" class="nav-link">About the School</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" id="leadershipMessagesMenu"
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Messages
+                        </a>
+                        <ul class="dropdown-menu school-about-menu" aria-labelledby="leadershipMessagesMenu">
+                            <li><a class="dropdown-item" href="{% url 'chairman-message' %}">Chairman</a></li>
+                            <li><a class="dropdown-item" href="{% url 'director-message' %}">Director</a></li>
+                            <li><a class="dropdown-item" href="{% url 'principal-message' %}">Principal</a></li>
+                        </ul>
+                    </li>
                     <li class="nav-item"><a href="{% url 'academics' %}" class="nav-link">Academics</a></li>
                     <li class="nav-item"><a href="{% url 'admissions' %}" class="nav-link">Admissions</a></li>
                     <li class="nav-item"><a href="{% url 'facilities' %}" class="nav-link">Infrastructure &amp; Facilities</a></li>
                     <li class="nav-item"><a href="{% url 'student-life' %}" class="nav-link">Student Life</a></li>
-                    <li class="nav-item"><a href="{% url 'media-gallery' %}" class="nav-link">Media &amp; Gallery</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="{% url 'media-gallery' %}" class="nav-link dropdown-toggle"
+                           id="mediaGalleryMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Gallery
+                        </a>
+                        <ul class="dropdown-menu school-about-menu" aria-labelledby="mediaGalleryMenu">
+                            <li><a class="dropdown-item" href="{% url 'photo-media-gallery' %}">Photo Gallery</a></li>
+                            <li><a class="dropdown-item" href="{% url 'video-media-gallery' %}">Video Gallery</a></li>
+                        </ul>
+                    </li>
                     <li class="nav-item"><a href="{% url 'information-centre' %}" class="nav-link">Information Centre</a></li>
                     <li class="nav-item"><a href="{% url 'public-disclosure' %}" class="nav-link">Mandatory Public Disclosure</a></li>
                     <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link">Contact Us</a></li>
@@ -91,7 +111,7 @@
     <div class="modal-dialog modal-dialog-centered modal-xl">
         <div class="modal-content login-modal">
             <!-- Close Button -->
-            <button type="button" class="btn-close login-close" data-bs-dismiss="modal"></button>
+            <button type="button" class="btn-close login-close" data-bs-dismiss="modal"><i class="fa-solid fa-xmark"></i></button>
 
             <div class="row g-0">
                 <!-- ================= LEFT SIDE ================= -->
@@ -232,7 +252,7 @@
 
                         <div class="m-4">
 
-                            <label>Enter OTP</label>
+                            <label>Enter OTP: {{ show_otp }}</label>
 
                             <div class="input-box">
 
@@ -319,3 +339,56 @@
         </div>
     </div>
 </div>
+
+
+<!-- School Welcome Popup -->
+{% if welcome_popup and welcome_popup.status %}
+<div class="school-welcome-overlay" id="schoolWelcomePopup">
+    <div class="school-welcome-modal">
+
+        <button class="school-popup-close" id="schoolPopupClose">&times;</button>
+
+        <!-- Header -->
+        <div class="school-popup-header">
+            <div class="school-popup-logo">
+                {% if logo and logo.logo %}
+                    <img src="{{ logo.logo.url }}"
+                         alt="{{ brand.brand_name|default:'School logo' }}">
+                {% else %}
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                {% endif %}
+
+            </div>
+
+            <div class="school-popup-brand">
+                <h2>B.M. DAV Public School</h2>
+            </div>
+        </div>
+
+        <!-- Image -->
+        <div class="school-popup-image">
+            {% if welcome_popup.image %}
+            <img src="{{ welcome_popup.image.url }}"
+                 alt="{{ welcome_popup.heading }}">
+            {% endif %}
+        </div>
+
+        <!-- Content -->
+        <div class="school-popup-content">
+            <span class="school-popup-tag">{{ welcome_popup.welcome_tag }}</span>
+
+            <h3>{{ welcome_popup.heading }}</h3>
+
+            <p>
+                {{ welcome_popup.description }}
+            </p>
+
+            <a href="{% url 'student-enquiry' %}" class="school-popup-btn" id="schoolPopupExplore">
+                Online Enquiry
+                <span>&rarr;</span>
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endif %}

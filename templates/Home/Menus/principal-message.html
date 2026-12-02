@@ -1,0 +1,45 @@
+{% extends 'Home/Base.html' %}
+{% load static %}
+
+{% block title %}Principal's Message | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/leadership-messages.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="leadership-page leadership-principal">
+    <div class="leadership-container">
+
+        <section class="leadership-message-layout">
+            <article class="leadership-content-card">
+                <span class="leadership-eyebrow"><i class="fa-solid fa-compass"></i> A MESSAGE FROM OUR {{ role_title|upper }}</span>
+                <h1>Purposeful learning. Meaningful progress.</h1>
+                <div class="leadership-accent-rule"></div>
+                {% if message %}
+                <div class="leadership-message-copy">{{ message.message|linebreaksbr }}</div>
+                <div class="leadership-signature">
+                    <strong>{{ message.name }}</strong>
+                    <span>{{ role_title }}</span>
+                </div>
+                {% else %}
+                <p class="leadership-empty">The {{ role_title }}'s message will be shared here soon.</p>
+                {% endif %}
+            </article>
+            <aside class="leadership-profile">
+                {% if message and message.image %}
+                <img src="{{ message.image.url }}" alt="{{ message.name }}">
+                {% else %}
+                <div class="leadership-placeholder"><i class="fa-solid fa-user-tie"></i></div>
+                {% endif %}
+                <div class="leadership-profile-label">
+                    <span>LEADERSHIP MESSAGE</span>
+                    <strong>{% if message %}{{ message.name }}{% else %}{{ role_title }}{% endif %}</strong>
+                </div>
+                <span class="leadership-profile-index">{{ role_index }}</span>
+            </aside>
+        </section>
+    </div>
+</main>
+{% endblock %}

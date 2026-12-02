@@ -1,68 +1,323 @@
+
 {% extends 'Home/Base.html' %}
 {% load static %}
+
 {% block title %}Student Life | B.M. DAV Public School{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'css/section-pages.css' %}">{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/student-life.css' %}">
+{% endblock %}
+
 {% block content %}
-<main class="information-page">
-    <div class="information-container">
-        <nav class="information-breadcrumb" aria-label="Breadcrumb"><a href="{% url 'index' %}">Home</a><i class="fa-solid fa-chevron-right"></i><span>Student Life</span></nav>
-        <section class="information-hero">
-            <div class="information-hero-content">
-                <span class="information-eyebrow">GROWING TOGETHER</span>
-                <h1>Student Life</h1>
-                <p>School life is enriched by friendship, creativity, teamwork and opportunities to discover new interests.</p>
-                <div class="information-hero-meta"><span><i class="fa-solid fa-people-group"></i>Belonging</span><span><i class="fa-solid fa-star"></i>Participation</span></div>
-            </div>
-            <div class="information-hero-mark" aria-hidden="true">S</div>
-        </section>
-        <section class="information-overview" id="student-life-overview">
-            <span class="information-kicker">BEYOND THE CLASSROOM</span>
-            <h2>Every student has room to shine</h2>
-            <p>Students learn to collaborate, express themselves and take on new challenges through a broad range of school experiences. These shared moments help build confidence, resilience and a strong sense of community.</p>
-            <a class="topic-back-link" href="{% url 'index' %}"><i class="fa-solid fa-arrow-left"></i>Return to Home</a>
-        </section>
 
-        <section class="information-static-section" id="sports-and-games">
-            <span class="information-kicker">TEAMWORK AND FITNESS</span>
-            <h2>Sports and Games</h2>
-            <p>Sports and games give students opportunities to stay active, develop coordination and practise teamwork. Participation also encourages perseverance, discipline and respect for others.</p>
-        </section>
+<main class="student-life-page">
 
-        <section class="information-static-section" id="cultural-activities">
-            <span class="information-kicker">CREATIVITY AND EXPRESSION</span>
-            <h2>Cultural Activities</h2>
-            <p>Cultural activities let students explore their interests, express ideas and appreciate different forms of art and culture. Taking part helps build confidence, creativity and a sense of belonging.</p>
-        </section>
+    <!-- INTRODUCTION -->
+    <section class="student-life-intro"
+             id="student-life-overview">
 
-        <section class="information-static-section" id="annual-functions">
-            <span class="information-kicker">SHARED CELEBRATIONS</span>
-            <h2>Annual Functions</h2>
-            <p>Annual functions bring the school community together and give students a platform to share their learning and talents. Preparing for and participating in school events helps students practise collaboration and presentation skills.</p>
-        </section>
+        <div class="student-life-intro-heading">
+            <span class="student-life-section-label">
+                GROWING TOGETHER
+            </span>
 
-        <section class="information-static-section" id="clubs-competitions">
-            <span class="information-kicker">EXPLORE YOUR INTERESTS</span>
-            <h2>Clubs and Competitions</h2>
-            <p>Clubs and competitions encourage students to explore areas of interest, set goals and learn from one another. They provide opportunities to practise new skills and take part in friendly, constructive challenges.</p>
-        </section>
+            <h2>
+                Every student has
+                <span>room to shine.</span>
+            </h2>
 
-        <section class="information-static-section" id="student-achievements">
-            <span class="information-kicker">EFFORT AND PROGRESS</span>
-            <h2>Student Achievements</h2>
-            <p>We value students' efforts, progress and contributions in academic, creative, sporting and community activities. Recognising achievements encourages learners to keep developing their abilities and supporting one another.</p>
-        </section>
+            <div class="student-life-gold-line"></div>
+        </div>
 
-        <section class="information-static-section" id="festivals-celebrations">
-            <span class="information-kicker">TOGETHER AS A COMMUNITY</span>
-            <h2>Festivals and Celebrations</h2>
-            <p>School celebrations offer students opportunities to learn about traditions, share in meaningful occasions and appreciate the diversity of the community. These experiences help foster respect, inclusion and togetherness.</p>
-        </section>
+        <div class="student-life-intro-content">
+            <p>
+                At B.M. DAV Public School, student life is about
+                more than academics. It is about discovering
+                talents, building meaningful friendships,
+                learning to work together and developing
+                confidence through experiences.
+            </p>
 
-        <section class="information-static-section" id="co-curricular-activities">
-            <span class="information-kicker">LEARNING IN MANY WAYS</span>
-            <h2>Co-curricular Activities</h2>
-            <p>Co-curricular activities complement classroom learning by helping students develop communication, creativity, leadership and practical skills. Participation supports well-rounded growth and gives students new ways to discover their strengths.</p>
-        </section>
-    </div>
+            <p>
+                Through sports, cultural programmes, clubs,
+                celebrations and co-curricular activities,
+                students are encouraged to explore their
+                interests, express their ideas and grow
+                into responsible, confident individuals.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ACTIVITY GRID -->
+    <section class="student-life-grid-section"
+             id="student-life-activities">
+
+        <div class="student-life-section-heading">
+            <span class="student-life-section-label">
+                LIFE AT B.M. DAV
+            </span>
+
+            <h2>
+                Experiences That Shape Every Student
+            </h2>
+
+            <p>
+                Explore the activities and experiences that
+                make school life meaningful, engaging and inspiring.
+            </p>
+        </div>
+
+        <div class="student-life-grid">
+
+            <!-- 01 SPORTS -->
+            <article class="student-life-card"
+                     id="sports-card">
+
+                <div class="student-life-card-top">
+                    <div class="student-life-card-icon">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+
+                    <span class="student-life-number">01</span>
+                </div>
+
+                <span class="student-life-card-label">
+                    TEAMWORK & FITNESS
+                </span>
+
+                <h3>Sports and Games</h3>
+
+                <p>
+                    Sports and games encourage fitness,
+                    teamwork, discipline, perseverance
+                    and sportsmanship through active participation.
+                </p>
+
+                <a href="#sports-and-games"
+                   class="student-life-card-link">
+                    Explore Activity
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 02 CULTURAL -->
+            <article class="student-life-card"
+                     id="cultural-card">
+
+                <div class="student-life-card-top">
+                    <div class="student-life-card-icon">
+                        <i class="fa-solid fa-masks-theater"></i>
+                    </div>
+
+                    <span class="student-life-number">02</span>
+                </div>
+
+                <span class="student-life-card-label">
+                    CREATIVITY & EXPRESSION
+                </span>
+
+                <h3>Cultural Activities</h3>
+
+                <p>
+                    Cultural experiences help students
+                    express themselves through music,
+                    dance, art, performance and creativity.
+                </p>
+
+                <a href="#cultural-activities"
+                   class="student-life-card-link">
+                    Explore Activity
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 03 ANNUAL -->
+            <article class="student-life-card"
+                     id="annual-card">
+
+                <div class="student-life-card-top">
+                    <div class="student-life-card-icon">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+
+                    <span class="student-life-number">03</span>
+                </div>
+
+                <span class="student-life-card-label">
+                    SHARED CELEBRATIONS
+                </span>
+
+                <h3>Annual Functions</h3>
+
+                <p>
+                    School functions provide a platform
+                    for students to showcase their talents,
+                    learning and creative accomplishments.
+                </p>
+
+                <a href="#annual-functions"
+                   class="student-life-card-link">
+                    Explore Activity
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 04 CLUBS -->
+            <article class="student-life-card"
+                     id="clubs-card">
+
+                <div class="student-life-card-top">
+                    <div class="student-life-card-icon">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+
+                    <span class="student-life-number">04</span>
+                </div>
+
+                <span class="student-life-card-label">
+                    EXPLORE YOUR INTERESTS
+                </span>
+
+                <h3>Clubs and Competitions</h3>
+
+                <p>
+                    Clubs and competitions give students
+                    opportunities to explore interests,
+                    develop skills and challenge themselves.
+                </p>
+
+                <a href="#clubs-competitions"
+                   class="student-life-card-link">
+                    Explore Activity
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 05 ACHIEVEMENTS -->
+            <article class="student-life-card"
+                     id="achievements-card">
+
+                <div class="student-life-card-top">
+                    <div class="student-life-card-icon">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+
+                    <span class="student-life-number">05</span>
+                </div>
+
+                <span class="student-life-card-label">
+                    EFFORT & PROGRESS
+                </span>
+
+                <h3>Student Achievements</h3>
+
+                <p>
+                    Recognising students' efforts, talents,
+                    accomplishments and progress across
+                    academics, sports and creative activities.
+                </p>
+
+                <a href="#student-achievements"
+                   class="student-life-card-link">
+                    Explore Activity
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 06 FESTIVALS -->
+            <article class="student-life-card"
+                     id="festivals-card">
+
+                <div class="student-life-card-top">
+                    <div class="student-life-card-icon">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                    <span class="student-life-number">06</span>
+                </div>
+
+                <span class="student-life-card-label">
+                    TOGETHER AS A COMMUNITY
+                </span>
+
+                <h3>Festivals and Celebrations</h3>
+
+                <p>
+                    Celebrations help students appreciate
+                    traditions, diversity, cultural values
+                    and a sense of togetherness.
+                </p>
+
+                <a href="#festivals-celebrations"
+                   class="student-life-card-link">
+                    Explore Activity
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 07 CO-CURRICULAR -->
+            <article class="student-life-card"
+                     id="co-curricular-card">
+
+                <div class="student-life-card-top">
+                    <div class="student-life-card-icon">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+
+                    <span class="student-life-number">07</span>
+                </div>
+
+                <span class="student-life-card-label">
+                    LEARNING IN MANY WAYS
+                </span>
+
+                <h3>Co-curricular Activities</h3>
+
+                <p>
+                    Activities beyond the classroom support
+                    communication, leadership, creativity
+                    and practical skill development.
+                </p>
+
+                <a href="#co-curricular-activities"
+                   class="student-life-card-link">
+                    Explore Activity
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="student-life-cta">
+
+        <div class="student-life-cta-inner">
+            <span class="student-life-section-label">
+                B.M. DAV PUBLIC SCHOOL
+            </span>
+
+            <h2>
+                Discover your talent.
+                Create your story.
+            </h2>
+
+            <p>
+                Every experience is a step towards
+                confidence, creativity and growth.
+            </p>
+
+            <a href="{% url 'index' %}"
+               class="student-life-cta-btn">
+                Explore Our School
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </section>
+
 </main>
+
 {% endblock %}

@@ -1,71 +1,192 @@
 {% extends 'Home/Base.html' %}
 {% load static %}
+
 {% block title %}Information Centre | B.M. DAV Public School{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'css/section-pages.css' %}">{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/information-centre.css' %}">
+{% endblock %}
+
 {% block content %}
-<main class="information-page">
-    <div class="information-container">
-        <nav class="information-breadcrumb" aria-label="Breadcrumb"><a href="{% url 'index' %}">Home</a><i class="fa-solid fa-chevron-right"></i><span>Information Centre</span></nav>
-        <section class="information-hero">
-            <div class="information-hero-content">
-                <span class="information-eyebrow">SCHOOL UPDATES</span>
-                <h1>Information Centre</h1>
-                <p>Find school updates and useful information to help families stay connected with the school community.</p>
-                <div class="information-hero-meta"><span><i class="fa-solid fa-bullhorn"></i>Updates</span><span><i class="fa-solid fa-circle-info"></i>Useful information</span></div>
+<main class="information-centre-page">
+
+    <!-- INTRO -->
+    <section class="ic-intro">
+        <div class="ic-container">
+            <div class="ic-intro-content">
+                <span class="ic-section-label">YOUR SCHOOL INFORMATION HUB</span>
+                <h2>Everything Important.<br><span>All in One Place.</span></h2>
+                <p>
+                    We believe clear communication helps build a stronger
+                    partnership between school and families. Explore the
+                    information and resources below to stay up to date
+                    with school activities, important dates and academic
+                    requirements.
+                </p>
             </div>
-            <div class="information-hero-mark" aria-hidden="true">I</div>
-        </section>
-        <section class="information-overview" id="information-overview">
-            <span class="information-kicker">STAY INFORMED</span>
-            <h2>One place to keep up to date</h2>
-            <p>We aim to share important school information clearly and in a timely way. Families may also contact the school office for assistance with a notice, calendar item or document.</p>
-            <a class="topic-back-link" href="{% url 'index' %}"><i class="fa-solid fa-arrow-left"></i>Return to Home</a>
-        </section>
 
-        <section class="information-static-section" id="news-announcements">
-            <span class="information-kicker">LATEST UPDATES</span>
-            <h2>News and Announcements</h2>
-            <p>Keep up with school news, programme updates and important announcements. Families should check the school's official communication channels regularly for the latest information.</p>
-        </section>
+            <div class="ic-intro-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+        </div>
+    </section>
 
-        <section class="information-static-section" id="notices-circulars">
-            <span class="information-kicker">OFFICIAL COMMUNICATIONS</span>
-            <h2>Notices and Circulars</h2>
-            <p>Notices and circulars share important information about school activities, requirements and dates. Please read each communication carefully and follow any instructions or response timelines provided.</p>
-        </section>
+    <!-- RESOURCE GRID -->
+    <section class="ic-resource-section" id="ic-resources">
+        <div class="ic-container">
 
-        <section class="information-static-section" id="events-calendar">
-            <span class="information-kicker">DATES TO REMEMBER</span>
-            <h2>Events Calendar</h2>
-            <p>The events calendar helps families plan for school programmes and activities throughout the academic year. Dates and timings may be updated, so please refer to the latest school communication for confirmed details.</p>
-        </section>
+            <div class="ic-section-heading">
+                <div>
+                    <span class="ic-section-label">EXPLORE OUR RESOURCES</span>
+                    <h2>Information & <span>Services</span></h2>
+                </div>
+                <p>
+                    Browse school updates, documents and academic
+                    information using the sections below.
+                </p>
+            </div>
 
-        <section class="information-static-section" id="holiday-list">
-            <span class="information-kicker">SCHOOL SCHEDULE</span>
-            <h2>Holiday List</h2>
-            <p>The holiday list outlines scheduled school holidays for the academic year. Any changes or additional closures will be communicated by the school; please check the latest notice before making plans.</p>
-        </section>
+            <div class="ic-resource-grid">
 
-        <section class="information-static-section" id="important-downloads">
-            <span class="information-kicker">USEFUL DOCUMENTS</span>
-            <h2>Important Downloads</h2>
-            <p>Important forms, guidelines and school documents are shared with families as they become available. Contact the school office if you need a current document that is not listed on the website.</p>
-            <a class="topic-back-link" href="{% url 'contact' %}"><i class="fa-solid fa-download"></i>Request a Document</a>
-        </section>
+                <!-- NEWS -->
+                <a href="#ic-news" class="ic-resource-card">
+                    <div class="ic-card-icon ic-blue">
+                        <i class="fa-solid fa-newspaper"></i>
+                    </div>
+                    <span class="ic-card-number">01</span>
+                    <h3>News & Announcements</h3>
+                    <p>
+                        School news, important updates and announcements
+                        for students and families.
+                    </p>
+                    <span class="ic-card-link">
+                        Explore Updates <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
 
-        <section class="information-static-section" id="syllabus-book-lists">
-            <span class="information-kicker">ACADEMIC RESOURCES</span>
-            <h2>Syllabus and Book Lists</h2>
-            <p>Syllabus and book lists are organised by class and academic year to guide students' learning and preparation. Please contact the school or refer to the latest class communication for the applicable list.</p>
-            <a class="topic-back-link" href="{% url 'academics' %}"><i class="fa-solid fa-book-open"></i>Visit Academics</a>
-        </section>
+                <!-- NOTICES -->
+                <a href="#ic-notices" class="ic-resource-card">
+                    <div class="ic-card-icon ic-gold">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                    </div>
+                    <span class="ic-card-number">02</span>
+                    <h3>Notices & Circulars</h3>
+                    <p>
+                        Official circulars, instructions and important
+                        school communications.
+                    </p>
+                    <span class="ic-card-link">
+                        View Notices <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
 
-        <section class="information-static-section" id="transfer-certificate">
-            <span class="information-kicker">STUDENT RECORDS</span>
-            <h2>Transfer Certificate Information and Verification</h2>
-            <p>For information about requesting a Transfer Certificate or verifying a certificate issued by the school, contact the school office through the official contact details. Please provide the relevant student and certificate details directly to the office for assistance.</p>
-            <a class="topic-back-link" href="{% url 'contact' %}"><i class="fa-solid fa-file-circle-check"></i>Contact the School Office</a>
-        </section>
-    </div>
+                <!-- CALENDAR -->
+                <a href="#ic-calendar" class="ic-resource-card">
+                    <div class="ic-card-icon ic-blue">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <span class="ic-card-number">03</span>
+                    <h3>Events Calendar</h3>
+                    <p>
+                        Important dates, school events, programmes
+                        and academic activities.
+                    </p>
+                    <span class="ic-card-link">
+                        View Calendar <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- HOLIDAYS -->
+                <a href="#ic-holidays" class="ic-resource-card">
+                    <div class="ic-card-icon ic-gold">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <span class="ic-card-number">04</span>
+                    <h3>Holiday List</h3>
+                    <p>
+                        Find the scheduled holidays and school closure
+                        information for the academic year.
+                    </p>
+                    <span class="ic-card-link">
+                        View Holidays <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- DOWNLOADS -->
+                <a href="#ic-downloads" class="ic-resource-card">
+                    <div class="ic-card-icon ic-blue">
+                        <i class="fa-solid fa-cloud-arrow-down"></i>
+                    </div>
+                    <span class="ic-card-number">05</span>
+                    <h3>Important Downloads</h3>
+                    <p>
+                        Access school forms, documents, guidelines
+                        and useful resources.
+                    </p>
+                    <span class="ic-card-link">
+                        Explore Documents <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- SYLLABUS -->
+                <a href="#ic-syllabus" class="ic-resource-card">
+                    <div class="ic-card-icon ic-gold">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <span class="ic-card-number">06</span>
+                    <h3>Syllabus & Book Lists</h3>
+                    <p>
+                        Academic syllabus and recommended books
+                        organised to support learning.
+                    </p>
+                    <span class="ic-card-link">
+                        Academic Resources <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+                <!-- TC -->
+                <a href="#ic-tc" class="ic-resource-card ic-resource-wide">
+                    <div class="ic-card-icon ic-blue">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+                    <span class="ic-card-number">07</span>
+                    <h3>Transfer Certificate Information & Verification</h3>
+                    <p>
+                        Guidance regarding Transfer Certificate requests
+                        and verification of school-issued certificates.
+                    </p>
+                    <span class="ic-card-link">
+                        Certificate Assistance <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </a>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- CONTACT CTA -->
+    <section class="ic-contact-section">
+        <div class="ic-container">
+            <div class="ic-contact-banner">
+                <div class="ic-contact-content">
+                    <span>WE ARE HERE TO HELP</span>
+                    <h2>Need More Information?</h2>
+                    <p>
+                        Our school office is happy to assist parents,
+                        students and visitors with their queries.
+                    </p>
+                    <a href="{% url 'contact' %}" class="ic-contact-button">
+                        Contact Us
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="ic-contact-visual">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
 </main>
 {% endblock %}

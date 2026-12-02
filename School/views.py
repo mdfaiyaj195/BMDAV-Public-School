@@ -2,15 +2,18 @@ import os
 import logging
 from smtplib import SMTPException
 from django.conf import settings
+from django.db import transaction
 from django.shortcuts import redirect, render, get_object_or_404
 from django.http import FileResponse, Http404, HttpResponse
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 from django.core.exceptions import ValidationError
 from django.core.mail import BadHeaderError
 from django.core.validators import EmailValidator
-from School.models import Carousel, Event, Notice, SchoolMessage, brandInformation, brandLogo, PhotoGallery, Profile
+from django.utils.dateparse import parse_date
+from School.models import Carousel, Event, Notice, SchoolMessage, StudentEnquiry, brandInformation, brandLogo, Gallery, Profile, WelcomePopup
 from django.core.mail import send_mail
 from random import randint
 
@@ -123,6 +126,152 @@ def Logout(request):
     request.session.flush()
     return redirect('index')
 
+def userlist(request):
+    users = get_user_model().objects.select_related('profile').all().order_by('username')
+
+    return render(request, 'Admin/userlist.html', {
+        'users': users
+    })
+
+
+@require_POST
+def delete_user(request, user_id):
+    user = get_object_or_404(get_user_model(), id=user_id)
+    username = user.username
+    user.delete()
+    messages.success(request, f"User {username} deleted successfully.")
+    return redirect('userlist')
+
+
+def add_user(request):
+
+    if request.method == "POST":
+        user_model = get_user_model()
+
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        password = request.POST.get('password', '')
+        confirm_password = request.POST.get('confirm_password', '')
+        phone = request.POST.get('phone', '').strip()
+        address = request.POST.get('address', '').strip()
+        company_name = request.POST.get('company_name', '').strip()
+        role = request.POST.get('role', 'admin').strip()
+        status = request.POST.get('status', 'Active')
+        profile_image = request.FILES.get('profile')
+
+        if role not in dict(Profile.ROLE_CHOICES):
+            messages.error(request, "Please select a valid role.")
+            return redirect('add-user')
+
+        # Password check
+        if password != confirm_password:
+            messages.error(request, "Passwords do not match.")
+            return redirect('add-user')
+
+        # Username check
+        if user_model.objects.filter(username=username).exists():
+            messages.error(request, "Username already exists.")
+            return redirect('add-user')
+
+        # Email check
+        if user_model.objects.filter(email=email).exists():
+            messages.error(request, "Email already exists.")
+            return redirect('add-user')
+
+        with transaction.atomic():
+
+            # Create Django User
+            user = user_model.objects.create_user(
+                username=username,
+                email=email,
+                password=password
+            )
+
+            # Create Profile
+            Profile.objects.create(
+                user=user,
+                phone=phone,
+                address=address,
+                company_name=company_name,
+                role=role,
+                status=status,
+                profile=profile_image
+            )
+
+        messages.success(request, "User added successfully!")
+        return redirect('userlist')
+
+    return render(request, 'Admin/add_user.html', {
+        'role_choices': Profile.ROLE_CHOICES,
+    })
+
+
+def edit_user(request, user_id):
+    user = get_object_or_404(get_user_model(), id=user_id)
+    profile = Profile.objects.filter(user=user).first()
+
+    if request.method == "POST":
+        username = request.POST.get('username', '').strip()
+        email = request.POST.get('email', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        address = request.POST.get('address', '').strip()
+        company_name = request.POST.get('company_name', '').strip()
+        role = request.POST.get('role', 'admin').strip()
+        status = request.POST.get('status', 'Active')
+        password = request.POST.get('password', '')
+        confirm_password = request.POST.get('confirm_password', '')
+
+        if not username or not email:
+            messages.error(request, "Username and email are required.")
+            return redirect('edit-user', user_id=user.id)
+
+        if role not in dict(Profile.ROLE_CHOICES):
+            messages.error(request, "Please select a valid role.")
+            return redirect('edit-user', user_id=user.id)
+
+        if password != confirm_password:
+            messages.error(request, "Passwords do not match.")
+            return redirect('edit-user', user_id=user.id)
+
+        if password and len(password) < 8:
+            messages.error(request, "New password must be at least 8 characters.")
+            return redirect('edit-user', user_id=user.id)
+
+        user_model = get_user_model()
+        if user_model.objects.filter(username=username).exclude(id=user.id).exists():
+            messages.error(request, "Username already exists.")
+            return redirect('edit-user', user_id=user.id)
+
+        if user_model.objects.filter(email=email).exclude(id=user.id).exists():
+            messages.error(request, "Email already exists.")
+            return redirect('edit-user', user_id=user.id)
+
+        with transaction.atomic():
+            user.username = username
+            user.email = email
+            if password:
+                user.set_password(password)
+            user.save()
+
+            profile, _ = Profile.objects.get_or_create(user=user)
+            profile.phone = phone
+            profile.address = address
+            profile.company_name = company_name
+            profile.role = role
+            profile.status = status
+            if request.FILES.get('profile'):
+                profile.profile = request.FILES['profile']
+            profile.save()
+
+        messages.success(request, "User updated successfully.")
+        return redirect('userlist')
+
+    return render(request, 'Admin/edit_user.html', {
+        'user': user,
+        'profile': profile,
+        'role_choices': Profile.ROLE_CHOICES,
+    })
+
 #===================================================================
 #======================== Home views ==============================
 #===================================================================
@@ -132,7 +281,7 @@ def index(request):
     notices = Notice.objects.filter(status=True, category="notice").order_by('-publish_date', '-id')[:8]
     news = Notice.objects.filter(status=True, category="news").order_by('-publish_date', '-id')[:5]
     events = Event.objects.filter(status=True).order_by("-id")
-    gallerys = PhotoGallery.objects.all()
+    gallerys = Gallery.objects.all()
 
     return render(request, 'Home/index.html', {
         'crousel_list': crousels,
@@ -141,6 +290,72 @@ def index(request):
         'messages_list': messages_list,
         'events': events,
         'gallery': gallerys
+    })
+
+
+def about_school(request):
+    campus_images = list(Carousel.objects.exclude(image="").order_by("-created_at")[:2])
+    return render(request, "Home/Menus/about.html", {
+        "hero_image": campus_images[0] if campus_images else None,
+        "history_image": campus_images[1] if len(campus_images) > 1 else None,
+    })
+
+
+def leadership_message(request, role):
+    role_pages = {
+        "chairman": {
+            "title": "Chairman",
+            "template": "Home/Menus/chairman-message.html",
+            "index": "01",
+        },
+        "director": {
+            "title": "Director",
+            "template": "Home/Menus/director-message.html",
+            "index": "02",
+        },
+        "principal": {
+            "title": "Principal",
+            "template": "Home/Menus/principal-message.html",
+            "index": "03",
+        },
+    }
+    page = role_pages.get(role)
+    if page is None:
+        raise Http404("Leadership message page not found.")
+
+    message = SchoolMessage.objects.filter(role=role).order_by("-create_date", "-id").first()
+    return render(request, page["template"], {
+        "message": message,
+        "role_title": page["title"],
+        "role_index": page["index"],
+    })
+
+
+def media_gallery(request):
+    return redirect("photo-media-gallery")
+
+
+def photo_media_gallery(request):
+    photo_gallery = Gallery.objects.filter(
+        status=True,
+        image__isnull=False,
+    ).exclude(image="").order_by("-create_date", "-id")
+    events = Event.objects.filter(status=True).order_by("-create_date", "-id")
+    return render(request, "Home/Menus/photo-gallery.html", {
+        "photo_gallery": photo_gallery,
+        "events": events,
+    })
+
+
+def video_media_gallery(request):
+    video_gallery = Gallery.objects.filter(
+        status=True,
+        video__isnull=False,
+    ).exclude(video="").order_by("-create_date", "-id")
+    events = Event.objects.filter(status=True).order_by("-create_date", "-id")
+    return render(request, "Home/Menus/video-gallery.html", {
+        "video_gallery": video_gallery,
+        "events": events,
     })
 
 
@@ -212,17 +427,160 @@ def contact(request):
     return render(request, "Home/Menus/contact.html", {"contact_form": contact_form})
 
 
+def student_enquiry(request):
+    if request.method == "POST":
+        enquiry = {
+            "student_name": request.POST.get("student_name", "").strip(),
+            "Guardian_name": request.POST.get("Guardian_name", "").strip(),
+            "applying_for_class": request.POST.get("applying_for_class", "").strip(),
+            "dob": request.POST.get("dob", "").strip(),
+            "gender": request.POST.get("gender", "").strip(),
+            "mobile": request.POST.get("mobile", "").strip(),
+            "email": request.POST.get("email", "").strip(),
+            "previous_school": request.POST.get("previous_school", "").strip(),
+            "residential_address": request.POST.get("residential_address", "").strip(),
+            "message": request.POST.get("message", "").strip(),
+        }
+        errors = {}
+        required_fields = {
+            "student_name": "Student's full name",
+            "Guardian_name": "Parent/Guardian name",
+            "applying_for_class": "Class applying for",
+            "mobile": "Mobile number",
+            "email": "Email address",
+            "message": "Your enquiry",
+        }
+        for field, label in required_fields.items():
+            if not enquiry[field]:
+                errors[field] = f"{label} is required."
+
+        max_lengths = {
+            "student_name": 200,
+            "Guardian_name": 200,
+            "applying_for_class": 500,
+            "mobile": 15,
+            "email": 254,
+            "previous_school": 500,
+        }
+        for field, max_length in max_lengths.items():
+            if len(enquiry[field]) > max_length:
+                errors[field] = f"Please enter no more than {max_length} characters."
+
+        if enquiry["email"] and "email" not in errors:
+            try:
+                EmailValidator()(enquiry["email"])
+            except ValidationError:
+                errors["email"] = "Enter a valid email address."
+
+        gender_choices = dict(StudentEnquiry.GENDER_CHOICES)
+        if enquiry["gender"] and enquiry["gender"] not in gender_choices:
+            errors["gender"] = "Select a valid gender."
+
+        date_of_birth = parse_date(enquiry["dob"]) if enquiry["dob"] else None
+        if enquiry["dob"] and date_of_birth is None:
+            errors["dob"] = "Enter a valid date of birth."
+
+        if not errors:
+            StudentEnquiry.objects.create(
+                student_name=enquiry["student_name"],
+                Guardian_name=enquiry["Guardian_name"],
+                applying_for_class=enquiry["applying_for_class"],
+                dob=date_of_birth,
+                gender=enquiry["gender"] or None,
+                mobile=enquiry["mobile"],
+                email=enquiry["email"] or None,
+                previous_school=enquiry["previous_school"] or None,
+                residential_address=enquiry["residential_address"] or None,
+                message=enquiry["message"],
+            )
+
+            email_body = "\n".join((
+                f"Dear {enquiry['Guardian_name']},",
+                "",
+                "Thank you for contacting B.M. DAV Public School.",
+                "We have received your student admission enquiry:",
+                f"Student name: {enquiry['student_name']}",
+                f"Class applying for: {enquiry['applying_for_class']}",
+                "",
+                "Our school team will review your enquiry and contact you if more information is needed.",
+                "",
+                "Admissions Team",
+                "B.M. DAV Public School",
+            ))
+            email_sent = False
+            try:
+                sent_count = send_mail(
+                    subject="Student enquiry received - B.M. DAV Public School",
+                    message=email_body,
+                    from_email=settings.EMAIL_HOST_USER,
+                    recipient_list=[enquiry["email"]],
+                    fail_silently=False,
+                )
+            except (BadHeaderError, SMTPException, OSError):
+                logger.exception("Unable to send a student enquiry confirmation email.")
+            else:
+                email_sent = sent_count == 1
+                if not email_sent:
+                    logger.error("The email backend did not send the student enquiry confirmation email.")
+
+            if email_sent:
+                messages.success(
+                    request,
+                    f"Your enquiry was submitted. A confirmation email was sent to {enquiry['email']}.",
+                )
+            else:
+                messages.error(
+                    request,
+                    "Your enquiry was saved, but we couldn't send the confirmation email. "
+                    "Please contact the school by phone or email.",
+                )
+            return redirect("student-enquiry")
+    else:
+        enquiry = {}
+        errors = {}
+
+    return render(request, "Home/Menus/student-enquiry.html", {
+        "enquiry": enquiry,
+        "errors": errors,
+    })
+
+
 
 #===================================================================
 #======================== Admin views ==============================
 #===================================================================
+@login_required
+def student_enquiry_list(request):
+    enquiries = StudentEnquiry.objects.order_by("-created_at", "-id")
+    return render(request, "Admin/student_enquiries.html", {
+        "enquiries": enquiries,
+    })
+
+
+@login_required
+def student_enquiry_detail(request, enquiry_id):
+    enquiry = get_object_or_404(StudentEnquiry, id=enquiry_id)
+    return render(request, "Admin/student_enquiry_detail.html", {
+        "enquiry": enquiry,
+    })
+
+
+@login_required
+@require_POST
+def delete_student_enquiry(request, enquiry_id):
+    enquiry = get_object_or_404(StudentEnquiry, id=enquiry_id)
+    enquiry.delete()
+    messages.success(request, "Student enquiry deleted successfully.")
+    return redirect("student_enquiry_list")
+
+
 @login_required
 def dashboard(request):
     total_banners = Carousel.objects.count()
     total_notices = Notice.objects.count()
     total_messages = SchoolMessage.objects.count()
     total_activities = Event.objects.count()
-    total_gallery_items = PhotoGallery.objects.count()
+    total_gallery_items = Gallery.objects.count()
     total_profiles = Profile.objects.count()
 
     recent_notices = Notice.objects.order_by('-publish_date', '-id')[:6]
@@ -426,25 +784,65 @@ def download_notice(request, notice_id):
 
 def list_school_message(request):
     messages_list = SchoolMessage.objects.all().order_by('-create_date')
-    return render(request, 'Admin/Schoolmessage.html', {'messages_list': messages_list})
+    return render(request, 'Admin/Schoolmessage.html', {
+        'messages_list': messages_list,
+        'role_choices': SchoolMessage.ROLE_CHOICES,
+    })
 
 def add_school_message(request):
     if request.method == "POST":
-        name = request.POST.get("name")
+        name = request.POST.get("name", "").strip()
+        role = request.POST.get("role", "").strip()
         image = request.FILES.get("image")
-        message = request.POST.get("message")
-        link = request.POST.get("link")
+        message = request.POST.get("message", "").strip()
+
+        if role not in dict(SchoolMessage.ROLE_CHOICES):
+            messages.error(request, "Please select a valid school message role.")
+            return redirect("school-message-list")
 
         SchoolMessage.objects.create(
             name=name,
+            role=role,
             image=image,
-            message=message,
-            link=link
+            message=message
         )
 
         messages.success(request, "School Message Added Successfully")
 
     return redirect("school-message-list")
+
+
+def edit_school_message(request, id):
+    school_message = get_object_or_404(SchoolMessage, id=id)
+
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        role = request.POST.get("role", "").strip()
+        message = request.POST.get("message", "").strip()
+
+        if not name or not message:
+            messages.error(request, "Name and message are required.")
+            return redirect("edit-school-message", id=school_message.id)
+
+        if role not in dict(SchoolMessage.ROLE_CHOICES):
+            messages.error(request, "Please select a valid school message role.")
+            return redirect("edit-school-message", id=school_message.id)
+
+        school_message.name = name
+        school_message.role = role
+        school_message.message = message
+        if request.FILES.get("image"):
+            school_message.image = request.FILES["image"]
+        school_message.save()
+
+        messages.success(request, "School Message Updated Successfully")
+        return redirect("school-message-list")
+
+    return render(request, "Admin/edit_school_message.html", {
+        "school_message": school_message,
+        "role_choices": SchoolMessage.ROLE_CHOICES,
+    })
+
 
 def delete_school_message(request, id):
     school_message = get_object_or_404(SchoolMessage, id=id)
@@ -516,16 +914,17 @@ def Photo_Gallery(request):
 
     if request.method == "POST":
 
-        PhotoGallery.objects.create(
+        Gallery.objects.create(
             title=request.POST.get("title", ''),
-            image=request.FILES.get("image"),
+            image=request.FILES.get("image", None),
+            video=request.FILES.get("video", None),
             status=True if request.POST.get("status") else False
         )
 
-        messages.success(request, "Photo Added Successfully")
+        messages.success(request, "Gallery Item Added Successfully")
         return redirect("photo_gallery")
 
-    gallery_list = PhotoGallery.objects.all().order_by("-id")
+    gallery_list = Gallery.objects.all().order_by("-id")
 
     return render(
         request,
@@ -538,7 +937,7 @@ def Photo_Gallery(request):
 
 def Edit_Gallery(request, id):
 
-    gallery = get_object_or_404(PhotoGallery, id=id)
+    gallery = get_object_or_404(Gallery, id=id)
 
     if request.method == "POST":
 
@@ -549,6 +948,9 @@ def Edit_Gallery(request, id):
         if request.FILES.get("image"):
             gallery.image = request.FILES.get("image")
 
+        if request.FILES.get("video"):
+            gallery.video = request.FILES.get("video")
+
         gallery.save()
 
         messages.success(request, "Gallery Updated Successfully")
@@ -558,10 +960,76 @@ def Edit_Gallery(request, id):
 
 def Delete_Gallery(request, id):
 
-    gallery = get_object_or_404(PhotoGallery, id=id)
+    gallery = get_object_or_404(Gallery, id=id)
 
     gallery.delete()
 
     messages.success(request, "Gallery Deleted Successfully")
 
     return redirect("photo_gallery")
+
+
+def welcome_popup(request):
+
+    welcome_popup_list = WelcomePopup.objects.all().order_by('-created_at')
+
+    if request.method == "POST":
+
+        welcome_tag = request.POST.get('welcome_tag', '').strip()
+        heading = request.POST.get('heading', '').strip()
+        description = request.POST.get('description', '').strip()
+        status = request.POST.get('status') == 'on'
+
+        if welcome_tag and heading and description:
+
+            WelcomePopup.objects.create(
+                welcome_tag=welcome_tag,
+                heading=heading,
+                description=description,
+                image=request.FILES.get("image"),
+                status=status
+            )
+
+            messages.success(request, "Welcome Popup added successfully!")
+            return redirect('welcome_popup')
+
+        messages.error(request, "All fields are required!")
+
+    return render(request, 'Admin/welcome_popup.html', {
+        'welcome_popup_list': welcome_popup_list
+    })
+
+
+# Edit Welcome Popup
+def edit_welcome_popup(request, id):
+
+    item = get_object_or_404(WelcomePopup, id=id)
+
+    if request.method == "POST":
+
+        item.welcome_tag = request.POST.get('welcome_tag', '').strip()
+        item.heading = request.POST.get('heading', '').strip()
+        item.description = request.POST.get('description', '').strip()
+        item.status = request.POST.get('status') == 'on'
+
+        if request.FILES.get("image"):
+            item.image = request.FILES["image"]
+
+        item.save()
+
+        messages.success(request, "Welcome Popup updated successfully!")
+        return redirect('welcome_popup')
+
+    return redirect('welcome_popup')
+
+
+# Delete Welcome Popup
+def delete_welcome_popup(request, id):
+
+    item = get_object_or_404(WelcomePopup, id=id)
+
+    item.delete()
+
+    messages.success(request, "Welcome Popup deleted successfully!")
+    return redirect('welcome_popup')
+

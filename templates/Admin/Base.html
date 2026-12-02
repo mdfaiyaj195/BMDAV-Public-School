@@ -42,24 +42,39 @@
                         <div class="navbar-brand-box horizontal-logo">
                             <a href="/" class="logo logo-dark">
                                 <span class="logo-sm">
-                                    <img src="{% static 'Admin/assets/images/download.jpg' %}" alt=""
-                                        style="width: 150px; height: 50px;">
+                                    {% if logo and logo.logo %}
+                                    <img src="{{ logo.logo.url }}" alt="{{ brand.brand_name|default:'School' }} logo"
+                                        style="width: auto; height: 44px; max-width: 170px; object-fit: contain;">
+                                    {% else %}
+                                    <span>{{ brand.brand_name|default:"B.M. DAV Public School" }}</span>
+                                    {% endif %}
                                 </span>
                                 <span class="logo-lg">
-                                    <img src="{% static 'Admin/assets/images/download.jpg' %}" alt=""
-                                        style="width: 150px; height: 50px;">
+                                    {% if logo and logo.logo %}
+                                    <img src="{{ logo.logo.url }}" alt="{{ brand.brand_name|default:'School' }} logo"
+                                        style="width: auto; height: 44px; max-width: 170px; object-fit: contain;">
+                                    {% else %}
+                                    <span>{{ brand.brand_name|default:"B.M. DAV Public School" }}</span>
+                                    {% endif %}
                                 </span>
                             </a>
 
                             <a href="/" class="logo logo-light">
                                 <span class="logo-sm">
-                                    <img src="{% static 'Admin/assets/images/download.jpg' %}" alt=""
-                                        style="width: 150px; height: 50px;">
+                                    {% if logo and logo.logo %}
+                                    <img src="{{ logo.logo.url }}" alt="{{ brand.brand_name|default:'School' }} logo"
+                                        style="width: auto; height: 44px; max-width: 170px; object-fit: contain;">
+                                    {% else %}
+                                    <span>{{ brand.brand_name|default:"B.M. DAV Public School" }}</span>
+                                    {% endif %}
                                 </span>
                                 <span class="logo-lg">
-                                    <!-- <img src="{% static 'Admin/assets/images/tpcol.png' %} " alt="" style="width: 72px;"> -->
-                                    <img src="{% static 'Admin/assets/images/download.jpg' %}" alt=""
-                                        style="width: 172px !important; height:53px !important;">
+                                    {% if logo and logo.logo %}
+                                    <img src="{{ logo.logo.url }}" alt="{{ brand.brand_name|default:'School' }} logo"
+                                        style="width: auto; height: 44px; max-width: 170px; object-fit: contain;">
+                                    {% else %}
+                                    <span>{{ brand.brand_name|default:"B.M. DAV Public School" }}</span>
+                                    {% endif %}
                                 </span>
                             </a>
                         </div>
@@ -163,21 +178,41 @@
                 <!-- Dark Logo-->
                 <a href="/" class="logo logo-dark">
                     <span class="logo-sm">
-                        <img src="" alt="" height="22">
+                        {% if logo and logo.logo %}
+                        <img src="{{ logo.logo.url }}" alt="{{ brand.brand_name|default:'School' }} logo"
+                            style="width: auto; height: 24px; max-width: 30px; object-fit: contain;">
+                        {% else %}
+                        <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                        {% endif %}
                     </span>
                     <span class="logo-lg">
-                        <img src="" alt="" height="17">
+                        {% if logo and logo.logo %}
+                        <img src="{{ logo.logo.url }}" alt="{{ brand.brand_name|default:'School' }} logo"
+                            style="width: auto; height: 42px; max-width: 68px; object-fit: contain; vertical-align: middle;">
+                        {% endif %}
+                        <span style="color: #102a56; display: inline-block; max-width: 150px; vertical-align: middle; font-size: 13px; font-weight: 700; line-height: 1.2;">
+                            {{ brand.brand_name|default:"B.M. DAV Public School"|truncatechars:24 }}
+                        </span>
                     </span>
                 </a>
                 <!-- Light Logo-->
                 <a href="/" class="logo logo-light">
                     <span class="logo-sm">
-                        <img src="{% static 'Admin/assets/images/download.jpg' %}" alt="" height="22">
+                        {% if logo and logo.logo %}
+                        <img src="{{ logo.logo.url }}" alt="{{ brand.brand_name|default:'School' }} logo"
+                            style="width: auto; height: 24px; max-width: 30px; object-fit: contain;">
+                        {% else %}
+                        <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+                        {% endif %}
                     </span>
                     <span class="logo-lg">
-                        <!-- <img src="{% static 'Admin/assets/images/tpcol.png' %}" alt="" style="width: 72px;"> -->
-                        <img src="{% static 'Admin/assets/images/download.jpg' %}" id="" alt="logo"
-                            style="width: 172px !important; height:53px !important;">
+                        {% if logo and logo.logo %}
+                        <img src="{{ logo.logo.url }}" alt="{{ brand.brand_name|default:'School' }} logo"
+                            style="width: auto; height: 42px; max-width: 68px; object-fit: contain; vertical-align: middle;">
+                        {% endif %}
+                        <span style="color: #fff; display: inline-block; max-width: 150px; vertical-align: middle; font-size: 13px; font-weight: 700; line-height: 1.2;">
+                            {{ brand.brand_name|default:"B.M. DAV Public School"|truncatechars:24 }}
+                        </span>
                     </span>
                 </a>
                 <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
@@ -193,70 +228,65 @@
 
                     <div id="two-column-menu">
                     </div>
+                    {% with current_url=request.resolver_match.url_name %}
                     <ul class="navbar-nav" id="navbar-nav">
+                        <li class="menu-title"><span data-key="t-main-navigation">MAIN NAVIGATION</span></li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="{% url 'dashboard' %}" data-bs-toggle="" role="button"
+                            <a class="nav-link menu-link {% if current_url == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}" data-bs-toggle="" role="button"
                                 aria-expanded="false" aria-controls="sidebarDashboards">
                                 <i class="ri-dashboard-2-line"></i> <span data-key="t-dashboards">Overview</span>
                             </a>
                         </li>
+                        <li class="menu-title"><span data-key="t-school-content">SCHOOL CONTENT</span></li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#General_Information" data-bs-toggle="collapse"
-                                role="button" aria-expanded="false" aria-controls="sidebarTables">
+                            <a class="nav-link menu-link {% if current_url == 'brand-info' or current_url == 'brand-logo' or current_url == 'delete_brand_logo' or current_url == 'notice_list' or current_url == 'add_notice' or current_url == 'edit_notice' or current_url == 'delete_notice' or current_url == 'download_notice' or current_url == 'crousel' or current_url == 'delete_crousel' or current_url == 'school-message-list' or current_url == 'school-message' or current_url == 'edit-school-message' or current_url == 'delete-school-message' or current_url == 'event_school' or current_url == 'edit_event_school' or current_url == 'delete_event_school' or current_url == 'photo_gallery' or current_url == 'edit_gallery' or current_url == 'delete_gallery' or current_url == 'welcome_popup' or current_url == 'edit_welcome_popup' or current_url == 'delete_welcome_popup' or current_url == 'student_enquiry_list' or current_url == 'student_enquiry_detail' or current_url == 'delete_student_enquiry' %}active{% endif %}" href="#General_Information" data-bs-toggle="collapse"
+                                role="button" aria-expanded="{% if current_url == 'brand-info' or current_url == 'brand-logo' or current_url == 'delete_brand_logo' or current_url == 'notice_list' or current_url == 'add_notice' or current_url == 'edit_notice' or current_url == 'delete_notice' or current_url == 'download_notice' or current_url == 'crousel' or current_url == 'delete_crousel' or current_url == 'school-message-list' or current_url == 'school-message' or current_url == 'edit-school-message' or current_url == 'delete-school-message' or current_url == 'event_school' or current_url == 'edit_event_school' or current_url == 'delete_event_school' or current_url == 'photo_gallery' or current_url == 'edit_gallery' or current_url == 'delete_gallery' or current_url == 'welcome_popup' or current_url == 'edit_welcome_popup' or current_url == 'delete_welcome_popup' or current_url == 'student_enquiry_list' or current_url == 'student_enquiry_detail' or current_url == 'delete_student_enquiry' %}true{% else %}false{% endif %}" aria-controls="sidebarTables">
                                 <i class="fa fa-database me-2"></i>
                                 <span data-key="t-tables">General Information</span>
                             </a>
-                            <div class="collapse menu-dropdown" id="General_Information">
+                            <div class="collapse menu-dropdown {% if current_url == 'brand-info' or current_url == 'brand-logo' or current_url == 'delete_brand_logo' or current_url == 'notice_list' or current_url == 'add_notice' or current_url == 'edit_notice' or current_url == 'delete_notice' or current_url == 'download_notice' or current_url == 'crousel' or current_url == 'delete_crousel' or current_url == 'school-message-list' or current_url == 'school-message' or current_url == 'edit-school-message' or current_url == 'delete-school-message' or current_url == 'event_school' or current_url == 'edit_event_school' or current_url == 'delete_event_school' or current_url == 'photo_gallery' or current_url == 'edit_gallery' or current_url == 'delete_gallery' or current_url == 'welcome_popup' or current_url == 'edit_welcome_popup' or current_url == 'delete_welcome_popup' or current_url == 'student_enquiry_list' or current_url == 'student_enquiry_detail' or current_url == 'delete_student_enquiry' %}show{% endif %}" id="General_Information">
                                 <ul class="nav nav-sm flex-column">
                                     <li class="nav-item">
-                                        <a href="/brand-info" class="nav-link" data-key="t-basic-tables"> Brand
+                                        <a href="/brand-info" class="nav-link {% if current_url == 'brand-info' %}active{% endif %}" data-key="t-basic-tables"> Brand
                                             Information</a>
-                                        <a href="/brand-logo" class="nav-link" data-key="t-basic-tables"> Brand Logo</a>
-                                        <a href="/notice" class="nav-link" data-key="t-basic-tables"> Notice Board</a>
-                                        <a href="/crousel" class="nav-link" data-key="t-basic-tables"> Banner</a>
-                                        <a href="/school-message-list" class="nav-link" data-key="t-basic-tables">
+                                        <a href="/brand-logo" class="nav-link {% if current_url == 'brand-logo' or current_url == 'delete_brand_logo' %}active{% endif %}" data-key="t-basic-tables"> Brand Logo</a>
+                                        <a href="/notice" class="nav-link {% if current_url == 'notice_list' or current_url == 'add_notice' or current_url == 'edit_notice' or current_url == 'delete_notice' or current_url == 'download_notice' %}active{% endif %}" data-key="t-basic-tables"> Notice Board</a>
+                                        <a href="/crousel" class="nav-link {% if current_url == 'crousel' or current_url == 'delete_crousel' %}active{% endif %}" data-key="t-basic-tables"> Banner</a>
+                                        <a href="/school-message-list" class="nav-link {% if current_url == 'school-message-list' or current_url == 'school-message' or current_url == 'edit-school-message' or current_url == 'delete-school-message' %}active{% endif %}" data-key="t-basic-tables">
                                             School Message</a>
-                                        <a href="/event-school" class="nav-link" data-key="t-basic-tables">School Event</a>
-                                        <a href="/photo-gallery" class="nav-link" data-key="t-basic-tables">Gallery</a>
+                                        <a href="/event-school" class="nav-link {% if current_url == 'event_school' or current_url == 'edit_event_school' or current_url == 'delete_event_school' %}active{% endif %}" data-key="t-basic-tables">School Event</a>
+                                        <a href="/photo-gallery" class="nav-link {% if current_url == 'photo_gallery' or current_url == 'edit_gallery' or current_url == 'delete_gallery' %}active{% endif %}" data-key="t-basic-tables">Gallery</a>
+                                        <a href="/welcome-popup" class="nav-link {% if current_url == 'welcome_popup' or current_url == 'edit_welcome_popup' or current_url == 'delete_welcome_popup' %}active{% endif %}" data-key="t-basic-tables">Welcome Popup</a>
+                                        <a href="{% url 'student_enquiry_list' %}" class="nav-link {% if current_url == 'student_enquiry_list' or current_url == 'student_enquiry_detail' or current_url == 'delete_student_enquiry' %}active{% endif %}" data-key="t-basic-tables">Student Enquiries</a>
                                     </li>
                                 </ul>
                             </div>
                         </li>
 
+                        <li class="menu-title"><span data-key="t-administration">ADMINISTRATION</span></li>
                         <li class="nav-item">
-                            <a class="nav-link menu-link" href="#Menu_Management" data-bs-toggle="collapse"
-                                role="button" aria-expanded="false">
-                                <i class="fa fa-bars me-2"></i>
-                                <span>Menu Management</span>
+                            <a class="nav-link menu-link {% if current_url == 'userlist' or current_url == 'add-user' or current_url == 'edit-user' or current_url == 'delete-user' %}active{% endif %}" href="#sidebarUserManagement" data-bs-toggle="collapse"
+                                role="button" aria-expanded="{% if current_url == 'userlist' or current_url == 'add-user' or current_url == 'edit-user' or current_url == 'delete-user' %}true{% else %}false{% endif %}" aria-controls="sidebarUserManagement">
+                                <i class="fa fa-users me-2" aria-hidden="true"></i>
+                                <span data-key="t-user-management">User Management</span>
                             </a>
-                            <div class="collapse menu-dropdown" id="Menu_Management">
+                            <div class="collapse menu-dropdown {% if current_url == 'userlist' or current_url == 'add-user' or current_url == 'edit-user' or current_url == 'delete-user' %}show{% endif %}" id="sidebarUserManagement">
                                 <ul class="nav nav-sm flex-column">
                                     <li class="nav-item">
-                                        <a href="/menu" class="nav-link">
-                                            Add Menu
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="/submenu" class="nav-link">
-                                            Add Sub Menu
-                                        </a>
-                                    </li>
-                                    <li class="nav-item">
-                                        <a href="/menu-view-list" class="nav-link">
-                                            Sub Menu Data List
-                                        </a>
+                                        <a href="{% url 'userlist' %}" class="nav-link {% if current_url == 'userlist' or current_url == 'edit-user' or current_url == 'delete-user' %}active{% endif %}" data-key="t-user-list">User List</a>
+                                        <a href="{% url 'add-user' %}" class="nav-link {% if current_url == 'add-user' %}active{% endif %}" data-key="t-add-user">Add User</a>
                                     </li>
                                 </ul>
                             </div>
                         </li>
 
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a class="nav-link menu-link" href="#" data-bs-toggle="" role="button" aria-expanded="false"
                                 aria-controls="sidebarApps">
                                 <i class="fa fa-key" aria-hidden="true"></i>
                                 <span data-key="t-apps"> Change Password </span>
                             </a>
-                        </li>
+                        </li> -->
 
                         <li class="nav-item">
                             <a class="nav-link menu-link" href="{% url 'logout' %}" data-bs-toggle="" role="button"
@@ -265,6 +295,7 @@
                             </a>
                         </li>
                     </ul>
+                    {% endwith %}
                 </div>
                 <!-- Sidebar -->
             </div>

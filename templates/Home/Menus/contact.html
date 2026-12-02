@@ -1,123 +1,390 @@
 {% extends 'Home/Base.html' %}
 {% load static %}
-{% block title %}Contact Us | B.M. DAV Public School{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'css/section-pages.css' %}">{% endblock %}
-{% block content %}
-<main class="information-page">
-    <div class="information-container">
-        <nav class="information-breadcrumb" aria-label="Breadcrumb"><a href="{% url 'index' %}">Home</a><i class="fa-solid fa-chevron-right"></i><span>Contact Us</span></nav>
-        <section class="information-hero">
-            <div class="information-hero-content">
-                <span class="information-eyebrow">WE ARE HERE TO HELP</span>
-                <h1>Contact Us</h1>
-                <p>Connect with B.M. DAV Public School for general enquiries, admissions information and assistance.</p>
-                <div class="information-hero-meta"><span><i class="fa-solid fa-phone"></i>Call the school</span><span><i class="fa-solid fa-envelope"></i>Send an enquiry</span></div>
-            </div>
-            <div class="information-hero-mark" aria-hidden="true">C</div>
-        </section>
 
-        {% if messages %}
-        <div class="contact-flash-messages" aria-live="polite">
+{% block title %}Contact Us | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="bm-contact-page">
+
+    <!-- FLASH MESSAGES -->
+    {% if messages %}
+    <div class="bm-contact-container">
+        <div class="bm-contact-flash-messages" aria-live="polite">
             {% for message in messages %}
-            <div class="contact-flash-message {{ message.tags }}" role="alert">{{ message }}</div>
+            <div class="bm-contact-flash-message {{ message.tags }}" role="alert">
+                <i class="fa-solid fa-circle-info"></i>
+                {{ message }}
+            </div>
             {% endfor %}
         </div>
-        {% endif %}
-
-        <section class="information-static-section" id="school-address">
-            <span class="information-kicker">VISIT THE SCHOOL</span>
-            <h2>School Address</h2>
-            {% if brand.address %}
-            <p>{{ brand.address }}</p>
-            {% else %}
-            <p>School address is currently unavailable. Please contact the school office for assistance.</p>
-            {% endif %}
-        </section>
-
-        <section class="information-static-section" id="contact-numbers">
-            <span class="information-kicker">CALL THE SCHOOL</span>
-            <h2>Contact Numbers</h2>
-            <div class="contact-detail-list">
-                {% if brand.primary_phone %}<p><strong>Primary:</strong> <a href="tel:{{ brand.primary_phone }}">{{ brand.primary_phone }}</a></p>{% endif %}
-                {% if brand.secondary_phone %}<p><strong>Additional:</strong> <a href="tel:{{ brand.secondary_phone }}">{{ brand.secondary_phone }}</a></p>{% endif %}
-                {% if not brand.primary_phone and not brand.secondary_phone %}<p>Phone numbers are currently unavailable. Please use the enquiry form below.</p>{% endif %}
-            </div>
-        </section>
-
-        <section class="information-static-section" id="official-email">
-            <span class="information-kicker">EMAIL THE SCHOOL</span>
-            <h2>Official Email</h2>
-            {% if brand.email %}
-            <p><a href="mailto:{{ brand.email }}">{{ brand.email }}</a></p>
-            {% else %}
-            <p>The school's email address is currently unavailable. Please use the enquiry form below.</p>
-            {% endif %}
-        </section>
-
-        <section class="information-static-section" id="google-maps-location">
-            <span class="information-kicker">FIND US</span>
-            <h2>Google Maps Location</h2>
-            {% if brand.address %}
-            <div class="contact-map-frame">
-                <iframe
-                    src="https://www.google.com/maps?q={{ brand.address|urlencode }}&amp;output=embed"
-                    title="Map showing the school location"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    allowfullscreen>
-                </iframe>
-            </div>
-            {% else %}
-            <p>Add the school address in the brand information to show its map location.</p>
-            {% endif %}
-        </section>
-
-        <section class="information-static-section" id="contact-enquiry-form">
-            <span class="information-kicker">SEND US A MESSAGE</span>
-            <h2>Contact Enquiry Form</h2>
-            <p>Your enquiry will be sent to the school's official email address. Fields marked required must be completed.</p>
-            <form class="contact-enquiry-form" action="{% url 'contact' %}" method="post">
-                {% csrf_token %}
-                <div class="contact-form-grid">
-                    <div class="contact-form-field">
-                        <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
-                        <input id="contact-name" name="name" type="text" maxlength="150" value="{{ contact_form.name }}" autocomplete="name" required>
-                    </div>
-                    <div class="contact-form-field">
-                        <label for="contact-email">Email address <span aria-hidden="true">*</span></label>
-                        <input id="contact-email" name="email" type="email" maxlength="254" value="{{ contact_form.email }}" autocomplete="email" required>
-                    </div>
-                    <div class="contact-form-field">
-                        <label for="contact-phone">Contact number</label>
-                        <input id="contact-phone" name="phone" type="tel" maxlength="30" value="{{ contact_form.phone }}" autocomplete="tel">
-                    </div>
-                    <div class="contact-form-field">
-                        <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
-                        <input id="contact-subject" name="subject" type="text" maxlength="150" value="{{ contact_form.subject }}" required>
-                    </div>
-                    <div class="contact-form-field contact-form-field-wide">
-                        <label for="contact-message">Your message <span aria-hidden="true">*</span></label>
-                        <textarea id="contact-message" name="message" rows="6" required>{{ contact_form.message }}</textarea>
-                    </div>
-                </div>
-                <button class="school-login-btn contact-submit-button" type="submit">
-                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>Send Enquiry
-                </button>
-            </form>
-        </section>
-
-        <section class="information-static-section" id="directions-to-school">
-            <span class="information-kicker">PLAN YOUR VISIT</span>
-            <h2>Directions to the School</h2>
-            {% if brand.address %}
-            <p>Use Google Maps to plan a route to {{ brand.address }}. Please contact the school before visiting to confirm office hours or arrange an appointment.</p>
-            <a class="topic-back-link" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ brand.address|urlencode }}" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>Get Directions
-            </a>
-            {% else %}
-            <p>Contact the school office for directions and visit arrangements.</p>
-            {% endif %}
-        </section>
     </div>
+    {% endif %}
+
+    <!-- CONTACT HERO -->
+    <!-- <section class="bm-contact-hero">
+        <div class="bm-contact-container bm-contact-hero-inner">
+            <div class="bm-contact-hero-content">
+                <span class="bm-contact-section-label">CONTACT B.M. DAV PUBLIC SCHOOL</span>
+                <h1>We're here to <span>help.</span></h1>
+                <p>
+                    Get in touch with our school office for admissions,
+                    general information or help planning a campus visit.
+                </p>
+                <div class="bm-contact-hero-actions">
+                    {% if brand.primary_phone %}
+                    <a href="tel:{{ brand.primary_phone }}" class="bm-contact-hero-primary">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        Call the school
+                    </a>
+                    {% endif %}
+                    <a href="#contact-form-section" class="bm-contact-hero-secondary">
+                        Send a message
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="bm-contact-hero-mark" aria-hidden="true">
+                <span><i class="fa-solid fa-comments"></i></span>
+                <small>WE'RE LISTENING</small>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- CONTACT OVERVIEW -->
+    <section class="bm-contact-overview">
+        <div class="bm-contact-container">
+
+            <div class="bm-contact-section-heading">
+                <h2>Contact <span>Information</span></h2>
+                <p>
+                    Choose the best way to connect with our school office.
+                </p>
+            </div>
+
+            <div class="bm-contact-info-grid">
+
+                <!-- ADDRESS -->
+                <article class="bm-contact-info-card">
+                    <div class="bm-contact-info-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <span class="bm-contact-info-label">VISIT OUR CAMPUS</span>
+                    <h3>School Address</h3>
+
+                    {% if brand.address %}
+                    <p>{{ brand.address }}</p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query={{ brand.address|urlencode }}"
+                       target="_blank" rel="noopener noreferrer">
+                        View on Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    {% else %}
+                    <p>School address is currently unavailable. Please contact the school office.</p>
+                    {% endif %}
+                </article>
+
+                <!-- PHONE -->
+                <article class="bm-contact-info-card">
+                    <div class="bm-contact-info-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <span class="bm-contact-info-label">CALL THE SCHOOL</span>
+                    <h3>Contact Numbers</h3>
+
+                    {% if brand.primary_phone %}
+                    <p>
+                        <strong>Primary:</strong>
+                        <a href="tel:{{ brand.primary_phone }}">{{ brand.primary_phone }}</a>
+                    </p>
+                    {% endif %}
+
+                    {% if brand.secondary_phone %}
+                    <p>
+                        <strong>Additional:</strong>
+                        <a href="tel:{{ brand.secondary_phone }}">{{ brand.secondary_phone }}</a>
+                    </p>
+                    {% endif %}
+
+                    {% if not brand.primary_phone and not brand.secondary_phone %}
+                    <p>Phone numbers are currently unavailable.</p>
+                    {% endif %}
+                </article>
+
+                <!-- EMAIL -->
+                <article class="bm-contact-info-card">
+                    <div class="bm-contact-info-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <span class="bm-contact-info-label">EMAIL THE SCHOOL</span>
+                    <h3>Official Email</h3>
+
+                    {% if brand.email %}
+                    <p>
+                        <a href="mailto:{{ brand.email }}">{{ brand.email }}</a>
+                    </p>
+                    <a href="mailto:{{ brand.email }}">
+                        Write an Email <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    {% else %}
+                    <p>The official email address is currently unavailable.</p>
+                    {% endif %}
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="bm-contact-map-section" id="school-map">
+        <div class="bm-contact-container">
+
+            <div class="bm-contact-map-heading">
+                <div>
+                    <h2>Find <span>Our School</span></h2>
+                    <p>
+                        Use the map to locate our campus and plan your visit.
+                    </p>
+                </div>
+
+                {% if brand.address %}
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ brand.address|urlencode }}"
+                   target="_blank" rel="noopener noreferrer"
+                   class="bm-contact-map-direction-btn">
+                    <i class="fa-solid fa-diamond-turn-right"></i>
+                    Get Directions
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="bm-contact-map-layout">
+                <div class="bm-contact-map-box">
+                    {% if brand.address %}
+                    <iframe
+                        src="https://www.google.com/maps?q={{ brand.address|urlencode }}&amp;output=embed"
+                        title="Google Maps showing B.M. DAV Public School"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
+                    {% else %}
+                    <div class="bm-contact-map-placeholder">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <p>Add the school address in brand information to display the map.</p>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <aside class="bm-contact-map-details">
+                    <span class="bm-contact-map-details-icon">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    </span>
+                    <span class="bm-contact-info-label">SCHOOL ADDRESS</span>
+                    <h3>Plan your visit</h3>
+                    {% if brand.address %}
+                    <p>{{ brand.address }}</p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query={{ brand.address|urlencode }}"
+                       target="_blank" rel="noopener noreferrer">
+                        Open in Google Maps
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    {% else %}
+                    <p>School address is currently unavailable. Please contact the school office.</p>
+                    {% endif %}
+                    {% if brand.primary_phone %}
+                    <a class="bm-contact-map-phone" href="tel:{{ brand.primary_phone }}">
+                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                        {{ brand.primary_phone }}
+                    </a>
+                    {% endif %}
+                </aside>
+                </div>
+
+        </div>
+    </section>
+
+    <!-- ENQUIRY FORM -->
+    <section class="bm-contact-form-section" id="contact-form-section">
+        <div class="bm-contact-container">
+
+            <div class="bm-contact-form-layout">
+
+                <div class="bm-contact-form-side">
+                    <span class="bm-contact-section-label">SEND A MESSAGE</span>
+                    <h2>How Can We <span>Assist You?</span></h2>
+
+                    <p>
+                        Have a question or need information?
+                        Fill out the enquiry form and share
+                        your message with us. Our school office
+                        will be happy to assist.
+                    </p>
+
+                    <div class="bm-contact-form-benefits">
+                        <div class="bm-contact-benefit">
+                            <span><i class="fa-solid fa-envelope"></i></span>
+                            <div>
+                                <strong>Send an Enquiry</strong>
+                                <small>Share your questions with our school.</small>
+                            </div>
+                        </div>
+
+                        <div class="bm-contact-benefit">
+                            <span><i class="fa-solid fa-user-tie"></i></span>
+                            <div>
+                                <strong>School Assistance</strong>
+                                <small>Get help with general enquiries.</small>
+                            </div>
+                        </div>
+
+                        <div class="bm-contact-benefit">
+                            <span><i class="fa-solid fa-paper-plane"></i></span>
+                            <div>
+                                <strong>Easy Communication</strong>
+                                <small>Send your message directly through the form.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if brand.email %}
+                    <div class="bm-contact-form-email">
+                        <i class="fa-solid fa-at"></i>
+                        <div>
+                            <span>EMAIL US DIRECTLY</span>
+                            <a href="mailto:{{ brand.email }}">{{ brand.email }}</a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="bm-contact-form-card">
+
+                    <div class="bm-contact-form-card-heading">
+                        <span class="bm-contact-form-card-icon">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </span>
+                        <div>
+                            <h3>Contact Enquiry Form</h3>
+                            <p>Fill in the details below.</p>
+                        </div>
+                    </div>
+
+                    <form class="bm-contact-enquiry-form"
+                          action="{% url 'contact' %}"
+                          method="post">
+
+                        {% csrf_token %}
+
+                        <div class="bm-contact-fields-grid">
+
+                            <div class="bm-contact-field">
+                                <label for="contact-name">
+                                    Your Name <span>*</span>
+                                </label>
+                                <div class="bm-contact-input-wrap">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input
+                                        id="contact-name"
+                                        name="name"
+                                        type="text"
+                                        maxlength="150"
+                                        value="{{ contact_form.name }}"
+                                        autocomplete="name"
+                                        placeholder="Enter your full name"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="bm-contact-field">
+                                <label for="contact-email">
+                                    Email Address <span>*</span>
+                                </label>
+                                <div class="bm-contact-input-wrap">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <input
+                                        id="contact-email"
+                                        name="email"
+                                        type="email"
+                                        maxlength="254"
+                                        value="{{ contact_form.email }}"
+                                        autocomplete="email"
+                                        placeholder="Enter your email address"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="bm-contact-field">
+                                <label for="contact-phone">Contact Number</label>
+                                <div class="bm-contact-input-wrap">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <input
+                                        id="contact-phone"
+                                        name="phone"
+                                        type="tel"
+                                        maxlength="30"
+                                        value="{{ contact_form.phone }}"
+                                        autocomplete="tel"
+                                        placeholder="Enter your phone number">
+                                </div>
+                            </div>
+
+                            <div class="bm-contact-field">
+                                <label for="contact-subject">
+                                    Subject <span>*</span>
+                                </label>
+                                <div class="bm-contact-input-wrap">
+                                    <i class="fa-solid fa-pen"></i>
+                                    <input
+                                        id="contact-subject"
+                                        name="subject"
+                                        type="text"
+                                        maxlength="150"
+                                        value="{{ contact_form.subject }}"
+                                        placeholder="Enter enquiry subject"
+                                        required>
+                                </div>
+                            </div>
+
+                            <div class="bm-contact-field bm-contact-field-full">
+                                <label for="contact-message">
+                                    Your Message <span>*</span>
+                                </label>
+                                <div class="bm-contact-textarea-wrap">
+                                    <i class="fa-solid fa-message"></i>
+                                    <textarea
+                                        id="contact-message"
+                                        name="message"
+                                        rows="5"
+                                        placeholder="Write your message here..."
+                                        required>{{ contact_form.message }}</textarea>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <button class="bm-contact-submit-btn" type="submit">
+                            <span><i class="fa-solid fa-paper-plane"></i></span>
+                            Send Enquiry
+                            <i class="fa-solid fa-arrow-right bm-contact-submit-arrow"></i>
+                        </button>
+
+                        <p class="bm-contact-form-note">
+                            <i class="fa-solid fa-lock"></i>
+                            Your information is submitted through the school's enquiry form.
+                        </p>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
 </main>
 {% endblock %}

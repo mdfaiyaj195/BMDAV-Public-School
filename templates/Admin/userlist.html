@@ -1,0 +1,195 @@
+
+{% extends "Admin/Base.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Message display using SweetAlert -->
+{% if messages %}
+    {% for message in messages %}
+    <script>
+        Swal.fire({
+            text: "{{ message|escapejs }}",
+            icon: "info"
+        });
+    </script>
+    {% endfor %}
+{% endif %}
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="row gx-5 gx-xl-10">
+                <div class="col-lg-12 col-md-12 col-12">
+                    <div class="card card-flush mb-5" style="padding:10px; box-shadow: 0px 4px 4px gray;">
+
+                        <!-- Header -->
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-12">
+                                <a href="javascript:history.back()">
+                                    <i class="fa fa-backward" aria-hidden="true"></i> Back
+                                </a>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-12 text-end">
+                                <a href="{% url 'add-user' %}" class="btn btn-primary btn-sm">
+                                    <i class="fa fa-plus" aria-hidden="true"></i> Add User
+                                </a>
+                            </div>
+                        </div>
+
+                        <h5 class="my-2 bg-success text-white p-2">
+                            User Information
+                        </h5>
+
+                        <!-- User Table -->
+                        <div class="row pt-2">
+                            <div class="col-lg-12 col-md-12 col-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-hover align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No.</th>
+                                                <th>Profile</th>
+                                                <th>Username</th>
+                                                <th>Email</th>
+                                                <th>Phone</th>
+                                                <th>Address</th>
+                                                <th>Company</th>
+                                                <th>Role</th>
+                                                <th>Status</th>
+                                                <th>Create Date</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {% for user in users %}
+                                            <tr>
+                                                <td>{{ forloop.counter }}</td>
+
+                                                <!-- Profile Image -->
+                                                <td>
+                                                    {% if user.profile and user.profile.profile %}
+                                                        <img src="{{ user.profile.profile.url }}"
+                                                             alt="Profile Image"
+                                                             style="width:50px;height:50px;object-fit:cover;border-radius:50%;">
+                                                    {% else %}
+                                                        <img src="{% static 'images/default-avatar.png' %}"
+                                                             alt="Default Profile"
+                                                             style="width:50px;height:50px;object-fit:cover;border-radius:50%;">
+                                                    {% endif %}
+                                                </td>
+
+                                                <td>{{ user.username }}</td>
+
+                                                <td>
+                                                    {{ user.email|default:"—" }}
+                                                </td>
+
+                                                <td>
+                                                    {% if user.profile %}{{ user.profile.phone|default:"—" }}{% else %}—{% endif %}
+                                                </td>
+
+                                                <td>
+                                                    {% if user.profile %}{{ user.profile.address|default:"—" }}{% else %}—{% endif %}
+                                                </td>
+
+                                                <td>
+                                                    {% if user.profile %}{{ user.profile.company_name|default:"—" }}{% else %}—{% endif %}
+                                                </td>
+
+                                                <td>
+                                                    {% if user.is_superuser %}
+                                                        <span class="badge bg-danger">Super Admin</span>
+                                                    {% elif user.profile %}
+                                                        {{ user.profile.get_role_display|default:"—" }}
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </td>
+
+                                                <!-- Status -->
+                                                <td>
+                                                    {% if user.profile and user.profile.status == "Active" %}
+                                                        <span class="badge bg-success">
+                                                            {{ user.profile.status }}
+                                                        </span>
+                                                    {% elif user.profile %}
+                                                        <span class="badge bg-danger">
+                                                            {{ user.profile.status }}
+                                                        </span>
+                                                    {% else %}
+                                                        —
+                                                    {% endif %}
+                                                </td>
+
+                                                <!-- Created Date -->
+                                                <td>
+                                                    {% if user.profile %}{{ user.profile.created_at|date:"Y-m-d H:i:s" }}{% else %}{{ user.date_joined|date:"Y-m-d H:i:s" }}{% endif %}
+                                                </td>
+
+                                                <!-- Action -->
+                                                <td>
+                                                    <a href="{% url 'edit-user' user.id %}" class="btn btn-warning btn-sm" aria-label="Edit {{ user.username }}">
+                                                        <i class="fa fa-pencil" aria-hidden="true"></i> Edit
+                                                    </a>
+                                                    <form action="{% url 'delete-user' user.id %}" method="post" class="delete-form">
+                                                        {% csrf_token %}
+                                                        <button type="submit" class="btn btn-danger btn-sm" aria-label="Delete {{ user.username }}">
+                                                            <i class="fa fa-trash-o" aria-hidden="true"></i> Delete
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="11" class="text-center">
+                                                    No users have been added yet.
+                                                </td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".delete-form").forEach(form => {
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This user will be deleted permanently!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Yes, delete it!"
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+                    form.submit();
+                }
+
+            });
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

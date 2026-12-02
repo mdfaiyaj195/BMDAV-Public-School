@@ -1,0 +1,804 @@
+/* ==========================================
+   B.M. DAV PUBLIC SCHOOL - ADMISSIONS
+   Navy Blue | Royal Blue | White | Gold
+========================================== */
+
+.admissions-premium {
+    --adm-navy: #0b1f3a;
+    --adm-navy-dark: #07162b;
+    --adm-blue: #2457c5;
+    --adm-blue-light: #396dd6;
+    --adm-white: #ffffff;
+    --adm-gold: #c9a44c;
+    --adm-gold-light: #e5ca86;
+
+    background: var(--adm-white);
+    color: var(--adm-navy);
+    overflow: hidden;
+}
+
+.admissions-premium * {
+    box-sizing: border-box;
+}
+
+.admissions-premium a {
+    text-decoration: none;
+}
+
+.adm-container {
+    width: min(1180px, calc(100% - 48px));
+    margin: auto;
+}
+
+.adm-section {
+    padding: 64px 0;
+}
+
+.adm-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--adm-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.adm-section-label::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--adm-gold);
+}
+
+.adm-section h2 {
+    color: var(--adm-navy);
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 0 0 22px;
+}
+
+.adm-section h2 span {
+    color: var(--adm-blue);
+}
+
+.adm-section p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--adm-navy);
+    opacity: .82;
+}
+
+.adm-section-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 32px;
+}
+
+.adm-section-heading .adm-section-label {
+    justify-content: center;
+}
+
+.adm-section-heading h2 {
+    margin-bottom: 15px;
+}
+
+.adm-section-heading p {
+    margin: 0;
+}
+
+/* BUTTONS */
+
+.adm-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 24px;
+    font-size: 14px;
+    font-weight: 750;
+    border-radius: 4px;
+    transition: .3s ease;
+}
+
+.adm-btn i {
+    transition: transform .3s ease;
+}
+
+.adm-btn:hover i {
+    transform: translateX(5px);
+}
+
+.adm-btn-gold {
+    background: var(--adm-gold);
+    color: var(--adm-navy);
+    border: 1px solid var(--adm-gold);
+}
+
+.adm-btn-gold:hover {
+    background: var(--adm-gold-light);
+    border-color: var(--adm-gold-light);
+    color: var(--adm-navy);
+    transform: translateY(-3px);
+}
+
+.adm-btn-blue {
+    background: var(--adm-blue);
+    color: var(--adm-white);
+    border: 1px solid var(--adm-blue);
+}
+
+.adm-btn-blue:hover {
+    background: var(--adm-navy);
+    border-color: var(--adm-navy);
+    color: var(--adm-white);
+    transform: translateY(-3px);
+}
+
+/* OVERVIEW */
+
+.adm-overview-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 38px;
+    align-items: center;
+}
+
+.adm-overview-content h2 span {
+    display: block;
+}
+
+.adm-overview-content p {
+    margin-bottom: 22px;
+}
+
+.adm-text-link {
+    color: var(--adm-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--adm-gold);
+    padding-bottom: 8px;
+}
+
+.adm-text-link i {
+    transition: .3s;
+}
+
+.adm-text-link:hover i {
+    transform: translateX(5px);
+}
+
+.adm-overview-card {
+    position: relative;
+    background: var(--adm-navy);
+    color: var(--adm-white);
+    padding: 42px;
+    border-radius: 5px;
+    overflow: hidden;
+    border-bottom: 4px solid var(--adm-gold);
+    transition: transform .35s ease;
+}
+
+.adm-overview-card:hover {
+    transform: translateY(-8px);
+}
+
+.adm-overview-card::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(201, 164, 76, .25);
+    border-radius: 50%;
+    right: -110px;
+    top: -110px;
+}
+
+.adm-overview-card-icon {
+    width: 68px;
+    height: 68px;
+    background: var(--adm-gold);
+    color: var(--adm-navy);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+}
+
+.adm-card-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    color: var(--adm-gold-light);
+}
+
+.adm-overview-card h3 {
+    font-size: 27px;
+    line-height: 1.4;
+    color: var(--adm-white);
+    margin: 16px 0;
+}
+
+.adm-overview-card p {
+    color: var(--adm-white);
+    opacity: .8;
+}
+
+.adm-card-line {
+    width: 50px;
+    height: 2px;
+    background: var(--adm-gold);
+    margin: 28px 0 18px;
+}
+
+.adm-card-footer {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--adm-gold-light);
+}
+
+/* PROCESS */
+
+.adm-process {
+    background: var(--adm-navy);
+    color: var(--adm-white);
+    padding-left: max(24px, calc((100% - 1180px) / 2));
+    padding-right: max(24px, calc((100% - 1180px) / 2));
+}
+
+.adm-process .adm-section-heading h2 {
+    color: var(--adm-white);
+}
+
+.adm-process .adm-section-heading h2 span {
+    color: var(--adm-gold-light);
+}
+
+.adm-process .adm-section-heading p {
+    color: var(--adm-white);
+    opacity: .75;
+}
+
+.adm-process .adm-section-label {
+    color: var(--adm-gold-light);
+}
+
+.adm-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.adm-process-card {
+    position: relative;
+    padding: 28px 24px;
+    background: var(--adm-white);
+    color: var(--adm-navy);
+    border-radius: 5px;
+    border-top: 3px solid var(--adm-gold);
+    min-height: 250px;
+    transition: .35s ease;
+}
+
+.adm-process-card:hover {
+    transform: translateY(-8px);
+}
+
+.adm-step-number {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--adm-gold);
+}
+
+.adm-step-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    background: var(--adm-blue);
+    color: var(--adm-white);
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.adm-process-card h3 {
+    color: var(--adm-navy);
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.adm-process-card p {
+    color: var(--adm-navy);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* POLICY */
+
+.adm-policy-box {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 25px;
+    align-items: start;
+    padding: 34px;
+    background: var(--adm-white);
+    border: 1px solid rgba(11, 31, 58, .13);
+    border-left: 5px solid var(--adm-gold);
+    box-shadow: 0 15px 45px rgba(11, 31, 58, .06);
+}
+
+.adm-policy-icon {
+    width: 90px;
+    height: 90px;
+    background: var(--adm-navy);
+    color: var(--adm-gold);
+    display: grid;
+    place-items: center;
+    font-size: 32px;
+    border-radius: 4px;
+}
+
+.adm-policy-box h2 {
+    margin-bottom: 12px;
+}
+
+.adm-policy-box p {
+    margin: 0;
+}
+
+/* ELIGIBILITY */
+
+.adm-eligibility-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 38px;
+}
+
+.adm-eligibility-content p {
+    margin-bottom: 28px;
+}
+
+.adm-eligibility-visual {
+    background: var(--adm-blue);
+    padding: 20px;
+    min-height: 370px;
+    display: flex;
+}
+
+.adm-eligibility-visual-inner {
+    border: 1px solid var(--adm-gold);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 35px;
+    color: var(--adm-white);
+}
+
+.adm-eligibility-visual-inner > i {
+    font-size: 55px;
+    color: var(--adm-gold);
+    margin-bottom: 25px;
+}
+
+.adm-eligibility-visual-inner > span {
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    color: var(--adm-gold-light);
+}
+
+.adm-eligibility-visual-inner h3 {
+    color: var(--adm-white);
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.adm-gold-divider {
+    height: 2px;
+    width: 60px;
+    background: var(--adm-gold);
+    margin: 10px auto;
+}
+
+.adm-eligibility-visual-inner p {
+    color: var(--adm-white);
+    opacity: .8;
+    margin: 8px 0 0;
+}
+
+/* FEES */
+
+.adm-fees-box {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 35px;
+    align-items: center;
+    background: var(--adm-navy);
+    padding: 36px;
+    border-radius: 5px;
+    border-bottom: 4px solid var(--adm-gold);
+}
+
+.adm-fees-content h2 {
+    color: var(--adm-white);
+}
+
+.adm-fees-content h2 span {
+    color: var(--adm-gold-light);
+}
+
+.adm-fees-content p {
+    color: var(--adm-white);
+    opacity: .8;
+    margin-bottom: 28px;
+}
+
+.adm-fees-icon {
+    min-height: 230px;
+    border: 1px solid rgba(201, 164, 76, .6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: var(--adm-white);
+    padding: 25px;
+}
+
+.adm-fees-icon i {
+    font-size: 55px;
+    color: var(--adm-gold);
+    margin-bottom: 25px;
+}
+
+.adm-fees-icon span {
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.adm-fees-icon small {
+    color: var(--adm-white);
+    opacity: .7;
+    margin-top: 10px;
+}
+
+/* ENQUIRY */
+
+.adm-enquiry {
+    background: var(--adm-blue);
+    padding: 58px 24px;
+}
+
+.adm-enquiry-inner {
+    max-width: 800px;
+    text-align: center;
+    margin: auto;
+}
+
+.adm-enquiry-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    background: var(--adm-gold);
+    color: var(--adm-navy);
+    border-radius: 50%;
+    font-size: 27px;
+    margin: 0 auto 25px;
+}
+
+.adm-enquiry .adm-section-label {
+    color: var(--adm-gold-light);
+    justify-content: center;
+}
+
+.adm-enquiry h2 {
+    color: var(--adm-white);
+}
+
+.adm-enquiry h2 span {
+    color: var(--adm-gold-light);
+}
+
+.adm-enquiry p {
+    color: var(--adm-white);
+    opacity: .85;
+    max-width: 700px;
+    margin: 0 auto 30px;
+}
+
+.adm-enquiry .adm-btn {
+    margin-top: 10px;
+}
+
+/* FORMS */
+
+.adm-forms-grid {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    gap: 35px;
+    align-items: center;
+}
+
+.adm-forms-content p {
+    margin-bottom: 28px;
+}
+
+.adm-form-icon {
+    width: 230px;
+    height: 230px;
+    background: var(--adm-navy);
+    display: grid;
+    place-items: center;
+    color: var(--adm-gold);
+    font-size: 75px;
+    border-radius: 50%;
+    margin: auto;
+    border: 10px solid var(--adm-white);
+    outline: 1px solid var(--adm-gold);
+}
+
+/* FAQ */
+
+.adm-faq {
+    background: var(--adm-white);
+}
+
+.adm-faq-list {
+    max-width: 850px;
+    margin: auto;
+}
+
+.adm-faq-item {
+    border: 1px solid rgba(11, 31, 58, .16);
+    margin-bottom: 12px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--adm-white);
+    transition: .3s ease;
+}
+
+.adm-faq-item[open] {
+    border-color: var(--adm-gold);
+    box-shadow: 0 8px 25px rgba(11, 31, 58, .05);
+}
+
+.adm-faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: var(--adm-navy);
+    font-weight: 750;
+    font-size: 16px;
+}
+
+.adm-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.adm-faq-item summary i {
+    color: var(--adm-blue);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.adm-faq-item[open] summary i {
+    transform: rotate(45deg);
+    color: var(--adm-gold);
+}
+
+.adm-faq-answer {
+    padding: 0 25px 22px;
+    animation: admFadeUp .3s ease;
+}
+
+.adm-faq-answer p {
+    margin: 0;
+    font-size: 15px;
+}
+
+/* ANIMATION */
+
+@keyframes admFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+    .adm-section {
+        padding: 64px 0;
+    }
+
+    .adm-overview-grid,
+    .adm-eligibility-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .adm-process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .adm-process-card {
+        min-height: 250px;
+    }
+
+    .adm-fees-box {
+        grid-template-columns: 1fr 230px;
+        padding: 40px;
+        gap: 30px;
+    }
+
+    .adm-policy-box {
+        padding: 35px;
+    }
+
+    .adm-forms-grid {
+        grid-template-columns: 1fr 200px;
+        gap: 30px;
+    }
+
+    .adm-form-icon {
+        width: 180px;
+        height: 180px;
+        font-size: 60px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .adm-container {
+        width: calc(100% - 32px);
+    }
+
+    .adm-section {
+        padding: 44px 0;
+    }
+
+    .adm-section h2 {
+        font-size: 32px;
+        letter-spacing: -.5px;
+    }
+
+    .adm-section p {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .adm-section-heading {
+        margin-bottom: 28px;
+    }
+
+    .adm-btn {
+        padding: 14px 18px;
+        width: 100%;
+    }
+
+    .adm-overview-grid,
+    .adm-eligibility-grid,
+    .adm-fees-box,
+    .adm-forms-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .adm-overview-card {
+        padding: 30px;
+    }
+
+    .adm-overview-card h3 {
+        font-size: 24px;
+    }
+
+    .adm-process {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .adm-process-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .adm-process-card {
+        min-height: auto;
+        padding: 28px 24px;
+    }
+
+    .adm-policy-box {
+        grid-template-columns: 1fr;
+        padding: 28px 24px;
+        gap: 20px;
+    }
+
+    .adm-policy-icon {
+        width: 65px;
+        height: 65px;
+        font-size: 24px;
+    }
+
+    .adm-eligibility-visual {
+        min-height: 300px;
+        padding: 15px;
+    }
+
+    .adm-eligibility-visual-inner {
+        padding: 25px 15px;
+    }
+
+    .adm-eligibility-visual-inner h3 {
+        font-size: 25px;
+    }
+
+    .adm-fees-box {
+        padding: 30px 24px;
+    }
+
+    .adm-fees-icon {
+        min-height: 180px;
+    }
+
+    .adm-enquiry {
+        padding: 48px 16px;
+    }
+
+    .adm-enquiry h2 {
+        font-size: 30px;
+    }
+
+    .adm-form-icon {
+        width: 160px;
+        height: 160px;
+        font-size: 55px;
+    }
+
+    .adm-faq-item summary {
+        padding: 18px 16px;
+        font-size: 14px;
+    }
+
+    .adm-faq-answer {
+        padding: 0 16px 18px;
+    }
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .admissions-premium *,
+    .admissions-premium *::before,
+    .admissions-premium *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,87 @@
+{% extends "Admin/Base.html" %}
+
+{% block head_title %}Enquiry Details | Admin Panel{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <h4 class="mb-0">Student Enquiry Details</h4>
+                    <a href="{% url 'student_enquiry_list' %}" class="btn btn-light btn-sm">
+                        <i class="fa fa-arrow-left"></i> Back to enquiries
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <strong>Student name</strong>
+                            <p>{{ enquiry.student_name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Parent / Guardian</strong>
+                            <p>{{ enquiry.Guardian_name }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Applying for class</strong>
+                            <p>{{ enquiry.applying_for_class }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Date of birth</strong>
+                            <p>{% if enquiry.dob %}{{ enquiry.dob|date:"d-m-Y" }}{% else %}Not provided{% endif %}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Gender</strong>
+                            <p>{% if enquiry.gender %}{{ enquiry.get_gender_display }}{% else %}Not provided{% endif %}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Mobile</strong>
+                            <p><a href="tel:{{ enquiry.mobile }}">{{ enquiry.mobile }}</a></p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Email</strong>
+                            <p>
+                                {% if enquiry.email %}
+                                <a href="mailto:{{ enquiry.email }}">{{ enquiry.email }}</a>
+                                {% else %}
+                                Not provided
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Previous school</strong>
+                            <p>{{ enquiry.previous_school|default:"Not provided" }}</p>
+                        </div>
+                        <div class="col-12">
+                            <strong>Residential address</strong>
+                            <p>{{ enquiry.residential_address|default:"Not provided"|linebreaksbr }}</p>
+                        </div>
+                        <div class="col-12">
+                            <strong>Enquiry message</strong>
+                            <p>{{ enquiry.message|linebreaksbr }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Received</strong>
+                            <p>{{ enquiry.created_at|date:"d-m-Y H:i" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Last updated</strong>
+                            <p>{{ enquiry.updated_at|date:"d-m-Y H:i" }}</p>
+                        </div>
+                    </div>
+
+                    <form action="{% url 'delete_student_enquiry' enquiry.id %}" method="post"
+                          onsubmit="return confirm('Delete this student enquiry?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fa fa-trash"></i> Delete enquiry
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

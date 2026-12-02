@@ -1,0 +1,172 @@
+
+{% extends "Admin/Base.html" %}
+{% block content %}
+{% load static %}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- Success/Error Messages -->
+{% if messages %}
+    {% for message in messages %}
+    <script>
+        Swal.fire({
+            text: "{{ message|escapejs }}",
+            icon: "{% if message.tags == 'success' %}success{% else %}error{% endif %}"
+        });
+    </script>
+    {% endfor %}
+{% endif %}
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="row gx-5 gx-xl-10">
+
+                <div class="col-lg-12 col-md-12 col-12">
+                    <div class="card card-flush mb-5"
+                         style="padding:10px; box-shadow: 0px 4px 4px gray;">
+
+                        <!-- Back Button -->
+                        <div class="row">
+                            <div class="col-lg-12 col-md-12 col-12">
+                                <a href="javascript:history.back()">
+                                    <i class="fa fa-backward" aria-hidden="true"></i> Back
+                                </a>
+                            </div>
+                        </div>
+
+                        <h5 style="margin-top:10px;"
+                            class="my-2 bg-success text-white p-2">
+                            Add User Information
+                        </h5>
+
+                        <!-- Add User Form -->
+                        <form action="{% url 'add-user' %}"
+                              method="post"
+                              enctype="multipart/form-data">
+
+                            {% csrf_token %}
+
+                            <div class="row pt-2">
+
+                                <!-- Username -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Username</label>
+                                    <input type="text"
+                                           required
+                                           class="form-control form-control-sm"
+                                           placeholder="Enter Username"
+                                           name="username">
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Email ID</label>
+                                    <input type="email"
+                                           required
+                                           class="form-control form-control-sm"
+                                           placeholder="Enter Email"
+                                           name="email">
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Phone</label>
+                                    <input type="text"
+                                           class="form-control form-control-sm"
+                                           placeholder="Enter Phone Number"
+                                           name="phone"
+                                           maxlength="15">
+                                </div>
+
+                                <!-- Company Name -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Company Name</label>
+                                    <input type="text"
+                                           class="form-control form-control-sm"
+                                           placeholder="Enter Company Name"
+                                           name="company_name">
+                                </div>
+
+                                <!-- Role -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Role</label>
+                                    <select name="role" class="form-control form-control-sm" required>
+                                        {% for value, label in role_choices %}
+                                        <option value="{{ value }}" {% if value == "admin" %}selected{% endif %}>{{ label }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <!-- Profile Image -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Profile Image</label>
+                                    <input type="file"
+                                           class="form-control form-control-sm"
+                                           name="profile"
+                                           accept="image/*">
+                                </div>
+
+                                <!-- Address -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Address</label>
+                                    <textarea class="form-control form-control-sm"
+                                              placeholder="Enter Address"
+                                              name="address"
+                                              rows="3"></textarea>
+                                </div>
+
+                                <!-- Password -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Password</label>
+                                    <input type="password"
+                                           required
+                                           class="form-control form-control-sm"
+                                           placeholder="Enter Password"
+                                           name="password"
+                                           minlength="8">
+                                </div>
+
+                                <!-- Confirm Password -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Confirm Password</label>
+                                    <input type="password"
+                                           required
+                                           class="form-control form-control-sm"
+                                           placeholder="Confirm Password"
+                                           name="confirm_password"
+                                           minlength="8">
+                                </div>
+
+                                <!-- Status -->
+                                <div class="col-lg-6 col-md-6 col-12 mb-4">
+                                    <label>Status</label>
+                                    <select name="status"
+                                            class="form-control form-control-sm"
+                                            required>
+                                        <option value="Active">Active</option>
+                                        <option value="Inactive">Inactive</option>
+                                    </select>
+                                </div>
+
+                                <!-- Submit -->
+                                <div class="col-lg-12 col-md-12 col-12 mb-4">
+                                    <button type="submit"
+                                            style="float:right; margin-right:20px;"
+                                            class="btn btn-info">
+                                        Submit
+                                    </button>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

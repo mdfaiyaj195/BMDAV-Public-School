@@ -1,92 +1,328 @@
 {% extends 'Home/Base.html' %}
 {% load static %}
+
 {% block title %}Admissions | B.M. DAV Public School{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'css/section-pages.css' %}">{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/admissions.css' %}">
+{% endblock %}
+
 {% block content %}
-<main class="information-page">
-    <div class="information-container">
-        <nav class="information-breadcrumb" aria-label="Breadcrumb"><a href="{% url 'index' %}">Home</a><i class="fa-solid fa-chevron-right"></i><span>Admissions</span></nav>
-        <section class="information-hero">
-            <div class="information-hero-content">
-                <span class="information-eyebrow">JOIN OUR COMMUNITY</span>
-                <h1>Admissions</h1>
-                <p>Begin your child's journey with a school community that values learning, character and possibility.</p>
-                <div class="information-hero-meta"><span><i class="fa-solid fa-user-plus"></i>Start a conversation</span><span><i class="fa-solid fa-people-group"></i>Family partnership</span></div>
-            </div>
-            <div class="information-hero-mark" aria-hidden="true">A</div>
-        </section>
-        <section class="information-overview" id="admission-overview">
-            <span class="information-kicker">WELCOME FAMILIES</span>
-            <h2>Admission Overview</h2>
-            <p>Our admissions team welcomes families to learn more about the school and the opportunities available to students. Contact the school office for current admission information, guidance and the next steps for your enquiry.</p>
-            <a class="topic-back-link" href="{% url 'contact' %}"><i class="fa-solid fa-envelope"></i>Contact the School</a>
-        </section>
+<main class="admissions-premium">
 
-        <section class="information-static-section" id="admission-process">
-            <span class="information-kicker">HOW TO APPLY</span>
-            <h2>Admission Process</h2>
-            <ol class="admission-steps">
-                <li><strong>Make an enquiry</strong><span>Contact the school to learn about availability and the current admission schedule.</span></li>
-                <li><strong>Collect the application form</strong><span>Request the current admission form and instructions from the school office.</span></li>
-                <li><strong>Submit the application</strong><span>Complete the form and provide the documents requested by the school.</span></li>
-                <li><strong>Follow the school's guidance</strong><span>The school will inform families about any further interaction, review or next steps.</span></li>
-            </ol>
-        </section>
+    <div class="adm-container">
 
-        <section class="information-static-section" id="admission-policy">
-            <span class="information-kicker">FAIR AND TRANSPARENT</span>
-            <h2>Admission Policy</h2>
-            <p>Admissions are considered in accordance with the school's current policy, available places and applicable education requirements. Families should provide complete and accurate information with their application and follow the instructions and timelines communicated by the school.</p>
-        </section>
+        <!-- OVERVIEW -->
+        <section class="adm-section adm-overview" id="admission-overview">
+            <div class="adm-overview-grid">
 
-        <section class="information-static-section" id="eligibility-criteria">
-            <span class="information-kicker">WHO MAY APPLY</span>
-            <h2>Eligibility Criteria</h2>
-            <p>Eligibility depends on the class applied for and the student's age, previous education and required records. Please contact the school office for the current class-wise criteria and document checklist before submitting an application.</p>
-        </section>
+                <div class="adm-overview-content">
+                    <span class="adm-section-label">WELCOME TO B.M. DAV</span>
+                    <h2>
+                        A Place Where
+                        <span>Potential Becomes Purpose</span>
+                    </h2>
 
-        <section class="information-static-section" id="fee-structure">
-            <span class="information-kicker">FEE INFORMATION</span>
-            <h2>Fee Structure</h2>
-            <p>This is an informational section. Fees may vary by class and academic year; the current fee schedule and payment details are available from the school office. Please confirm the applicable amounts directly with the school before making a payment.</p>
-        </section>
+                    <p>
+                        {{ admission.overview|default:"At B.M. DAV Public School, we believe that every child deserves an opportunity to learn, grow and discover their unique abilities. Our admission journey begins with a shared commitment between school and family to support each learner." }}
+                    </p>
 
-        <section class="information-static-section" id="online-admission-enquiry">
-            <span class="information-kicker">GET IN TOUCH</span>
-            <h2>Online Admission Enquiry</h2>
-            <p>Families can send an enquiry through the school's contact page. Include the student's name, class of interest and a way to reach you so the school can guide you on availability and the next steps.</p>
-            <a class="topic-back-link" href="{% url 'contact' %}"><i class="fa-solid fa-paper-plane"></i>Send an Enquiry</a>
-        </section>
+                    <a href="{% url 'contact' %}" class="adm-text-link">
+                        Connect with our school
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
 
-        <section class="information-static-section" id="admission-forms">
-            <span class="information-kicker">APPLICATION DOCUMENTS</span>
-            <h2>Download Admission Forms</h2>
-            <p>Use the current admission form issued by the school for the relevant academic year. As no downloadable form is published here, please contact the school office to request the latest form and instructions.</p>
-            <a class="topic-back-link" href="{% url 'contact' %}"><i class="fa-solid fa-file-arrow-down"></i>Request the Admission Form</a>
-        </section>
+                <div class="adm-overview-card">
+                    <div class="adm-overview-card-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
 
-        <section class="information-static-section" id="admission-faqs">
-            <span class="information-kicker">QUICK ANSWERS</span>
-            <h2>FAQs</h2>
-            <div class="admission-faq-list">
-                <details>
-                    <summary>How can I check whether a class has seats available?</summary>
-                    <p>Contact the school office with the class you are interested in. Availability can change during the admission period.</p>
-                </details>
-                <details>
-                    <summary>Which documents should I submit?</summary>
-                    <p>The required documents depend on the class and current admission policy. The school office can provide the latest checklist.</p>
-                </details>
-                <details>
-                    <summary>Where can I get the admission form?</summary>
-                    <p>Please contact the school office to request the current form and submission instructions.</p>
-                </details>
-                <details>
-                    <summary>How can I confirm the fee amount?</summary>
-                    <p>Request the current class-wise fee schedule directly from the school before making a payment.</p>
-                </details>
+                    <span class="adm-card-label">ADMISSIONS</span>
+                    <h3>Every Great Journey Begins with a First Step.</h3>
+
+                    <p>
+                        {{ admission.overview_card_text|default:"We welcome families who value curiosity, discipline, creativity and lifelong learning." }}
+                    </p>
+
+                    <div class="adm-card-line"></div>
+                    <span class="adm-card-footer">B.M. DAV Public School</span>
+                </div>
+
             </div>
         </section>
+
+        <!-- PROCESS -->
+        <section class="adm-section adm-process" id="admission-process">
+            <div class="adm-section-heading">
+                <span class="adm-section-label">YOUR PATH TO OUR SCHOOL</span>
+                <h2>Admission <span>Process</span></h2>
+                <p>
+                    {{ admission.process_intro|default:"Our admission process is designed to guide families through each step with clarity and support." }}
+                </p>
+            </div>
+
+            <div class="adm-process-grid">
+                {% for step in admission_steps %}
+                <article class="adm-process-card">
+                    <span class="adm-step-number">
+                        {% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}
+                    </span>
+
+                    <div class="adm-step-icon">
+                        {% if forloop.counter == 1 %}
+                            <i class="fa-solid fa-comments"></i>
+                        {% elif forloop.counter == 2 %}
+                            <i class="fa-solid fa-file-lines"></i>
+                        {% elif forloop.counter == 3 %}
+                            <i class="fa-solid fa-file-circle-check"></i>
+                        {% else %}
+                            <i class="fa-solid fa-handshake"></i>
+                        {% endif %}
+                    </div>
+
+                    <h3>{{ step.title }}</h3>
+                    <p>{{ step.description }}</p>
+                </article>
+                {% empty %}
+
+                <article class="adm-process-card">
+                    <span class="adm-step-number">01</span>
+                    <div class="adm-step-icon">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <h3>Make an Enquiry</h3>
+                    <p>Contact the school to enquire about admission availability and the current schedule.</p>
+                </article>
+
+                <article class="adm-process-card">
+                    <span class="adm-step-number">02</span>
+                    <div class="adm-step-icon">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h3>Collect the Form</h3>
+                    <p>Obtain the application form and admission instructions from the school office.</p>
+                </article>
+
+                <article class="adm-process-card">
+                    <span class="adm-step-number">03</span>
+                    <div class="adm-step-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+                    <h3>Submit Application</h3>
+                    <p>Complete the application and submit the required documents as instructed.</p>
+                </article>
+
+                <article class="adm-process-card">
+                    <span class="adm-step-number">04</span>
+                    <div class="adm-step-icon">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3>Next Steps</h3>
+                    <p>Follow the guidance provided by the school for further admission formalities.</p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- POLICY -->
+        <section class="adm-section adm-policy" id="admission-policy">
+            <div class="adm-policy-box">
+                <div class="adm-policy-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div>
+                    <span class="adm-section-label">FAIR & TRANSPARENT</span>
+                    <h2>Admission <span>Policy</span></h2>
+
+                    <p>
+                        {{ admission.policy|default:"Admissions are considered in accordance with the school's current admission policy, availability of seats and applicable education requirements. Applicants and their families are expected to provide complete and accurate information and follow the instructions and timelines communicated by the school." }}
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ELIGIBILITY -->
+        <section class="adm-section adm-eligibility" id="eligibility-criteria">
+            <div class="adm-eligibility-grid">
+
+                <div class="adm-eligibility-content">
+                    <span class="adm-section-label">WHO MAY APPLY</span>
+                    <h2>Eligibility <span>Criteria</span></h2>
+
+                    <p>
+                        {{ admission.eligibility|default:"Eligibility for admission depends on the class applied for, the student's age, previous education and the records required under the school's current admission guidelines. Families are encouraged to contact the school office for class-wise eligibility details." }}
+                    </p>
+
+                    <a href="{% url 'contact' %}" class="adm-btn adm-btn-blue">
+                        Ask about eligibility
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="adm-eligibility-visual">
+                    <div class="adm-eligibility-visual-inner">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>LEARN</span>
+                        <h3>Grow with Confidence</h3>
+                        <div class="adm-gold-divider"></div>
+                        <p>Knowledge. Character. Opportunity.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FEES -->
+        <section class="adm-section adm-fees" id="fee-structure">
+            <div class="adm-fees-box">
+
+                <div class="adm-fees-content">
+                    <span class="adm-section-label">FEE INFORMATION</span>
+                    <h2>Fee <span>Structure</span></h2>
+
+                    <p>
+                        {{ admission.fee_description|default:"The school's fee structure may vary by class and academic year. Families can request the current fee schedule, payment details and applicable information directly from the school office." }}
+                    </p>
+
+                    <a href="{% url 'contact' %}" class="adm-btn adm-btn-gold">
+                        Request Fee Details
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="adm-fees-icon">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>FEE DETAILS</span>
+                    <small>Official school information</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ONLINE ENQUIRY -->
+        <section class="adm-section adm-enquiry" id="admission-enquiry">
+            <div class="adm-enquiry-inner">
+                <div class="adm-enquiry-icon">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+
+                <span class="adm-section-label">TAKE THE FIRST STEP</span>
+                <h2>Online Admission <span>Enquiry</span></h2>
+
+                <p>
+                    {{ admission.enquiry_description|default:"Interested in joining B.M. DAV Public School? Connect with our school team for information about admission availability, application requirements and the next steps." }}
+                </p>
+
+                <a href="{% url 'contact' %}" class="adm-btn adm-btn-gold">
+                    Send Your Enquiry
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- FORMS -->
+        <section class="adm-section adm-forms" id="admission-forms">
+            <div class="adm-forms-grid">
+
+                <div class="adm-forms-content">
+                    <span class="adm-section-label">APPLICATION DOCUMENTS</span>
+                    <h2>Admission <span>Forms</span></h2>
+
+                    <p>
+                        {{ admission.form_description|default:"Request the latest admission form and supporting instructions from the school office. Please ensure that you use the form applicable to the current academic year." }}
+                    </p>
+
+                    {% if admission.admission_form %}
+                    <a href="{{ admission.admission_form.url }}" class="adm-btn adm-btn-blue" target="_blank">
+                        Download Admission Form
+                        <i class="fa-solid fa-download"></i>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'contact' %}" class="adm-btn adm-btn-blue">
+                        Request Admission Form
+                        <i class="fa-solid fa-file-arrow-down"></i>
+                    </a>
+                    {% endif %}
+                </div>
+
+                <div class="adm-form-icon">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FAQs -->
+        <section class="adm-section adm-faq" id="admission-faqs">
+            <div class="adm-section-heading">
+                <span class="adm-section-label">HELP FOR FAMILIES</span>
+                <h2>Frequently Asked <span>Questions</span></h2>
+                <p>
+                    {{ admission.faq_intro|default:"Find answers to common questions about the admission process." }}
+                </p>
+            </div>
+
+            <div class="adm-faq-list">
+
+                {% for faq in admission_faqs %}
+                <details class="adm-faq-item">
+                    <summary>
+                        <span>{{ faq.question }}</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </summary>
+                    <div class="adm-faq-answer">
+                        <p>{{ faq.answer }}</p>
+                    </div>
+                </details>
+                {% empty %}
+
+                <details class="adm-faq-item">
+                    <summary>
+                        <span>How can I check seat availability?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </summary>
+                    <div class="adm-faq-answer">
+                        <p>Contact the school office with the class you are interested in. Availability may change during the admission period.</p>
+                    </div>
+                </details>
+
+                <details class="adm-faq-item">
+                    <summary>
+                        <span>Which documents are required?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </summary>
+                    <div class="adm-faq-answer">
+                        <p>The documents required depend on the class and current admission policy. The school office can provide the latest checklist.</p>
+                    </div>
+                </details>
+
+                <details class="adm-faq-item">
+                    <summary>
+                        <span>Where can I get an admission form?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </summary>
+                    <div class="adm-faq-answer">
+                        <p>Contact the school office to request the current admission form and submission instructions.</p>
+                    </div>
+                </details>
+
+                <details class="adm-faq-item">
+                    <summary>
+                        <span>How can I confirm the fee structure?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </summary>
+                    <div class="adm-faq-answer">
+                        <p>Request the current class-wise fee schedule directly from the school office.</p>
+                    </div>
+                </details>
+
+                {% endfor %}
+            </div>
+        </section>
+
     </div>
 </main>
 {% endblock %}

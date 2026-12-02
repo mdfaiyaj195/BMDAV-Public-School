@@ -1,0 +1,68 @@
+{% extends 'Home/Base.html' %}
+{% load static %}
+
+{% block title %}Video Gallery | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/media-gallery.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="media-gallery-page">
+    <section class="media-gallery-details-section">
+        <header class="media-gallery-details-heading">
+            <span class="media-gallery-section-label">MEDIA &amp; GALLERY</span>
+            <h1>Video Gallery</h1>
+        </header>
+
+        {% if video_gallery %}
+        <div class="media-gallery-items">
+            {% for item in video_gallery %}
+            <figure class="media-gallery-item">
+                <video controls preload="metadata">
+                    <source src="{{ item.video.url }}">
+                    Your browser does not support the video tag.
+                </video>
+                {% if item.title %}
+                <figcaption>{{ item.title }}</figcaption>
+                {% endif %}
+            </figure>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="media-gallery-empty">No videos are available.</p>
+        {% endif %}
+    </section>
+
+        <section class="media-gallery-events-section" id="events-gallery-details">
+            <div class="media-gallery-details-section">
+                <header class="media-gallery-details-heading">
+                    <span class="media-gallery-section-label">EVENTS</span>
+                    <h2>School Events</h2>
+                </header>
+                {% if events %}
+                <div class="media-gallery-events-grid">
+                    {% for event in events %}
+                    <article class="media-gallery-event">
+                        {% if event.image %}
+                        <img src="{{ event.image.url }}" alt="{{ event.title }}" loading="lazy">
+                        {% endif %}
+                        <div class="media-gallery-event-content">
+                            <time class="media-gallery-event-date"
+                                  datetime="{{ event.create_date|date:'Y-m-d' }}">
+                                {{ event.create_date|date:"d M Y" }}
+                            </time>
+                            <h3>{{ event.title }}</h3>
+                            <p>{{ event.description }}</p>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="media-gallery-empty">No events are available.</p>
+                {% endif %}
+            </div>
+        </section>
+</main>
+{% endblock %}

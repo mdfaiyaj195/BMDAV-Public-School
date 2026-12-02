@@ -1,77 +1,381 @@
+
 {% extends 'Home/Base.html' %}
 {% load static %}
+
 {% block title %}About the School | B.M. DAV Public School{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'css/section-pages.css' %}">{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
 {% block content %}
-<main class="information-page">
-    <div class="information-container">
-        <nav class="information-breadcrumb" aria-label="Breadcrumb"><a href="{% url 'index' %}">Home</a><i class="fa-solid fa-chevron-right"></i><span>About the School</span></nav>
-        <section class="information-hero">
-            <div class="information-hero-content">
-                <span class="information-eyebrow">OUR SCHOOL</span>
-                <h1>About the School</h1>
-                <p>Discover the values, people and purpose that shape the B.M. DAV Public School community.</p>
-                <div class="information-hero-meta"><span><i class="fa-solid fa-landmark"></i>A proud heritage</span><span><i class="fa-solid fa-heart"></i>Learning with purpose</span></div>
+
+<main class="bm-about">
+
+    <!-- HERO -->
+    <section class="bm-about-hero">
+
+        <div class="bm-about-hero-content">
+            <span class="bm-about-overline">
+                <span class="bm-about-overline-line"></span>
+                ROOTED IN VALUES · READY FOR TOMORROW
+            </span>
+
+            <h1>
+                Education that<br>
+                <span>shapes tomorrow.</span>
+            </h1>
+
+            <p>
+                Discover a school where knowledge, character, curiosity
+                and confidence come together to create a brighter future
+                for every learner.
+            </p>
+
+            <div class="bm-about-hero-buttons">
+                <a href="#bm-about-vision" class="bm-about-btn-primary">
+                    Discover Our Purpose
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <a href="#bm-about-leadership" class="bm-about-btn-outline">
+                    Meet Our Leadership
+                </a>
             </div>
-            <div class="information-hero-mark" aria-hidden="true">B</div>
-        </section>
-        <section class="information-overview" id="about-school">
-            <span class="information-kicker">WELCOME</span>
-            <h2>A community built around every learner</h2>
-            <p>B.M. DAV Public School is committed to nurturing confident, thoughtful and responsible learners. We bring together caring guidance, meaningful learning and a supportive school environment so students can grow in knowledge, character and purpose.</p>
-            <a class="topic-back-link" href="{% url 'index' %}"><i class="fa-solid fa-arrow-left"></i>Return to Home</a>
-        </section>
 
-        <section class="information-static-section" id="school-history">
-            <span class="information-kicker">OUR JOURNEY</span>
-            <h2>School History</h2>
-            <p>B.M. DAV Public School was established to provide students with a strong foundation for lifelong learning. The school continues to bring learners, families and educators together in a supportive community focused on knowledge, character and growth.</p>
-        </section>
+            <div class="bm-about-hero-bottom">
+                <div class="bm-about-hero-feature">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Academic Excellence</span>
+                </div>
 
-        <section class="information-static-section" id="vision-mission">
-            <span class="information-kicker">OUR PURPOSE</span>
-            <h2>Vision and Mission</h2>
-            <div class="information-content-grid">
-                <article class="information-info-card">
-                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                    <h3>Our Vision</h3>
-                    <p>To nurture confident, compassionate and capable individuals who use their knowledge and values to contribute positively to society.</p>
-                </article>
-                <article class="information-info-card">
-                    <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
-                    <h3>Our Mission</h3>
-                    <p>To provide a balanced and supportive education that encourages academic growth, creativity, discipline, respect and responsibility.</p>
-                </article>
+                <div class="bm-about-hero-feature">
+                    <i class="fa-solid fa-heart"></i>
+                    <span>Values & Character</span>
+                </div>
+
+                <div class="bm-about-hero-feature">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Future Ready</span>
+                </div>
             </div>
-        </section>
+        </div>
 
-        <section class="information-static-section" id="chairman-message">
-            <span class="information-kicker">LEADERSHIP</span>
-            <h2>Chairman's Message</h2>
-            <blockquote class="information-message-card">
-                <p>Education helps young people discover their abilities and prepare for the future. We are committed to providing an encouraging environment where every student can learn, grow in character and work towards their potential. We value the partnership between students, families and teachers in building a strong school community.</p>
-            </blockquote>
-        </section>
+        <div class="bm-about-hero-image">
+            {% if hero_image %}
+                <img src="{{ hero_image.image.url }}"
+                     alt="B.M. DAV Public School campus">
+            {% else %}
+                <div class="bm-about-placeholder">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>B.M. DAV</span>
+                    <small>PUBLIC SCHOOL</small>
+                </div>
+            {% endif %}
 
-        <section class="information-static-section" id="principal-message">
-            <span class="information-kicker">FROM THE PRINCIPAL</span>
-            <h2>Principal's Message</h2>
-            <blockquote class="information-message-card">
-                <p>At B.M. DAV Public School, we aim to make learning engaging, inclusive and meaningful. Our teachers encourage students to stay curious, work with dedication and treat others with kindness and respect. Together, we strive to help each learner become confident, responsible and ready for the opportunities ahead.</p>
-            </blockquote>
-        </section>
+            <div class="bm-about-image-label">
+                <span class="bm-about-label-icon">
+                    <i class="fa-solid fa-star"></i>
+                </span>
+                <div>
+                    <strong>Learning with purpose</strong>
+                    <span>Growing with values</span>
+                </div>
+            </div>
 
-        <section class="information-static-section" id="school-management">
-            <span class="information-kicker">GOVERNANCE</span>
+            <div class="bm-about-image-decoration"></div>
+        </div>
+
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="bm-about-intro" id="bm-about-intro">
+
+        <div class="bm-about-intro-label">
+            <span class="bm-about-section-number">01</span>
+            <span>WELCOME TO B.M. DAV</span>
+        </div>
+
+        <div class="bm-about-intro-content">
+            <h2>
+                A place where every
+                <span>learner belongs.</span>
+            </h2>
+
+            <div class="bm-about-intro-text">
+                {% if brand.about_brand %}
+                    <p>{{ brand.about_brand|linebreaksbr }}</p>
+                {% else %}
+                    <p>
+                        At B.M. DAV Public School, education is more than
+                        the pursuit of knowledge. It is a journey of discovery,
+                        growth and character building. We strive to create
+                        a supportive learning environment where every student
+                        is encouraged to think independently, explore new
+                        ideas and develop confidence.
+                    </p>
+                    <p>
+                        Through academic learning, meaningful activities and
+                        strong values, we prepare our students to face the
+                        future with responsibility, kindness and courage.
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SCHOOL VALUES -->
+    <section class="bm-about-values">
+
+        <div class="bm-about-value-card">
+            <div class="bm-about-value-icon">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3>Knowledge</h3>
+            <p>
+                Inspiring curiosity, critical thinking and a lifelong
+                love of learning.
+            </p>
+        </div>
+
+        <div class="bm-about-value-card">
+            <div class="bm-about-value-icon">
+                <i class="fa-solid fa-shield-heart"></i>
+            </div>
+            <h3>Character</h3>
+            <p>
+                Building integrity, respect, discipline and compassion
+                in everyday life.
+            </p>
+        </div>
+
+        <div class="bm-about-value-card">
+            <div class="bm-about-value-icon">
+                <i class="fa-solid fa-rocket"></i>
+            </div>
+            <h3>Growth</h3>
+            <p>
+                Encouraging every learner to discover strengths and
+                reach their potential.
+            </p>
+        </div>
+
+        <div class="bm-about-value-card">
+            <div class="bm-about-value-icon">
+                <i class="fa-solid fa-people-group"></i>
+            </div>
+            <h3>Community</h3>
+            <p>
+                Growing together through teamwork, belonging and
+                shared responsibility.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- HISTORY -->
+    <section class="bm-about-history" id="bm-about-history">
+
+        <div class="bm-about-history-image">
+            {% if history_image %}
+                <img src="{{ history_image.image.url }}"
+                     alt="B.M. DAV Public School">
+            {% else %}
+                <div class="bm-about-placeholder bm-about-placeholder-history">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>B.M. DAV</span>
+                    <small>OUR JOURNEY</small>
+                </div>
+            {% endif %}
+
+            <div class="bm-about-history-image-caption">
+                A community united by education
+            </div>
+        </div>
+
+        <div class="bm-about-history-content">
+
+            <div class="bm-about-section-label">
+                <span class="bm-about-section-number">02</span>
+                <span>OUR HERITAGE</span>
+            </div>
+
+            <h2>
+                A journey built on
+                <span>purpose & values.</span>
+            </h2>
+
+            <p>
+                B.M. DAV Public School stands on a lasting belief in the
+                transformative power of education. Learning, shared
+                experiences and the commitment of our school community
+                shape the journey of every student.
+            </p>
+
+            <p>
+                Our commitment remains to create meaningful educational
+                experiences that help students grow intellectually,
+                socially and emotionally, preparing them to contribute
+                positively to the world around them.
+            </p>
+
+            <a href="#bm-about-vision" class="bm-about-text-link">
+                What guides us
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- VISION & MISSION -->
+    <section class="bm-about-purpose" id="bm-about-vision">
+
+        <div class="bm-about-purpose-heading">
+            <div class="bm-about-section-label">
+                <span class="bm-about-section-number">03</span>
+                <span>OUR PURPOSE</span>
+            </div>
+
+            <h2>
+                A vision for learning.<br>
+                <span>A mission for life.</span>
+            </h2>
+
+            <p>
+                Our purpose shapes the way we teach, learn, lead
+                and inspire.
+            </p>
+        </div>
+
+        <div class="bm-about-purpose-grid">
+
+            <article class="bm-about-purpose-card bm-about-vision-card">
+                <div class="bm-about-purpose-top">
+                    <span class="bm-about-purpose-icon">
+                        <i class="fa-solid fa-eye"></i>
+                    </span>
+                    <span class="bm-about-purpose-tag">OUR VISION</span>
+                </div>
+
+                <h3>Inspiring a better tomorrow</h3>
+
+                <p>
+                    To nurture confident, compassionate and capable
+                    individuals who use their knowledge, values and
+                    creativity to contribute positively to society.
+                </p>
+
+                <div class="bm-about-purpose-footer">
+                    <span>VISION</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </article>
+
+            <article class="bm-about-purpose-card bm-about-mission-card">
+                <div class="bm-about-purpose-top">
+                    <span class="bm-about-purpose-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </span>
+                    <span class="bm-about-purpose-tag">OUR MISSION</span>
+                </div>
+
+                <h3>Learning with meaning</h3>
+
+                <p>
+                    To provide balanced and supportive education that
+                    encourages academic excellence, creativity,
+                    discipline, respect, responsibility and lifelong learning.
+                </p>
+
+                <div class="bm-about-purpose-footer">
+                    <span>MISSION</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!-- MANAGEMENT & PHILOSOPHY -->
+    <section class="bm-about-management">
+
+        <article class="bm-about-management-card">
+
+            <div class="bm-about-management-icon">
+                <i class="fa-solid fa-people-roof"></i>
+            </div>
+
+            <div class="bm-about-section-label">
+                <span>SCHOOL GOVERNANCE</span>
+            </div>
+
             <h2>School Management</h2>
-            <p>The school is guided by its management in partnership with the principal, teachers and staff. Their shared work supports the school's academic and administrative functions, promotes a safe and positive learning environment, and helps the school community move towards its educational goals.</p>
-        </section>
 
-        <section class="information-static-section" id="educational-philosophy">
-            <span class="information-kicker">HOW WE LEARN</span>
+            <p>
+                The school's management works in partnership with
+                leadership, teachers and staff to support a positive
+                learning environment, educational development and
+                the well-being of every learner.
+            </p>
+
+        </article>
+
+        <article class="bm-about-management-card">
+
+            <div class="bm-about-management-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+            <div class="bm-about-section-label">
+                <span>OUR APPROACH</span>
+            </div>
+
             <h2>Educational Philosophy</h2>
-            <p>We believe education should develop the whole learner. Alongside strong academic foundations, students need opportunities to think independently, ask questions, express creativity and practise empathy, integrity and cooperation. We encourage every student to take an active role in learning and to use their abilities responsibly.</p>
-        </section>
-    </div>
+
+            <p>
+                We believe education develops the whole learner.
+                Alongside academic foundations, students need
+                opportunities to question, think independently,
+                create, collaborate and practise empathy and integrity.
+            </p>
+
+        </article>
+
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="bm-about-closing">
+
+        <div class="bm-about-closing-content">
+            <span class="bm-about-closing-label">
+                B.M. DAV PUBLIC SCHOOL
+            </span>
+
+            <h2>
+                Growing in knowledge.<br>
+                <span>Leading with character.</span>
+            </h2>
+
+            <p>
+                Every learner. Every opportunity. A brighter tomorrow.
+            </p>
+
+            <a href="{% url 'index' %}" class="bm-about-closing-btn">
+                Explore Our School
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="bm-about-closing-decoration">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+    </section>
+
 </main>
+
 {% endblock %}

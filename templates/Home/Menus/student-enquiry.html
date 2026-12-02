@@ -1,0 +1,129 @@
+{% extends 'Home/Base.html' %}
+{% load static %}
+
+{% block title %}Student Enquiry | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/student-enquiry.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="student-enquiry-page">
+    <div class="student-enquiry-container">
+
+        <section class="student-enquiry-hero">
+            <div class="student-enquiry-hero-content">
+                <span class="student-enquiry-eyebrow">ADMISSIONS &amp; ENQUIRIES</span>
+                <h1>Start your child's journey with us.</h1>
+                <p>Share a few details and our school team will help with your admission enquiry.</p>
+            </div>
+            <div class="student-enquiry-hero-mark" aria-hidden="true">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+        </section>
+
+        <section class="student-enquiry-card" aria-labelledby="student-enquiry-form-title">
+            <div class="student-enquiry-card-heading">
+                <div>
+                    <span class="student-enquiry-section-label">STUDENT DETAILS</span>
+                    <h2 id="student-enquiry-form-title">Online enquiry form</h2>
+                </div>
+                <p><span aria-hidden="true">*</span> Required fields</p>
+            </div>
+
+            {% for message in messages %}
+            <div class="student-enquiry-message {{ message.tags }}" role="status">
+                {{ message }}
+            </div>
+            {% endfor %}
+
+            <form method="post" class="student-enquiry-form">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="student_name">Student's full name <span>*</span></label>
+                        <input id="student_name" name="student_name" type="text" maxlength="200"
+                               class="form-control{% if errors.student_name %} is-invalid{% endif %}"
+                               value="{{ enquiry.student_name }}" autocomplete="name" required>
+                        {% if errors.student_name %}<p class="student-enquiry-error">{{ errors.student_name }}</p>{% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="Guardian_name">Parent/Guardian name <span>*</span></label>
+                        <input id="Guardian_name" name="Guardian_name" type="text" maxlength="200"
+                               class="form-control{% if errors.Guardian_name %} is-invalid{% endif %}"
+                               value="{{ enquiry.Guardian_name }}" autocomplete="name" required>
+                        {% if errors.Guardian_name %}<p class="student-enquiry-error">{{ errors.Guardian_name }}</p>{% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="applying_for_class">Class applying for <span>*</span></label>
+                        <input id="applying_for_class" name="applying_for_class" type="text" maxlength="500"
+                               class="form-control{% if errors.applying_for_class %} is-invalid{% endif %}"
+                               value="{{ enquiry.applying_for_class }}" placeholder="For example, Class 6" required>
+                        {% if errors.applying_for_class %}<p class="student-enquiry-error">{{ errors.applying_for_class }}</p>{% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="mobile">Mobile number <span>*</span></label>
+                        <input id="mobile" name="mobile" type="tel" maxlength="15"
+                               class="form-control{% if errors.mobile %} is-invalid{% endif %}"
+                               value="{{ enquiry.mobile }}" autocomplete="tel" required>
+                        {% if errors.mobile %}<p class="student-enquiry-error">{{ errors.mobile }}</p>{% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="dob">Date of birth</label>
+                        <input id="dob" name="dob" type="date"
+                               class="form-control{% if errors.dob %} is-invalid{% endif %}"
+                               value="{{ enquiry.dob }}">
+                        {% if errors.dob %}<p class="student-enquiry-error">{{ errors.dob }}</p>{% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender"
+                                class="form-select{% if errors.gender %} is-invalid{% endif %}">
+                            <option value="">Select gender</option>
+                            <option value="male" {% if enquiry.gender == "male" %}selected{% endif %}>Male</option>
+                            <option value="female" {% if enquiry.gender == "female" %}selected{% endif %}>Female</option>
+                            <option value="other" {% if enquiry.gender == "other" %}selected{% endif %}>Other</option>
+                        </select>
+                        {% if errors.gender %}<p class="student-enquiry-error">{{ errors.gender }}</p>{% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email">Email address <span>*</span></label>
+                        <input id="email" name="email" type="email" maxlength="254"
+                               class="form-control{% if errors.email %} is-invalid{% endif %}"
+                               value="{{ enquiry.email }}" autocomplete="email" required>
+                        {% if errors.email %}<p class="student-enquiry-error">{{ errors.email }}</p>{% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="previous_school">Previous school</label>
+                        <input id="previous_school" name="previous_school" type="text" maxlength="500"
+                               class="form-control{% if errors.previous_school %} is-invalid{% endif %}"
+                               value="{{ enquiry.previous_school }}">
+                        {% if errors.previous_school %}<p class="student-enquiry-error">{{ errors.previous_school }}</p>{% endif %}
+                    </div>
+                    <div class="col-12">
+                        <label for="residential_address">Residential address</label>
+                        <textarea id="residential_address" name="residential_address" rows="3"
+                                  class="form-control">{{ enquiry.residential_address }}</textarea>
+                    </div>
+                    <div class="col-12">
+                        <label for="message">Your enquiry <span>*</span></label>
+                        <textarea id="message" name="message" rows="4"
+                                  class="form-control{% if errors.message %} is-invalid{% endif %}"
+                                  placeholder="Tell us how we can help." required>{{ enquiry.message }}</textarea>
+                        {% if errors.message %}<p class="student-enquiry-error">{{ errors.message }}</p>{% endif %}
+                    </div>
+                </div>
+
+                <div class="student-enquiry-submit-row">
+                    <p>Your details will be shared with the school admission team.</p>
+                    <button type="submit" class="student-enquiry-submit">
+                        Submit enquiry
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </div>
+</main>
+{% endblock %}

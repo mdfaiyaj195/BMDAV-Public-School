@@ -47,6 +47,7 @@
                                 <th>S.No.</th>
                                 <th>Title</th>
                                 <th>Image</th>
+                                <th>Video</th>
                                 <th>Status</th>
                                 <th>Create Date</th>
                                 <th>Action</th>
@@ -67,7 +68,24 @@
 
                                 <td>
 
+                                    {% if gallery.image %}
                                     <img src="{{ gallery.image.url }}" width="100" class="img-thumbnail">
+                                    {% else %}
+                                    <span class="text-muted">No image</span>
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if gallery.video %}
+                                    <video width="160" controls>
+                                        <source src="{{ gallery.video.url }}">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                    {% else %}
+                                    <span class="text-muted">No video</span>
+                                    {% endif %}
 
                                 </td>
 
@@ -143,13 +161,32 @@
 
                                                 <br>
 
-                                                <label>Image</label>
+                                                <label>Image (Max 5MB)</label>
 
-                                                <input type="file" name="image" class="form-control">
+                                                <input type="file"
+                                                        name="image"
+                                                        class="form-control"
+                                                        accept=".jpeg,.jpg,.png,.svg,image/jpeg,image/png,image/svg+xml">
 
                                                 <br>
 
+                                                {% if gallery.image %}
                                                 <img src="{{ gallery.image.url }}" width="120">
+                                                {% endif %}
+
+                                                <br><br>
+
+                                                <label>Video (Max 100MB)</label>
+
+                                                <input type="file" name="video" class="form-control" accept="video/*">
+
+                                                {% if gallery.video %}
+                                                <br>
+                                                <video width="180" controls>
+                                                    <source src="{{ gallery.video.url }}">
+                                                    Your browser does not support the video tag.
+                                                </video>
+                                                {% endif %}
 
                                                 <br><br>
 
@@ -165,13 +202,13 @@
 
                                             <div class="modal-footer">
 
-                                                <button class="btn btn-warning">
+                                                <button type="submit" class="btn btn-warning">
 
                                                     Update
 
                                                 </button>
 
-                                                <button class="btn btn-danger" data-bs-dismiss="modal">
+                                                <button class="btn btn-danger" type="button" data-bs-dismiss="modal">
 
                                                     Close
 
@@ -191,7 +228,7 @@
 
                             <tr>
 
-                                <td colspan="6" class="text-center">
+                                <td colspan="7" class="text-center">
 
                                     No Gallery Found
 
@@ -244,9 +281,18 @@
 
                     <br>
 
-                    <label>Image</label>
+                    <label>Image (Max 5MB)</label>
 
-                    <input type="file" name="image" class="form-control" required>
+                    <input type="file"
+                            name="image"
+                            class="form-control"
+                            accept=".jpeg,.jpg,.png,.svg,image/jpeg,image/png,image/svg+xml">
+
+                    <br>
+
+                    <label>Video (Max 100MB)</label>
+
+                    <input type="file" name="video" class="form-control" accept="video/*">
 
                     <br>
 
@@ -266,13 +312,13 @@
 
                 <div class="modal-footer">
 
-                    <button class="btn btn-info">
+                    <button class="btn btn-info" type="submit">
 
                         Submit
 
                     </button>
 
-                    <button class="btn btn-danger" data-bs-dismiss="modal">
+                    <button class="btn btn-danger" type="button" data-bs-dismiss="modal">
 
                         Close
 
@@ -290,7 +336,6 @@
 
 
 <script>
-
     document.querySelectorAll(".delete-btn").forEach(btn => {
 
         btn.addEventListener("click", function () {
@@ -325,6 +370,49 @@
 
     });
 
+// photo and video file size validation
+document.querySelectorAll('input[name="image"]').forEach(input => {
+    input.addEventListener('change', function () {
+        const file = this.files[0];
+        if (!file) return;
+
+        const allowTypes = ['image/jpeg', 'image/png', 'image/svg+xml'];
+        const maxSize = 5 * 1024 * 1024; //5MB
+
+        if (!allowTypes.includes(file.type)) {
+            Swal.fire("Invalid image.", "Only JPG, JPEG, PNG and SVG images are allowed.", "error");
+            this.value = '';
+            return;
+        }
+
+        if (file.size > maxSize) {
+            Swal.fire("Image too large.", "Image size should not exist 5MB.", "error");
+            this.value = '';
+            return;
+        }
+    });
+});
+document.querySelectorAll('input[name="video"]').forEach(input => {
+    input.addEventListener('change', function() {
+
+        const file = this.file[0];
+        if (!file) return;
+
+        const maxSize = 100 * 1024 * 1024; // 100MB
+
+        if (!file.type.startswith('video/')) {
+            Swal.fire("Invalid Video", "Please select valid video", "error");
+            this.value = '';
+            return
+        }
+
+        if (file.size > maxSize) {
+            Swal.fire("Video too large.", "Video size should not exist 100MB.", "error");
+            this.value = '';
+            return
+        }
+    });
+});
 </script>
 
 {% endblock %}

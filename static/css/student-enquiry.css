@@ -1,0 +1,271 @@
+.student-enquiry-page {
+    padding: 28px 24px 80px;
+    color: var(--school-navy);
+    background: var(--school-white);
+}
+
+.student-enquiry-container {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+.student-enquiry-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.student-enquiry-breadcrumb a {
+    color: var(--school-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.student-enquiry-breadcrumb a:hover {
+    color: var(--school-gold);
+}
+
+.student-enquiry-breadcrumb i {
+    color: var(--school-gold);
+    font-size: 10px;
+}
+
+.student-enquiry-hero {
+    position: relative;
+    display: flex;
+    min-height: 220px;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    padding: 38px 48px;
+    border: 1px solid var(--school-gold);
+    border-radius: 20px;
+    color: var(--school-white);
+    background: linear-gradient(115deg, var(--school-navy), var(--school-blue));
+    box-shadow: 0 18px 42px rgba(16, 38, 75, 0.16);
+}
+
+.student-enquiry-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+}
+
+.student-enquiry-eyebrow,
+.student-enquiry-section-label {
+    color: var(--school-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.student-enquiry-hero h1 {
+    margin: 13px 0 10px;
+    color: var(--school-white);
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.12;
+}
+
+.student-enquiry-hero p {
+    max-width: 610px;
+    margin: 0;
+    color: var(--school-white);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.student-enquiry-hero-mark {
+    display: grid;
+    flex: 0 0 100px;
+    width: 100px;
+    height: 100px;
+    place-items: center;
+    margin-left: 28px;
+    border: 1px solid var(--school-gold);
+    border-radius: 50%;
+    color: var(--school-gold);
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 42px;
+}
+
+.student-enquiry-card {
+    margin-top: 24px;
+    padding: 34px;
+    border: 1px solid rgba(16, 38, 75, 0.12);
+    border-radius: 18px;
+    background: var(--school-white);
+    box-shadow: 0 14px 36px rgba(16, 38, 75, 0.08);
+}
+
+.student-enquiry-card-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.student-enquiry-card-heading h2 {
+    margin: 8px 0 0;
+    color: var(--school-navy);
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.student-enquiry-card-heading > p {
+    margin: 0 0 3px;
+    color: var(--school-navy);
+    font-size: 12px;
+}
+
+.student-enquiry-card-heading > p span,
+.student-enquiry-form label span {
+    color: var(--school-royal, var(--school-blue));
+}
+
+.student-enquiry-form label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--school-navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.student-enquiry-form .form-control,
+.student-enquiry-form .form-select {
+    min-height: 46px;
+    border-color: rgba(16, 38, 75, 0.2);
+    border-radius: 8px;
+    color: var(--school-navy);
+    background-color: var(--school-white);
+    font-size: 14px;
+}
+
+.student-enquiry-form textarea.form-control {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.student-enquiry-form .form-control:focus,
+.student-enquiry-form .form-select:focus {
+    border-color: var(--school-blue);
+    box-shadow: 0 0 0 3px rgba(36, 91, 184, 0.12);
+}
+
+.student-enquiry-error {
+    margin: 6px 0 0;
+    color: #a31621;
+    font-size: 12px;
+}
+
+.student-enquiry-message {
+    margin-bottom: 18px;
+    padding: 12px 15px;
+    border: 1px solid rgba(36, 91, 184, 0.2);
+    border-left: 4px solid var(--school-blue);
+    border-radius: 8px;
+    color: var(--school-navy);
+    background: rgba(36, 91, 184, 0.06);
+    font-size: 14px;
+}
+
+.student-enquiry-message.success {
+    border-color: rgba(216, 180, 90, 0.55);
+    border-left-color: var(--school-gold);
+    background: rgba(216, 180, 90, 0.12);
+}
+
+.student-enquiry-message.error {
+    border-color: rgba(163, 22, 33, 0.25);
+    border-left-color: #a31621;
+}
+
+.student-enquiry-submit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(16, 38, 75, 0.1);
+}
+
+.student-enquiry-submit-row > p {
+    margin: 0;
+    color: var(--school-navy);
+    font-size: 12px;
+}
+
+.student-enquiry-submit {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 22px;
+    border: 1px solid var(--school-gold);
+    border-radius: 8px;
+    color: var(--school-white);
+    background: var(--school-navy);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.student-enquiry-submit i {
+    color: var(--school-gold);
+}
+
+.student-enquiry-submit:hover {
+    transform: translateY(-2px);
+    background: var(--school-blue);
+}
+
+@media (max-width: 767.98px) {
+    .student-enquiry-page {
+        padding: 20px 16px 54px;
+    }
+
+    .student-enquiry-hero {
+        min-height: 0;
+        padding: 28px 24px;
+        border-radius: 15px;
+    }
+
+    .student-enquiry-hero-mark {
+        flex-basis: 64px;
+        width: 64px;
+        height: 64px;
+        margin-left: 14px;
+        font-size: 28px;
+    }
+
+    .student-enquiry-card {
+        margin-top: 16px;
+        padding: 22px 18px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .student-enquiry-hero {
+        align-items: flex-start;
+        padding: 24px 19px;
+    }
+
+    .student-enquiry-hero-mark {
+        display: none;
+    }
+
+    .student-enquiry-card-heading,
+    .student-enquiry-submit-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .student-enquiry-submit {
+        width: 100%;
+    }
+}

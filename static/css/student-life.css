@@ -1,0 +1,543 @@
+
+/* =========================================
+   B.M. DAV PUBLIC SCHOOL
+   STUDENT LIFE
+========================================= */
+
+.student-life-page {
+    --sl-navy: #071b3a;
+    --sl-blue: #123f85;
+    --sl-gold: #c9a44c;
+    --sl-white: #ffffff;
+    --sl-text: #42516a;
+    --sl-light: #f5f7fb;
+
+    background: var(--sl-white);
+    color: var(--sl-navy);
+    overflow: hidden;
+}
+
+/* BREADCRUMB */
+
+.student-life-breadcrumb-wrap {
+    background: #f5f7fb;
+    border-bottom: 1px solid #e8edf5;
+    padding: 17px 7%;
+}
+
+.student-life-breadcrumb {
+    max-width: 1250px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+    font-size: 13px;
+}
+
+.student-life-breadcrumb a {
+    color: var(--sl-blue);
+    text-decoration: none;
+    transition: .2s;
+}
+
+.student-life-breadcrumb a:hover {
+    color: var(--sl-gold);
+}
+
+.student-life-breadcrumb > i {
+    color: var(--sl-gold);
+    font-size: 11px;
+}
+
+.student-life-breadcrumb span {
+    color: #738198;
+}
+
+/* INTRO */
+
+.student-life-intro {
+    max-width: 1250px;
+    margin: auto;
+    padding: 56px 7% 42px;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.student-life-section-label {
+    display: inline-block;
+    color: var(--sl-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 18px;
+}
+
+.student-life-intro-heading h2 {
+    font-size: clamp(30px, 3.5vw, 45px);
+    font-weight: 800;
+    line-height: 1.35;
+    margin: 0;
+    color: var(--sl-navy);
+}
+
+.student-life-intro-heading h2 span {
+    display: block;
+    color: var(--sl-blue);
+}
+
+.student-life-gold-line {
+    width: 65px;
+    height: 4px;
+    background: var(--sl-gold);
+    border-radius: 5px;
+    margin-top: 24px;
+}
+
+.student-life-intro-content p {
+    color: var(--sl-text);
+    font-size: 15px;
+    line-height: 1.95;
+    margin: 0 0 18px;
+}
+
+/* GRID */
+
+.student-life-grid-section {
+    padding: 56px 7% 64px;
+    background: var(--sl-light);
+}
+
+.student-life-section-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+.student-life-section-heading h2 {
+    font-size: clamp(30px, 3.5vw, 45px);
+    font-weight: 800;
+    color: var(--sl-navy);
+    line-height: 1.35;
+    margin: 0 0 18px;
+}
+
+.student-life-section-heading p {
+    color: var(--sl-text);
+    font-size: 15px;
+    line-height: 1.85;
+    max-width: 650px;
+    margin: auto;
+}
+
+.student-life-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* CARDS */
+
+.student-life-card {
+    background: #fff;
+    padding: 28px 24px 24px;
+    border: 1px solid #e7ecf3;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .35s ease,
+                box-shadow .35s ease,
+                border-color .35s ease;
+}
+
+.student-life-card::after {
+    content: "";
+    position: absolute;
+    height: 4px;
+    width: 0;
+    background: var(--sl-gold);
+    left: 0;
+    bottom: 0;
+    transition: width .4s ease;
+}
+
+.student-life-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(201,164,76,.5);
+    box-shadow: 0 18px 40px rgba(7,27,58,.09);
+}
+
+.student-life-card:hover::after {
+    width: 100%;
+}
+
+.student-life-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.student-life-card-icon {
+    width: 65px;
+    height: 65px;
+    background: #edf3fc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .35s;
+}
+
+.student-life-card-icon i {
+    color: var(--sl-blue);
+    font-size: 25px;
+    transition: .35s;
+}
+
+.student-life-card:hover .student-life-card-icon {
+    background: var(--sl-blue);
+    transform: rotate(-5deg);
+}
+
+.student-life-card:hover .student-life-card-icon i {
+    color: var(--sl-gold);
+}
+
+.student-life-number {
+    font-size: 36px;
+    font-weight: 800;
+    color: #edf0f5;
+}
+
+.student-life-card-label {
+    display: block;
+    color: var(--sl-gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.student-life-card h3 {
+    color: var(--sl-navy);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 15px;
+}
+
+.student-life-card p {
+    color: var(--sl-text);
+    font-size: 14px;
+    line-height: 1.85;
+    margin: 0 0 25px;
+    min-height: 105px;
+}
+
+.student-life-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--sl-blue);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.student-life-card-link i {
+    font-size: 12px;
+    transition: transform .3s;
+}
+
+.student-life-card-link:hover {
+    color: #b18a32;
+}
+
+.student-life-card-link:hover i {
+    transform: translateX(5px);
+}
+
+/* DETAILS */
+
+.student-life-details-section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 64px 7%;
+}
+
+.student-life-details-heading {
+    margin-bottom: 32px;
+}
+
+.student-life-details-heading h2 {
+    color: var(--sl-navy);
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 18px;
+}
+
+.student-life-details-heading p {
+    max-width: 750px;
+    color: var(--sl-text);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.student-life-detail {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 25px;
+    padding: 24px 0;
+    border-bottom: 1px solid #e7ecf3;
+    scroll-margin-top: 100px;
+}
+
+.student-life-detail-icon {
+    width: 85px;
+    height: 85px;
+    background: var(--sl-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    position: relative;
+}
+
+.student-life-detail-icon::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(201,164,76,.5);
+    border-radius: 6px;
+}
+
+.student-life-detail-icon i {
+    color: var(--sl-gold);
+    font-size: 28px;
+}
+
+.student-life-detail-label {
+    display: block;
+    color: var(--sl-gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.student-life-detail-content h3 {
+    color: var(--sl-navy);
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 14px;
+}
+
+.student-life-detail-content p {
+    color: var(--sl-text);
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* CTA */
+
+.student-life-cta {
+    background: linear-gradient(120deg, #071b3a, #123f85);
+    padding: 56px 7%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.student-life-cta::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    right: -120px;
+    top: -200px;
+}
+
+.student-life-cta-inner {
+    position: relative;
+    max-width: 800px;
+    margin: auto;
+}
+
+.student-life-cta h2 {
+    color: #fff;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 20px;
+}
+
+.student-life-cta p {
+    color: rgba(255,255,255,.75);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.student-life-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 25px;
+    background: var(--sl-gold);
+    color: var(--sl-navy);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.student-life-cta-btn:hover {
+    background: #fff;
+    color: var(--sl-blue);
+    transform: translateY(-3px);
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+
+    .student-life-intro {
+        padding: 54px 5% 36px;
+        gap: 30px;
+    }
+
+    .student-life-grid-section {
+        padding: 52px 5% 56px;
+    }
+
+    .student-life-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .student-life-details-section {
+        padding: 58px 5%;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    .student-life-breadcrumb-wrap {
+        padding: 15px 6%;
+    }
+
+    .student-life-intro {
+        padding: 45px 6% 32px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .student-life-intro-heading h2 {
+        font-size: 32px;
+    }
+
+    .student-life-grid-section {
+        padding: 48px 6%;
+    }
+
+    .student-life-section-heading {
+        margin-bottom: 28px;
+    }
+
+    .student-life-section-heading h2 {
+        font-size: 32px;
+    }
+
+    .student-life-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .student-life-card {
+        padding: 30px 25px;
+    }
+
+    .student-life-card p {
+        min-height: auto;
+    }
+
+    .student-life-details-section {
+        padding: 48px 6%;
+    }
+
+    .student-life-details-heading h2 {
+        font-size: 32px;
+    }
+
+    .student-life-detail {
+        grid-template-columns: 65px 1fr;
+        gap: 16px;
+        padding: 20px 0;
+    }
+
+    .student-life-detail-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .student-life-detail-icon i {
+        font-size: 22px;
+    }
+
+    .student-life-detail-content h3 {
+        font-size: 22px;
+    }
+
+    .student-life-detail-content p {
+        font-size: 14px;
+    }
+
+    .student-life-cta {
+        padding: 52px 6%;
+    }
+
+    .student-life-cta h2 {
+        font-size: 32px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 420px) {
+
+    .student-life-detail {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .student-life-breadcrumb {
+        font-size: 11px;
+        gap: 9px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .student-life-page *,
+    .student-life-page *::before,
+    .student-life-page *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

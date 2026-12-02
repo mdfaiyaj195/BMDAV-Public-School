@@ -133,6 +133,10 @@
 .school-brand-text h1 {
     color: var(--school-navy);
     font-size: 30px;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    
+    font-style: normal;
     font-weight: 800;
     margin: 0;
     letter-spacing: .4px;
@@ -320,6 +324,36 @@
     margin-right: 5px;
 }
 
+.school-about-menu {
+    min-width: 245px;
+    padding: 8px;
+    border: 1px solid rgba(16, 38, 75, .16);
+    border-top: 3px solid var(--school-gold);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 16px 32px rgba(16, 38, 75, .16);
+}
+
+.school-about-menu .dropdown-item {
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: var(--school-navy);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.school-about-menu .dropdown-item:hover,
+.school-about-menu .dropdown-item:focus {
+    color: var(--school-navy);
+    background: rgba(23, 74, 145, .09);
+}
+
+@media (min-width: 992px) {
+    .school-nav-menu .dropdown:hover > .school-about-menu,
+    .school-nav-menu .dropdown:focus-within > .school-about-menu {
+        display: block;
+    }
+}
+
 /* ==========================================
    MOBILE BRAND
 ========================================== */
@@ -438,6 +472,26 @@
         display: none;
     }
 
+    .school-about-menu {
+        padding: 4px 12px 10px;
+        border: 0;
+        border-top: 1px solid rgba(213, 173, 83, .4);
+        border-radius: 0;
+        background: rgba(16, 38, 75, .5);
+        box-shadow: none;
+    }
+
+    .school-about-menu .dropdown-item {
+        padding: 10px 14px;
+        color: var(--school-white);
+    }
+
+    .school-about-menu .dropdown-item:hover,
+    .school-about-menu .dropdown-item:focus {
+        color: var(--school-gold);
+        background: rgba(255, 255, 255, .08);
+    }
+
 }
 
 
@@ -538,6 +592,9 @@
     overflow: hidden;
     background: #fff;
     box-shadow: 0 30px 80px rgba(0, 0, 0, .25);
+    min-height: min(960px, calc(100vh - 2rem));
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
 }
 
 /* ===========================
@@ -548,7 +605,7 @@
 
     background: #faf8f5;
     padding: 55px 65px;
-    min-height: 780px;
+    min-height: min(780px, calc(100vh - 2rem));
 
     display: flex;
     flex-direction: column;
@@ -921,7 +978,7 @@
 
     position: relative;
 
-    min-height: 780px;
+    min-height: min(780px, calc(100vh - 2rem));
 
 }
 
@@ -1041,7 +1098,81 @@
       RESPONSIVE
 =========================== */
 
+@media (max-height: 900px) {
+    .login-modal {
+        min-height: min(760px, calc(100vh - 2rem));
+    }
+
+    .login-left,
+    .login-right {
+        min-height: min(760px, calc(100vh - 2rem));
+    }
+
+    .login-left {
+        padding: 24px 40px;
+    }
+
+    .school-logo {
+        width: 90px;
+        height: 90px;
+        margin-bottom: 10px;
+    }
+
+    .logo-section {
+        margin-bottom: 20px;
+    }
+
+    .school-name {
+        font-size: 36px;
+    }
+
+    .school-tagline {
+        font-size: 16px;
+    }
+
+    .welcome-title {
+        font-size: 38px;
+    }
+
+    .welcome-subtitle {
+        font-size: 17px;
+    }
+
+    .login-left .text-center.mb-5 {
+        margin-bottom: 1rem !important;
+    }
+
+    .login-left form > .m-4:not(.remember-row) {
+        margin: 12px !important;
+    }
+
+    .login-modal .remember-row {
+        margin: 12px 0;
+        font-size: 15px;
+    }
+
+    .login-left .form-control {
+        height: 52px;
+    }
+
+    .login-modal .input-box i {
+        top: 17px;
+    }
+
+    .login-box {
+        height: 52px;
+    }
+
+    .login-modal .login-btn {
+        font-size: 19px;
+    }
+}
+
 @media(max-width:991px) {
+
+    .login-modal {
+        min-height: auto;
+    }
 
     .login-right {
 
@@ -1051,7 +1182,7 @@
 
     .login-left {
 
-        padding: 40px;
+        padding: 24px;
 
         min-height: auto;
 
@@ -1124,4 +1255,201 @@
 
     outline: none;
 
+}
+
+
+
+/* School home page enquiry popop */
+.school-welcome-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 14, 35, 0.78);
+    backdrop-filter: blur(7px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 99999;
+}
+
+.school-welcome-modal {
+    width: 100%;
+    max-width: 650px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+    animation: schoolPopupEnter .5s ease;
+}
+
+.school-popup-close {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.5);
+    border-radius: 50%;
+    background: rgba(10,30,65,.75);
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.school-popup-close:hover {
+    background: #d4a94f;
+    color: #0c1f45;
+    transform: rotate(90deg);
+}
+
+.school-popup-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 25px;
+    background: linear-gradient(135deg, #0c1f45, #173e78);
+}
+
+.school-popup-logo {
+    width: 65px;
+    height: 65px;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    flex-shrink: 0;
+}
+
+.school-popup-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.school-popup-brand h2 {
+    color: #fff;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.school-popup-brand p {
+    color: #e2c275;
+    font-size: 13px;
+    margin: 6px 0 0;
+    letter-spacing: 1px;
+}
+
+.school-popup-image {
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.school-popup-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.school-popup-content {
+    padding: 28px 30px 32px;
+    text-align: center;
+}
+
+.school-popup-tag {
+    color: #b58b35;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.school-popup-content h3 {
+    color: #0c1f45;
+    font-size: 29px;
+    line-height: 1.3;
+    margin: 12px 0;
+    font-weight: 700;
+}
+
+.school-popup-content p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: 0 auto 22px;
+}
+
+.school-popup-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 13px 26px;
+    background: #0c1f45;
+    color: white !important;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.school-popup-btn:hover {
+    background: #c5a04d;
+    color: #0c1f45 !important;
+    transform: translateY(-3px);
+}
+
+.school-popup-btn span {
+    font-size: 20px;
+}
+
+@keyframes schoolPopupEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media(max-width: 576px) {
+    .school-welcome-modal {
+        border-radius: 14px;
+    }
+
+    .school-popup-header {
+        padding: 18px 15px;
+        gap: 12px;
+    }
+
+    .school-popup-logo {
+        width: 52px;
+        height: 52px;
+    }
+
+    .school-popup-brand h2 {
+        font-size: 17px;
+    }
+
+    .school-popup-brand p {
+        font-size: 11px;
+    }
+
+    .school-popup-image {
+        height: 200px;
+    }
+
+    .school-popup-content {
+        padding: 23px 18px;
+    }
+
+    .school-popup-content h3 {
+        font-size: 23px;
+    }
 }

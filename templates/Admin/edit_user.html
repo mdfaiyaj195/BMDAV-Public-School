@@ -1,0 +1,110 @@
+{% extends "Admin/Base.html" %}
+{% load static %}
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if messages %}
+    {% for message in messages %}
+    <script>
+        Swal.fire({
+            text: "{{ message|escapejs }}",
+            icon: "error"
+        });
+    </script>
+    {% endfor %}
+{% endif %}
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="row gx-5 gx-xl-10">
+                <div class="col-lg-12">
+                    <div class="card card-flush mb-5" style="padding:10px; box-shadow:0 4px 4px gray;">
+                        <div class="row">
+                            <div class="col-6">
+                                <a href="{% url 'userlist' %}">
+                                    <i class="fa fa-backward" aria-hidden="true"></i> Back to Users
+                                </a>
+                            </div>
+                        </div>
+
+                        <h5 class="my-2 bg-success text-white p-2">Update User Information</h5>
+
+                        <form action="{% url 'edit-user' user.id %}" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row pt-2">
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="username">Username</label>
+                                    <input id="username" type="text" name="username" class="form-control form-control-sm"
+                                           value="{{ user.username }}" required>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="email">Email</label>
+                                    <input id="email" type="email" name="email" class="form-control form-control-sm"
+                                           value="{{ user.email }}" required>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="phone">Phone</label>
+                                    <input id="phone" type="text" name="phone" maxlength="15"
+                                           class="form-control form-control-sm"
+                                           value="{% if profile %}{{ profile.phone }}{% endif %}">
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="company_name">Company Name</label>
+                                    <input id="company_name" type="text" name="company_name"
+                                           class="form-control form-control-sm"
+                                           value="{% if profile %}{{ profile.company_name }}{% endif %}">
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="role">Role</label>
+                                    <select id="role" name="role" class="form-control form-control-sm" required>
+                                        {% for value, label in role_choices %}
+                                        <option value="{{ value }}"
+                                            {% if profile and profile.role == value or not profile and value == "admin" %}selected{% endif %}>
+                                            {{ label }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="profile">Profile Image</label>
+                                    <input id="profile" type="file" name="profile" accept="image/*"
+                                           class="form-control form-control-sm">
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label for="address">Address</label>
+                                    <textarea id="address" name="address" rows="3" class="form-control form-control-sm">{% if profile %}{{ profile.address }}{% endif %}</textarea>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="password">New Password (optional)</label>
+                                    <input id="password" type="password" name="password" minlength="8"
+                                           class="form-control form-control-sm"
+                                           autocomplete="new-password">
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="confirm_password">Confirm New Password</label>
+                                    <input id="confirm_password" type="password" name="confirm_password" minlength="8"
+                                           class="form-control form-control-sm"
+                                           autocomplete="new-password">
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="status">Status</label>
+                                    <select id="status" name="status" class="form-control form-control-sm" style="width: 100px;" required>
+                                        <option value="Active" {% if not profile or profile.status == "Active" %}selected{% endif %}>Active</option>
+                                        <option value="Inactive" {% if profile and profile.status == "Inactive" %}selected{% endif %}>Inactive</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 mb-3 text-end">
+                                    <button type="submit" class="btn btn-success">Update User</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

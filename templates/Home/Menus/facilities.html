@@ -1,74 +1,346 @@
+
 {% extends 'Home/Base.html' %}
 {% load static %}
-{% block title %}Infrastructure &amp; Facilities | B.M. DAV Public School{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'css/section-pages.css' %}">{% endblock %}
+
+{% block title %}Infrastructure & Facilities | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/facilities.css' %}">
+{% endblock %}
+
 {% block content %}
-<main class="information-page">
-    <div class="information-container">
-        <nav class="information-breadcrumb" aria-label="Breadcrumb"><a href="{% url 'index' %}">Home</a><i class="fa-solid fa-chevron-right"></i><span>Infrastructure &amp; Facilities</span></nav>
-        <section class="information-hero">
-            <div class="information-hero-content">
-                <span class="information-eyebrow">SPACES TO THRIVE</span>
-                <h1>Infrastructure &amp; Facilities</h1>
-                <p>Our school environment is designed to support focused learning, exploration and student wellbeing.</p>
-                <div class="information-hero-meta"><span><i class="fa-solid fa-building"></i>Purposeful spaces</span><span><i class="fa-solid fa-shield-heart"></i>Care and safety</span></div>
-            </div>
-            <div class="information-hero-mark" aria-hidden="true">F</div>
-        </section>
-        <section class="information-overview" id="school-campus">
-            <span class="information-kicker">A SUPPORTIVE ENVIRONMENT</span>
-            <h2>School Campus</h2>
-            <p>From everyday classrooms to spaces for practical discovery and recreation, our campus supports a balanced school experience. We work to maintain an environment where students feel welcomed, supported and ready to participate.</p>
-            <a class="topic-back-link" href="{% url 'index' %}"><i class="fa-solid fa-arrow-left"></i>Return to Home</a>
-        </section>
 
-        <section class="information-static-section" id="classrooms">
-            <span class="information-kicker">EVERYDAY LEARNING</span>
-            <h2>Classrooms</h2>
-            <p>Classrooms provide a welcoming setting for lessons, discussion and collaborative activities. Students are encouraged to participate, ask questions and work together as they build knowledge and confidence.</p>
-        </section>
+<main class="facilities-page">
+    
+    <!-- CAMPUS INTRO -->
+    <section class="facilities-intro" id="school-campus">
 
-        <section class="information-static-section" id="science-laboratories">
-            <span class="information-kicker">LEARNING BY DISCOVERY</span>
-            <h2>Science Laboratories</h2>
-            <p>Science laboratory learning helps students connect classroom concepts with observation and practical activity. Students use these learning spaces under teacher guidance and follow the instructions provided for safe participation.</p>
-        </section>
+        <div class="facilities-intro-heading">
+            <span class="facilities-section-label">
+                A PLACE TO BELONG
+            </span>
 
-        <section class="information-static-section" id="computer-laboratory">
-            <span class="information-kicker">DIGITAL LEARNING</span>
-            <h2>Computer Laboratory</h2>
-            <p>The computer laboratory supports students in developing digital awareness and practical technology skills. Activities are guided by teachers and are intended to encourage responsible, purposeful use of technology.</p>
-        </section>
+            <h2>
+                School Campus
+            </h2>
 
-        <section class="information-static-section" id="library">
-            <span class="information-kicker">READING AND RESEARCH</span>
-            <h2>Library</h2>
-            <p>The library encourages reading, independent learning and exploration of new ideas. Students can make use of the library as a place to build knowledge, develop study habits and enjoy books.</p>
-        </section>
+            <div class="facilities-heading-line"></div>
+        </div>
 
-        <section class="information-static-section" id="sports-playground">
-            <span class="information-kicker">ACTIVE AND HEALTHY</span>
-            <h2>Sports and Playground</h2>
-            <p>Sports and outdoor play help students develop fitness, coordination, teamwork and sportsmanship. Participation in physical activities supports a healthy balance between learning and recreation.</p>
-        </section>
+        <div class="facilities-intro-content">
+            <p>
+                At B.M. DAV Public School, our campus is designed
+                to nurture curiosity, creativity, confidence and
+                a sense of belonging. Every learning space
+                contributes to a balanced educational experience
+                that encourages students to discover their
+                potential and develop important life skills.
+            </p>
 
-        <section class="information-static-section" id="transport-facilities">
-            <span class="information-kicker">GETTING TO SCHOOL</span>
-            <h2>Transport Facilities</h2>
-            <p>Transport availability, routes, stops and timings may vary. Families should contact the school office to confirm current transport options and receive the latest guidance before making arrangements.</p>
-        </section>
+            <p>
+                From classrooms and laboratories to sports,
+                reading and wellbeing spaces, we strive to
+                create an environment where learning extends
+                beyond textbooks and students are encouraged
+                to participate, explore and grow.
+            </p>
+        </div>
 
-        <section class="information-static-section" id="safety-security">
-            <span class="information-kicker">A CARING ENVIRONMENT</span>
-            <h2>Safety and Security</h2>
-            <p>The school promotes a safe and respectful environment through clear expectations, responsible supervision and cooperation among students, staff and families. Students are encouraged to follow school safety instructions and seek help from staff when needed.</p>
-        </section>
+    </section>
 
-        <section class="information-static-section" id="health-hygiene">
-            <span class="information-kicker">WELLBEING</span>
-            <h2>Health and Hygiene</h2>
-            <p>Good health and hygiene habits are an important part of student wellbeing. The school encourages cleanliness, healthy routines and consideration for the wellbeing of others throughout the school day.</p>
-        </section>
-    </div>
+    <!-- FACILITY CARDS -->
+    <section class="facilities-grid-section" id="facility-list">
+
+        <div class="facilities-section-heading">
+            <span class="facilities-section-label">
+                OUR LEARNING SPACES
+            </span>
+
+            <h2>
+                Facilities That Inspire
+            </h2>
+
+            <p>
+                Explore the spaces that support learning,
+                creativity, discovery and student wellbeing
+                throughout the school journey.
+            </p>
+        </div>
+
+        <div class="facilities-grid">
+
+            <!-- 1 -->
+            <article class="facility-card" id="campus-card">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-school"></i>
+                    </div>
+                    <span class="facility-number">01</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    OUR ENVIRONMENT
+                </span>
+
+                <h3>School Campus</h3>
+
+                <p>
+                    A welcoming school environment designed
+                    to support learning, exploration,
+                    participation and the overall growth
+                    of every student.
+                </p>
+
+                <a href="#school-campus" class="facility-card-link">
+                    Explore Campus
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 2 -->
+            <article class="facility-card" id="classrooms">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-chalkboard"></i>
+                    </div>
+                    <span class="facility-number">02</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    EVERYDAY LEARNING
+                </span>
+
+                <h3>Classrooms</h3>
+
+                <p>
+                    Welcoming classrooms encourage discussion,
+                    participation, collaborative activities
+                    and meaningful learning experiences.
+                </p>
+
+                <a href="#classrooms" class="facility-card-link">
+                    Discover More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 3 -->
+            <article class="facility-card" id="laboratories">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <span class="facility-number">03</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    LEARNING BY DISCOVERY
+                </span>
+
+                <h3>Science Laboratories</h3>
+
+                <p>
+                    Practical learning spaces help students
+                    explore scientific concepts through
+                    observation, experiments and guided activity.
+                </p>
+
+                <a href="#science-laboratories" class="facility-card-link">
+                    Discover More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 4 -->
+            <article class="facility-card" id="computer-lab">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-computer"></i>
+                    </div>
+                    <span class="facility-number">04</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    DIGITAL LEARNING
+                </span>
+
+                <h3>Computer Laboratory</h3>
+
+                <p>
+                    A space for developing digital awareness,
+                    technology skills and responsible use
+                    of computers through guided learning.
+                </p>
+
+                <a href="#computer-laboratory" class="facility-card-link">
+                    Discover More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 5 -->
+            <article class="facility-card" id="library-card">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <span class="facility-number">05</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    READING & RESEARCH
+                </span>
+
+                <h3>Library</h3>
+
+                <p>
+                    Encouraging a love for reading, independent
+                    learning, imagination and the exploration
+                    of knowledge through books.
+                </p>
+
+                <a href="#library" class="facility-card-link">
+                    Discover More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 6 -->
+            <article class="facility-card" id="sports-card">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-futbol"></i>
+                    </div>
+                    <span class="facility-number">06</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    ACTIVE & HEALTHY
+                </span>
+
+                <h3>Sports and Playground</h3>
+
+                <p>
+                    Outdoor play and sports help students
+                    develop fitness, coordination, teamwork
+                    and a spirit of sportsmanship.
+                </p>
+
+                <a href="#sports-playground" class="facility-card-link">
+                    Discover More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 7 -->
+            <article class="facility-card" id="transport-card">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-bus"></i>
+                    </div>
+                    <span class="facility-number">07</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    SCHOOL COMMUTE
+                </span>
+
+                <h3>Transport Facilities</h3>
+
+                <p>
+                    Families can contact the school office
+                    for current transport availability,
+                    routes, stops and timings.
+                </p>
+
+                <a href="#transport-facilities" class="facility-card-link">
+                    Discover More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 8 -->
+            <article class="facility-card" id="safety-card">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="facility-number">08</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    CARE & PROTECTION
+                </span>
+
+                <h3>Safety and Security</h3>
+
+                <p>
+                    Promoting a safe, respectful environment
+                    through responsible supervision, clear
+                    expectations and cooperation.
+                </p>
+
+                <a href="#safety-security" class="facility-card-link">
+                    Discover More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+            <!-- 9 -->
+            <article class="facility-card" id="health-card">
+                <div class="facility-card-top">
+                    <div class="facility-icon">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <span class="facility-number">09</span>
+                </div>
+
+                <span class="facility-card-kicker">
+                    STUDENT WELLBEING
+                </span>
+
+                <h3>Health and Hygiene</h3>
+
+                <p>
+                    Encouraging cleanliness, healthy routines
+                    and habits that support the wellbeing
+                    of students and the school community.
+                </p>
+
+                <a href="#health-hygiene" class="facility-card-link">
+                    Discover More
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- FOOTER CTA -->
+    <section class="facilities-cta">
+        <div class="facilities-cta-content">
+            <span class="facilities-section-label">
+                B.M. DAV PUBLIC SCHOOL
+            </span>
+
+            <h2>
+                A supportive environment.
+                A brighter future.
+            </h2>
+
+            <p>
+                Every space is an opportunity to learn,
+                discover and grow.
+            </p>
+
+            <a href="{% url 'index' %}" class="facilities-cta-btn">
+                Visit School Homepage
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
 </main>
+
 {% endblock %}

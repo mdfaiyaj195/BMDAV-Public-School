@@ -4,11 +4,16 @@ from django.core.exceptions import ValidationError
 # Create your models here.
 
 class Profile(models.Model):
+    ROLE_CHOICES = [
+        ("admin", "Admin"),
+        ("content_editor", "Content Editor"),
+    ]
+
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")
     phone = models.CharField(max_length=15, blank=True)
     address = models.TextField(blank=True)
     company_name = models.CharField(max_length=255, blank=True)
-    role = models.CharField(max_length=100, default="admin")
+    role = models.CharField(max_length=100, choices=ROLE_CHOICES, default="admin")
     status = models.CharField(max_length=50, default="Active")
     profile = models.ImageField(upload_to="admin_profile/", blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -65,10 +70,16 @@ class Notice(models.Model):
         ordering = ['-publish_date']
     
 class SchoolMessage(models.Model):
+    ROLE_CHOICES = [
+        ("chairman", "Chairman"),
+        ("director", "Director"),
+        ("principal", "Principal"),
+    ]
+
     name = models.CharField(max_length=150)
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="principal")
     image = models.ImageField(upload_to="messages/")
     message = models.TextField()
-    link = models.CharField(max_length=255, blank=True, null=True)
     create_date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -78,16 +89,94 @@ class Event(models.Model):
     title = models.CharField(max_length=255)
     image = models.ImageField(upload_to="inside_school/")
     description = models.TextField()
-    read_more_link = models.CharField(max_length=255, blank=True, null=True)
     status = models.BooleanField(default=True)
     create_date = models.DateTimeField(auto_now_add=True)
 
     
-class PhotoGallery(models.Model):
+class Gallery(models.Model):
     title = models.CharField(max_length=255, blank=True, null=True)
-    image = models.ImageField(upload_to="gallery/")
+    image = models.ImageField(upload_to="gallery/", blank=True, null=True)
+    video = models.FileField(upload_to="gallery/", blank=True, null=True)
     status = models.BooleanField(default=True)
     create_date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.title
+        return self.title or "Gallery Item"
+
+
+class WelcomePopup(models.Model):
+    welcome_tag = models.CharField(max_length=100, default="WELCOME TO OUR SCHOOL")
+    heading = models.CharField(max_length=255, default="A Journey of Excellence & Discovery")
+    description = models.TextField(
+        default="Where knowledge, creativity and values come together to shape tomorrow's leaders."
+    )
+    image = models.ImageField(upload_to="welcome_popup/", blank=True, null=True)
+
+    status = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.heading
+
+    class Meta:
+        verbose_name = "School Welcome Popup"
+        verbose_name_plural = "School Welcome Popup"
+
+
+class StudentEnquiry(models.Model):
+    GENDER_CHOICES = [
+        ('male', 'Male'),
+        ('female', 'Female'),
+        ('other', 'Other')
+    ]
+
+    student_name = models.CharField(max_length=200,verbose_name="Student name")
+    Guardian_name = models.CharField(max_length=200, verbose_name="guardian name")
+    dob = models.DateField(null=True, blank=True, verbose_name="Date of Birth", help_text="Enter the dob.")
+    gender = models.CharField(max_length=6, blank=True, null=True, choices=GENDER_CHOICES, verbose_name="gender")
+    applying_for_class = models.CharField(max_length=500, verbose_name="Applying for class")
+    mobile = models.CharField(max_length=15, verbose_name="Mobile number", help_text="Enter your 12-digit mobile no.")
+    email = models.EmailField(verbose_name="Email id", help_text="Enter the email id", blank=True, null=True)
+    previous_school = models.CharField(max_length=500, verbose_name="Previous School", null=True, blank=True)
+    residential_address = models.TextField(null=True, blank=True)
+    message = models.TextField()
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.student_name
+
+
+class SEOSetting(models.Model):
+    meta_title = models.CharField(max_length=255)
+    meta_description = models.TextField()
+    meta_keywords = models.TextField(blank=True)
+
+    canonical_url = models.URLField(blank=True)
+
+    og_title = models.CharField(max_length=255, blank=True)
+    og_description = models.TextField(blank=True)
+    og_image = models.ImageField(
+        upload_to="seo/",
+        blank=True,
+        null=True
+    )
+
+    google_verification = models.CharField(
+        max_length=255,
+        blank=True
+    )
+
+    robots_index = models.BooleanField(default=True)
+    robots_follow = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.meta_title
+
+    class Meta:
+        verbose_name = "SEO Settings"
+        verbose_name_plural = "SEO Settings"

@@ -198,7 +198,7 @@
     scroll-margin-top: 24px;
     margin-top: 24px;
     padding: 34px 36px;
-    border: 1px solid #DCE5F2;
+    border: 1px solid rgba(16, 38, 75, .14);
     border-radius: 18px;
     background: var(--school-white);
     box-shadow: 0 12px 30px rgba(16, 38, 75, .08);
@@ -214,8 +214,15 @@
 .information-static-section > p {
     max-width: 860px;
     margin: 0;
-    color: #4C5B70;
+    color: var(--school-navy);
     line-height: 1.8;
+    opacity: .78;
+}
+
+.information-static-section > p a {
+    color: var(--school-blue);
+    font-weight: 700;
+    text-decoration: none;
 }
 
 .information-content-grid {
@@ -226,9 +233,9 @@
 
 .information-info-card {
     padding: 24px;
-    border: 1px solid #DCE5F2;
+    border: 1px solid rgba(16, 38, 75, .14);
     border-radius: 14px;
-    background: #F7F9FD;
+    background: rgba(23, 74, 145, .035);
 }
 
 .information-info-card > i {
@@ -251,8 +258,9 @@
 .information-info-card p,
 .information-message-card p {
     margin: 0;
-    color: #4C5B70;
+    color: var(--school-navy);
     line-height: 1.8;
+    opacity: .78;
 }
 
 .information-message-card {
@@ -261,179 +269,7 @@
     border: 0;
     border-left: 4px solid var(--school-gold);
     border-radius: 10px;
-    background: #F7F9FD;
-}
-
-.admission-steps {
-    display: grid;
-    gap: 14px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: admission-step;
-}
-
-.admission-steps li {
-    display: grid;
-    grid-template-columns: 38px 1fr;
-    column-gap: 14px;
-    align-items: start;
-    counter-increment: admission-step;
-}
-
-.admission-steps li::before {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
-    border-radius: 50%;
-    color: var(--school-gold);
-    background: var(--school-navy);
-    content: counter(admission-step);
-    font-weight: 800;
-}
-
-.admission-steps strong,
-.admission-steps span {
-    grid-column: 2;
-}
-
-.admission-steps strong {
-    color: var(--school-navy);
-}
-
-.admission-steps span {
-    color: #4C5B70;
-    line-height: 1.7;
-}
-
-.admission-faq-list {
-    display: grid;
-    gap: 10px;
-}
-
-.admission-faq-list details {
-    padding: 16px 18px;
-    border: 1px solid #DCE5F2;
-    border-radius: 10px;
-    background: #F7F9FD;
-}
-
-.admission-faq-list summary {
-    color: var(--school-navy);
-    cursor: pointer;
-    font-weight: 700;
-}
-
-.admission-faq-list details p {
-    margin: 12px 0 0;
-    color: #4C5B70;
-    line-height: 1.75;
-}
-
-.contact-detail-list p {
-    margin: 0 0 10px;
-    color: #4C5B70;
-}
-
-.contact-detail-list p:last-child {
-    margin-bottom: 0;
-}
-
-.contact-detail-list a,
-.information-static-section > p a {
-    color: var(--school-blue);
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.contact-map-frame {
-    overflow: hidden;
-    min-height: 320px;
-    border: 1px solid #DCE5F2;
-    border-radius: 12px;
-}
-
-.contact-map-frame iframe {
-    display: block;
-    width: 100%;
-    height: 360px;
-    border: 0;
-}
-
-.contact-enquiry-form {
-    margin-top: 20px;
-}
-
-.contact-form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-}
-
-.contact-form-field {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.contact-form-field-wide {
-    grid-column: 1 / -1;
-}
-
-.contact-form-field label {
-    color: var(--school-navy);
-    font-size: .9rem;
-    font-weight: 700;
-}
-
-.contact-form-field label span {
-    color: #B42318;
-}
-
-.contact-form-field input,
-.contact-form-field textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1px solid #C9D4E3;
-    border-radius: 8px;
-    color: var(--school-navy);
-    background: var(--school-white);
-    font: inherit;
-}
-
-.contact-form-field input:focus,
-.contact-form-field textarea:focus {
-    border-color: var(--school-blue);
-    outline: 3px solid rgba(23, 74, 145, .15);
-}
-
-.contact-form-field textarea {
-    resize: vertical;
-}
-
-.contact-submit-button {
-    margin-top: 18px;
-}
-
-.contact-flash-messages {
-    display: grid;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.contact-flash-message {
-    padding: 14px 18px;
-    border: 1px solid #B7DCC0;
-    border-radius: 10px;
-    color: #155724;
-    background: #F0FAF2;
-}
-
-.contact-flash-message.error {
-    border-color: #F1B9B7;
-    color: #842029;
-    background: #FFF4F3;
+    background: rgba(23, 74, 145, .035);
 }
 
 @media (max-width: 900px) {
@@ -496,13 +332,6 @@
         grid-template-columns: 1fr;
     }
 
-    .contact-form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-form-field-wide {
-        grid-column: auto;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {

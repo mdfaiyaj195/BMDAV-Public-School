@@ -1,0 +1,198 @@
+.leadership-page {
+    --leadership-ink: #10264b;
+    --leadership-gold: #d5ad53;
+    min-height: 0;
+    padding: 24px 24px 48px;
+    color: var(--leadership-ink);
+    background: #f5f7fb;
+}
+
+.leadership-container {
+    width: min(1160px, 100%);
+    margin: 0 auto;
+}
+
+.leadership-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    color: #64748b;
+    font-size: .85rem;
+}
+
+.leadership-breadcrumb a {
+    color: #174a91;
+    text-decoration: none;
+}
+
+.leadership-breadcrumb a:hover {
+    color: #a77a22;
+}
+
+.leadership-page h1,
+.leadership-page h2 {
+    color: var(--leadership-ink);
+}
+
+.leadership-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #986f20;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+}
+
+.leadership-message-copy {
+    color: #526174;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    white-space: normal;
+}
+
+.leadership-empty {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.leadership-placeholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    place-items: center;
+    color: rgba(255, 255, 255, .9);
+    background: linear-gradient(145deg, #173765, #3672a5);
+    font-size: 5rem;
+}
+
+.leadership-signature {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(16, 38, 75, .12);
+}
+
+.leadership-signature strong {
+    color: var(--leadership-ink);
+    font-size: 1rem;
+}
+
+.leadership-signature span {
+    color: #8a6a2d;
+    font-size: .82rem;
+}
+
+.leadership-message-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr);
+    overflow: hidden;
+    border-radius: 18px;
+    background: #10264b;
+    box-shadow: 0 24px 56px rgba(16, 38, 75, .2);
+}
+
+.leadership-content-card {
+    align-self: center;
+    padding: clamp(28px, 4vw, 48px);
+}
+
+.leadership-content-card h1 {
+    max-width: 600px;
+    margin: 16px 0;
+    color: #fff;
+    font-size: clamp(2.2rem, 4.3vw, 3.8rem);
+    line-height: 1.12;
+}
+
+.leadership-content-card .leadership-message-copy,
+.leadership-content-card .leadership-empty {
+    color: #d5deeb;
+}
+
+.leadership-content-card .leadership-signature {
+    border-color: rgba(255, 255, 255, .2);
+}
+
+.leadership-content-card .leadership-signature strong {
+    color: #fff;
+}
+
+.leadership-content-card .leadership-signature span {
+    color: #e2c77f;
+}
+
+.leadership-accent-rule {
+    width: 72px;
+    height: 3px;
+    margin: 0 0 18px;
+    background: var(--leadership-gold);
+}
+
+.leadership-profile {
+    position: relative;
+    height: clamp(320px, 38vw, 440px);
+    padding: 22px;
+    background: #d5ad53;
+}
+
+.leadership-profile img,
+.leadership-profile .leadership-placeholder {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    border: 8px solid rgba(255, 255, 255, .62);
+    object-fit: cover;
+}
+
+.leadership-profile-label {
+    position: absolute;
+    right: 38px;
+    bottom: 38px;
+    left: 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px 18px;
+    color: #fff;
+    background: rgba(16, 38, 75, .9);
+}
+
+.leadership-profile-label span {
+    color: #e2c77f;
+    font-size: .65rem;
+    letter-spacing: .12em;
+}
+
+.leadership-profile-index {
+    position: absolute;
+    top: 36px;
+    right: 38px;
+    color: #10264b;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+}
+
+@media (max-width: 767px) {
+    .leadership-page {
+        padding: 20px 16px 56px;
+    }
+
+    .leadership-message-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .leadership-content-card {
+        padding: 34px 26px;
+    }
+
+    .leadership-profile {
+        height: 320px;
+    }
+}

@@ -1,127 +1,116 @@
 {% load static %}
 
 <footer class="footer">
-
     <div class="container">
+        <div class="footer-main">
+            <div class="row g-4 g-xl-5">
+                <section class="col-lg-3 col-md-6 footer-school">
+                    <a href="{% url 'index' %}" class="footer-brand">
+                        <img src="{{ logo.logo.url }}" class="footer-logo"
+                             alt="{{ brand.brand_name }} logo">
+                    </a>
+                    <h3>{{ brand.brand_name }}</h3>
 
-        <div class="row gy-5">
+                    <address class="footer-contact-list">
+                        {% if brand.address %}
+                        <p>
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                            <span>{{ brand.address }}</span>
+                        </p>
+                        {% endif %}
+                        {% if brand.primary_phone %}
+                        <p>
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <a href="tel:{{ brand.primary_phone }}">{{ brand.primary_phone }}</a>
+                            {% if brand.secondary_phone %}
+                            <span class="footer-secondary-phone"> · {{ brand.secondary_phone }}</span>
+                            {% endif %}
+                        </p>
+                        {% endif %}
+                        {% if brand.email %}
+                        <p>
+                            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:{{ brand.email }}">{{ brand.email }}</a>
+                        </p>
+                        {% endif %}
+                    </address>
+                </section>
 
-            <!-- School Details -->
+                <nav class="col-lg-3 col-md-6 footer-navigation" aria-label="Footer main menu">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'about-school' %}">About the School</a></li>
+                        <li class="footer-nav-group">
+                            <span>Messages</span>
+                            <ul class="footer-sub-links">
+                                <li><a href="{% url 'chairman-message' %}">Chairman</a></li>
+                                <li><a href="{% url 'director-message' %}">Director</a></li>
+                                <li><a href="{% url 'principal-message' %}">Principal</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="{% url 'academics' %}">Academics</a></li>
+                        <li><a href="{% url 'admissions' %}">Admissions</a></li>
+                    </ul>
+                </nav>
 
-            <div class="col-lg-4">
+                <nav class="col-lg-3 col-md-6 footer-navigation" aria-label="Footer more links">
+                    <h4>School Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'facilities' %}">Infrastructure &amp; Facilities</a></li>
+                        <li><a href="{% url 'student-life' %}">Student Life</a></li>
+                        <li class="footer-nav-group">
+                            <a href="{% url 'media-gallery' %}">Gallery</a>
+                            <ul class="footer-sub-links">
+                                <li><a href="{% url 'photo-media-gallery' %}">Photo Gallery</a></li>
+                                <li><a href="{% url 'video-media-gallery' %}">Video Gallery</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="{% url 'information-centre' %}">Information Centre</a></li>
+                        <li><a href="{% url 'public-disclosure' %}">Mandatory Public Disclosure</a></li>
+                        <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    </ul>
+                </nav>
 
-                <img src="{{ logo.logo.url }}" class="footer-logo">
+                <section class="col-lg-3 col-md-6 footer-location">
+                    <h4>Find Us</h4>
+                    <p class="footer-location-intro">We look forward to welcoming you to our school.</p>
+                    <div class="footer-map">
+                        <iframe
+                            src="https://www.google.com/maps?q={{ brand.address|urlencode }}&amp;output=embed"
+                            title="Map showing {{ brand.brand_name }}"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
 
-                <h3>{{ brand.brand_name }}</h3>
-
-                <p class="footer-text">
-
-                    {{ brand.address }}
-
-                </p>
-
-                <p>
-
-                    <i class="fa-solid fa-phone"></i>
-
-                    {{ brand.primary_phone }}
-
-                    {% if brand.secondary_phone %}
-
-                    , {{ brand.secondary_phone }}
-
-                    {% endif %}
-
-                </p>
-
-                <p>
-
-                    <i class="fa-solid fa-envelope"></i>
-
-                    {{ brand.email }}
-
-                </p>
-
+                    <div class="social-icons" aria-label="Social media">
+                        {% if brand.fb_link %}
+                        <a href="{{ brand.fb_link }}" target="_blank" rel="noopener noreferrer"
+                           aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                        {% endif %}
+                        {% if brand.inst_link %}
+                        <a href="{{ brand.inst_link }}" target="_blank" rel="noopener noreferrer"
+                           aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                        {% endif %}
+                        {% if brand.yt_link %}
+                        <a href="{{ brand.yt_link }}" target="_blank" rel="noopener noreferrer"
+                           aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+                        {% endif %}
+                        {% if brand.twitter_link %}
+                        <a href="{{ brand.twitter_link }}" target="_blank" rel="noopener noreferrer"
+                           aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+                        {% endif %}
+                    </div>
+                </section>
             </div>
-
-            <!-- Quick Links -->
-
-            <div class="col-lg-2">
-
-                <h4>Quick Links</h4>
-
-                <ul class="footer-links">
-
-                    <li><a href="/">Home</a></li>
-
-                    <li><a href="#">About Us</a></li>
-
-                    <li><a href="#">Notice Board</a></li>
-
-                    <li><a href="#">Gallery</a></li>
-
-                    <li><a href="#">Contact</a></li>
-
-                </ul>
-
-            </div>
-
-            <!-- Important Links -->
-
-            <div class="col-lg-2">
-
-                <h4>Important</h4>
-
-                <ul class="footer-links">
-
-                    <li><a href="#">Admissions</a></li>
-
-                    <li><a href="#">Events</a></li>
-
-                    <li><a href="#">Achievements</a></li>
-
-                    <li><a href="#">Downloads</a></li>
-
-                    <li><a href="#">Career</a></li>
-
-                </ul>
-
-            </div>
-
-            <!-- Map -->
-
-            <div class="col-lg-4">
-
-                <h4>Location</h4>
-
-                <iframe
-                    src="https://www.google.com/maps?q=Platinum+Software+Pvt.+Ltd.,+Chandmari,+Bihar+845401&output=embed"
-                    loading="lazy">
-                </iframe>
-
-                <div class="social-icons mt-3">
-
-                    <a href="{{ brand.fb_link }}"><i class="fab fa-facebook-f"></i></a>
-
-                    <a href="{{ brand.inst_link }}"><i class="fab fa-instagram"></i></a>
-
-                    <a href="{{ brand.yt_link }}"><i class="fab fa-youtube"></i></a>
-
-                    <a href="{{ brand.twitter_link }}"><i class="fab fa-x-twitter"></i></a>
-
-                </div>
-
-            </div>
-
         </div>
-
     </div>
 
     <div class="footer-bottom">
-
-        © 2026 {{ brand.brand_name }} |
-        Designed & Developed by Platinum Software Pvt. Ltd.
-
+        <div class="container">
+            <p>&copy; {% now "Y" %} {{ brand.brand_name }}. All rights reserved.</p>
+            <p>Designed &amp; Developed by Platinum Software Pvt. Ltd.</p>
+        </div>
     </div>
-
 </footer>
