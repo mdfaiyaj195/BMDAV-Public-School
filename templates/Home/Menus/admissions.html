@@ -12,7 +12,6 @@
 <main class="admissions-premium">
 
     <div class="adm-container">
-
         <!-- OVERVIEW -->
         <section class="adm-section adm-overview" id="admission-overview">
             <div class="adm-overview-grid">
@@ -175,33 +174,6 @@
             </div>
         </section>
 
-        <!-- FEES -->
-        <section class="adm-section adm-fees" id="fee-structure">
-            <div class="adm-fees-box">
-
-                <div class="adm-fees-content">
-                    <span class="adm-section-label">FEE INFORMATION</span>
-                    <h2>Fee <span>Structure</span></h2>
-
-                    <p>
-                        {{ admission.fee_description|default:"The school's fee structure may vary by class and academic year. Families can request the current fee schedule, payment details and applicable information directly from the school office." }}
-                    </p>
-
-                    <a href="{% url 'contact' %}" class="adm-btn adm-btn-gold">
-                        Request Fee Details
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <div class="adm-fees-icon">
-                    <i class="fa-solid fa-wallet"></i>
-                    <span>FEE DETAILS</span>
-                    <small>Official school information</small>
-                </div>
-
-            </div>
-        </section>
-
         <!-- ONLINE ENQUIRY -->
         <section class="adm-section adm-enquiry" id="admission-enquiry">
             <div class="adm-enquiry-inner">
@@ -216,42 +188,10 @@
                     {{ admission.enquiry_description|default:"Interested in joining B.M. DAV Public School? Connect with our school team for information about admission availability, application requirements and the next steps." }}
                 </p>
 
-                <a href="{% url 'contact' %}" class="adm-btn adm-btn-gold">
+                <a href="{% url 'student-enquiry' %}" class="adm-btn adm-btn-gold">
                     Send Your Enquiry
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
-            </div>
-        </section>
-
-        <!-- FORMS -->
-        <section class="adm-section adm-forms" id="admission-forms">
-            <div class="adm-forms-grid">
-
-                <div class="adm-forms-content">
-                    <span class="adm-section-label">APPLICATION DOCUMENTS</span>
-                    <h2>Admission <span>Forms</span></h2>
-
-                    <p>
-                        {{ admission.form_description|default:"Request the latest admission form and supporting instructions from the school office. Please ensure that you use the form applicable to the current academic year." }}
-                    </p>
-
-                    {% if admission.admission_form %}
-                    <a href="{{ admission.admission_form.url }}" class="adm-btn adm-btn-blue" target="_blank">
-                        Download Admission Form
-                        <i class="fa-solid fa-download"></i>
-                    </a>
-                    {% else %}
-                    <a href="{% url 'contact' %}" class="adm-btn adm-btn-blue">
-                        Request Admission Form
-                        <i class="fa-solid fa-file-arrow-down"></i>
-                    </a>
-                    {% endif %}
-                </div>
-
-                <div class="adm-form-icon">
-                    <i class="fa-solid fa-file-signature"></i>
-                </div>
-
             </div>
         </section>
 
@@ -305,7 +245,7 @@
                         <i class="fa-solid fa-plus"></i>
                     </summary>
                     <div class="adm-faq-answer">
-                        <p>Contact the school office to request the current admission form and submission instructions.</p>
+                        <p>Visit the <a href="{% url 'admission-forms' %}">Admission Forms page</a> to open or download the latest form when it is available.</p>
                     </div>
                 </details>
 
@@ -315,7 +255,7 @@
                         <i class="fa-solid fa-plus"></i>
                     </summary>
                     <div class="adm-faq-answer">
-                        <p>Request the current class-wise fee schedule directly from the school office.</p>
+                        <p>Visit the <a href="{% url 'fee-structure' %}">Fee Structure page</a> to view the published fee document or contact the school office for current details.</p>
                     </div>
                 </details>
 

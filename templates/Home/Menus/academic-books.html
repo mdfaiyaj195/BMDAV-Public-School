@@ -1,0 +1,718 @@
+
+{% extends "Home/Base.html" %}
+{% load static %}
+
+{% block title %}Books & Syllabus | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/academic-details.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= BOOKS & SYLLABUS PAGE ================= */
+
+.books-page {
+    --navy: #071B3A;
+    --royal: #164A9C;
+    --gold: #D4AF37;
+    --white: #FFFFFF;
+    background: var(--white);
+    color: var(--navy);
+    overflow: hidden;
+}
+
+.books-page * {
+    box-sizing: border-box;
+}
+
+.books-page .books-container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+.books-page .books-section {
+    padding: 75px 0;
+}
+
+.books-page .books-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 42px;
+}
+
+.books-page .books-heading small {
+    color: var(--royal);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.books-page .books-heading h2 {
+    color: var(--navy);
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.books-page .books-heading p {
+    color: #64748b;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.books-page .books-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.books-page .books-intro-image {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.books-page .books-intro-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+@media (max-width: 1366px) {
+    .books-page .books-intro-image img {
+        height: 280px;
+    }
+}
+@media (max-width: 1024px) {
+    .books-page .books-intro-image img {
+        height: 250px;
+    }
+}
+@media (max-width: 768px) {
+    .books-page .books-intro-image img {
+        height: 187px;
+    }
+}
+
+.books-page .books-intro-content h2 {
+    color: var(--navy);
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 18px;
+}
+
+.books-page .books-intro-content p {
+    color: #64748b;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.books-page .books-highlight {
+    padding: 18px 20px;
+    background: #f4f7fc;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.books-page .books-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.books-page .books-card {
+    padding: 30px 25px;
+    background: var(--white);
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    transition: .3s ease;
+}
+
+.books-page .books-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(7,27,58,.09);
+}
+
+.books-page .books-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 26px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.books-page .books-card h3 {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.books-page .books-card p {
+    color: #64748b;
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 0;
+}
+
+.books-page .books-subject-section {
+    background: #f4f7fc;
+}
+
+.books-page .books-subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.books-page .books-subject {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px 18px;
+    text-align: center;
+    border: 1px solid #e5eaf2;
+    transition: .3s;
+}
+
+.books-page .books-subject:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.books-page .books-subject span {
+    display: block;
+    font-size: 30px;
+    color: var(--royal);
+    margin-bottom: 12px;
+}
+
+.books-page .books-subject h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin: 0;
+}
+
+.books-page .books-guidelines {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.books-page .books-guideline-box {
+    padding: 32px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 15px;
+}
+
+.books-page .books-guideline-box h3 {
+    color: var(--gold);
+    font-size: 22px;
+    margin: 0 0 20px;
+}
+
+.books-page .books-guideline-box ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.books-page .books-guideline-box li {
+    color: #e4eaf3;
+    line-height: 1.8;
+    margin-bottom: 13px;
+}
+
+.books-page .books-library {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    background: #f4f7fc;
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.books-page .books-library-image {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.books-page .books-library-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 1366px) {
+    .books-page .books-library-image img {
+        height: 280px;
+    }
+}
+@media (max-width: 1024px) {
+    .books-page .books-library-image img {
+        height: 250px;
+    }
+}
+@media (max-width: 768px) {
+    .books-page .books-library-image img {
+        height: 163px;
+    }
+}
+
+.books-page .books-library-content h2 {
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0 0 16px;
+}
+
+.books-page .books-library-content p {
+    color: #64748b;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.books-page .books-cta {
+    background: var(--royal);
+    padding: 55px 25px;
+    text-align: center;
+    color: var(--white);
+    border-radius: 18px;
+}
+
+.books-page .books-cta h2 {
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 800;
+    margin: 0 0 15px;
+}
+
+.books-page .books-cta p {
+    max-width: 720px;
+    margin: 0 auto 25px;
+    color: #edf2fa;
+    line-height: 1.8;
+}
+
+.books-page .books-button {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 800;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.books-page .books-button:hover {
+    background: var(--white);
+    color: var(--navy);
+}
+
+.books-page .books-faq {
+    max-width: 850px;
+    margin: auto;
+}
+
+.books-page .books-faq details {
+    padding: 20px 22px;
+    border: 1px solid #e5eaf2;
+    border-radius: 10px;
+    margin-bottom: 13px;
+}
+
+.books-page .books-faq summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.books-page .books-faq details p {
+    color: #64748b;
+    line-height: 1.8;
+    margin: 14px 0 0;
+}
+
+@media(max-width: 850px) {
+    .books-page .books-intro-grid,
+    .books-page .books-library {
+        grid-template-columns: 1fr;
+    }
+
+    .books-page .books-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .books-page .books-subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 576px) {
+    .books-page .books-hero {
+        min-height: 300px;
+    }
+
+    .books-page .books-hero-content {
+        padding: 55px 0;
+    }
+
+    .books-page .books-section {
+        padding: 55px 0;
+    }
+
+    .books-page .books-cards,
+    .books-page .books-subject-grid,
+    .books-page .books-guidelines {
+        grid-template-columns: 1fr;
+    }
+
+    .books-page .books-guideline-box {
+        padding: 25px 20px;
+    }
+
+    .books-page .books-library {
+        padding: 20px;
+    }
+
+}
+</style>
+
+<div class="books-page">
+    <!-- INTRODUCTION -->
+    <section class="books-section">
+        <div class="books-container">
+            <div class="books-intro-grid">
+
+                <div class="books-intro-image">
+                    <img src="{% static 'images/Book_Syllabus.png' %}">
+                </div>
+
+                <div class="books-intro-content">
+                    <span class="books-label">OUR ACADEMIC CURRICULUM</span>
+                    <h2>Knowledge That Builds Strong Foundations</h2>
+
+                    <p>
+                        At B.M. DAV Public School, we believe that a
+                        meaningful education begins with a strong
+                        curriculum and the right learning resources.
+                    </p>
+
+                    <p>
+                        Our academic approach encourages conceptual
+                        understanding, independent thinking, creativity
+                        and practical application of knowledge.
+                        Students are guided through structured learning
+                        experiences across different subjects.
+                    </p>
+
+                    <div class="books-highlight">
+                        Our aim is to make learning engaging, purposeful
+                        and meaningful while helping every student
+                        develop a lifelong interest in education.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CURRICULUM FEATURES -->
+    <section class="books-section books-subject-section">
+        <div class="books-container">
+
+            <div class="books-heading">
+                <small>ACADEMIC FRAMEWORK</small>
+                <h2>Our Learning Resources</h2>
+                <p>
+                    A balanced academic framework helps students
+                    develop knowledge, skills and confidence.
+                </p>
+            </div>
+
+            <div class="books-cards">
+
+                <div class="books-card">
+                    <div class="books-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></div>
+                    <h3>Prescribed Textbooks</h3>
+                    <p>
+                        Structured textbooks support classroom teaching,
+                        subject understanding and regular study.
+                    </p>
+                </div>
+
+                <div class="books-card">
+                    <div class="books-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+                    <h3>Academic Syllabus</h3>
+                    <p>
+                        A planned syllabus provides direction to
+                        classroom learning and academic preparation.
+                    </p>
+                </div>
+
+                <div class="books-card">
+                    <div class="books-icon"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div>
+                    <h3>Practice Materials</h3>
+                    <p>
+                        Worksheets, exercises and assignments help
+                        students strengthen their understanding.
+                    </p>
+                </div>
+
+                <div class="books-card">
+                    <div class="books-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
+                    <h3>Reference Resources</h3>
+                    <p>
+                        Additional learning resources encourage
+                        exploration and deeper subject knowledge.
+                    </p>
+                </div>
+
+                <div class="books-card">
+                    <div class="books-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+                    <h3>Activity-Based Learning</h3>
+                    <p>
+                        Educational activities connect classroom concepts
+                        with practical experiences.
+                    </p>
+                </div>
+
+                <div class="books-card">
+                    <div class="books-icon"><i class="fa-solid fa-laptop" aria-hidden="true"></i></div>
+                    <h3>Digital Learning</h3>
+                    <p>
+                        Appropriate digital resources can support
+                        interactive learning and independent study.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="books-section">
+        <div class="books-container">
+
+            <div class="books-heading">
+                <small>SUBJECT-WISE LEARNING</small>
+                <h2>Explore Different Subjects</h2>
+                <p>
+                    Students develop a broad understanding of the world
+                    through different areas of academic learning.
+                </p>
+            </div>
+
+            <div class="books-subject-grid">
+
+                <div class="books-subject">
+                    <span><i class="fa-solid fa-square-root-variable" aria-hidden="true"></i></span>
+                    <h3>Mathematics</h3>
+                </div>
+
+                <div class="books-subject">
+                    <span><i class="fa-solid fa-atom" aria-hidden="true"></i></span>
+                    <h3>Science</h3>
+                </div>
+
+                <div class="books-subject">
+                    <span><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                    <h3>English</h3>
+                </div>
+
+                <div class="books-subject">
+                    <span><i class="fa-solid fa-language" aria-hidden="true"></i></span>
+                    <h3>Hindi</h3>
+                </div>
+
+                <div class="books-subject">
+                    <span><i class="fa-solid fa-earth-asia" aria-hidden="true"></i></span>
+                    <h3>Social Science</h3>
+                </div>
+
+                <div class="books-subject">
+                    <span><i class="fa-solid fa-laptop" aria-hidden="true"></i></span>
+                    <h3>Computer Education</h3>
+                </div>
+
+                <div class="books-subject">
+                    <span><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+                    <h3>General Knowledge</h3>
+                </div>
+
+                <div class="books-subject">
+                    <span><i class="fa-solid fa-palette" aria-hidden="true"></i></span>
+                    <h3>Arts & Activities</h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDY GUIDELINES -->
+    <section class="books-section books-subject-section">
+        <div class="books-container">
+
+            <div class="books-heading">
+                <small>STUDY GUIDANCE</small>
+                <h2>Making Learning More Effective</h2>
+                <p>
+                    Good study habits and proper learning resources
+                    help students make the most of their education.
+                </p>
+            </div>
+
+            <div class="books-guidelines">
+
+                <div class="books-guideline-box">
+                    <h3>For Students</h3>
+                    <ul>
+                        <li>Follow the syllabus and classroom instructions.</li>
+                        <li>Bring prescribed textbooks and notebooks regularly.</li>
+                        <li>Complete assignments and practice exercises on time.</li>
+                        <li>Revise lessons regularly.</li>
+                        <li>Ask teachers whenever a topic is unclear.</li>
+                    </ul>
+                </div>
+
+                <div class="books-guideline-box">
+                    <h3>For Parents</h3>
+                    <ul>
+                        <li>Help children maintain a regular study routine.</li>
+                        <li>Check school instructions regarding books and materials.</li>
+                        <li>Encourage reading and independent learning.</li>
+                        <li>Stay connected with teachers about academic progress.</li>
+                        <li>Support children in completing their learning activities.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LIBRARY SECTION -->
+    <section class="books-section">
+        <div class="books-container">
+
+            <div class="books-library">
+
+                <div class="books-library-image">
+                    <img src="{% static 'images/Reading.png' %}">
+                </div>
+
+                <div class="books-library-content">
+                    <span class="books-label">READING & DISCOVERY</span>
+                    <h2>Developing a Love for Reading</h2>
+
+                    <p>
+                        Reading plays an important role in developing
+                        language, imagination, knowledge and independent
+                        thinking.
+                    </p>
+
+                    <p>
+                        Students are encouraged to explore books,
+                        discover new ideas and develop the habit
+                        of reading beyond their regular textbooks.
+                    </p>
+
+                    <a href="/contact/" class="books-button">
+                        Contact School
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PARENT CTA -->
+    <section class="books-section">
+        <div class="books-container">
+
+            <div class="books-cta">
+                <h2>Need Information About Books or Syllabus?</h2>
+                <p>
+                    For the latest class-wise book lists, prescribed
+                    syllabus and academic instructions, parents and
+                    students are requested to contact the school
+                    or follow official school announcements.
+                </p>
+
+                <a href="/contact/" class="books-button">
+                    Get in Touch
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="books-section">
+        <div class="books-container">
+
+            <div class="books-heading">
+                <small>FREQUENTLY ASKED QUESTIONS</small>
+                <h2>Books & Syllabus FAQs</h2>
+                <p>
+                    Useful information for students and parents
+                    about academic learning resources.
+                </p>
+            </div>
+
+            <div class="books-faq">
+
+                <details>
+                    <summary>Where can parents get the class-wise book list?</summary>
+                    <p>
+                        Parents should contact the school office or
+                        refer to official school announcements for
+                        the latest class-wise book list.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How can students get syllabus information?</summary>
+                    <p>
+                        Students can get syllabus-related information
+                        from their subject teachers and official
+                        school academic communications.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Are additional reference books useful?</summary>
+                    <p>
+                        Reference books can help students explore
+                        subjects in greater depth. Students should
+                        follow teacher recommendations when choosing
+                        additional study resources.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How can parents support learning at home?</summary>
+                    <p>
+                        Parents can encourage regular reading,
+                        maintain a study routine, provide a suitable
+                        study environment and stay connected with
+                        teachers.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

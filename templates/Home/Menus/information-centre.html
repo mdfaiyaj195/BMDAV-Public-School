@@ -1,7 +1,7 @@
 {% extends 'Home/Base.html' %}
 {% load static %}
 
-{% block title %}Information Centre | B.M. DAV Public School{% endblock %}
+{% block title %}Special Features | B.M. DAV Public School{% endblock %}
 
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
@@ -10,183 +10,71 @@
 
 {% block content %}
 <main class="information-centre-page">
+    <div class="special-features-container">
+        <header class="special-features-heading">
+            <h1>Special Features</h1>
+        </header>
 
-    <!-- INTRO -->
-    <section class="ic-intro">
-        <div class="ic-container">
-            <div class="ic-intro-content">
-                <span class="ic-section-label">YOUR SCHOOL INFORMATION HUB</span>
-                <h2>Everything Important.<br><span>All in One Place.</span></h2>
-                <p>
-                    We believe clear communication helps build a stronger
-                    partnership between school and families. Explore the
-                    information and resources below to stay up to date
-                    with school activities, important dates and academic
-                    requirements.
-                </p>
-            </div>
+        <div class="special-features-top">
+            <section class="special-feature-card house-system-card" aria-labelledby="house-system-title">
+                <h2 class="special-feature-title" id="house-system-title">House System</h2>
+                <p>The students of the school are divided into four Houses, each at the Primary, Middle and Secondary level. The House is managed by Housemistresses / Housemasters. The Housemasters select House Captains, Assistant House Captains and Sports Captains. It is compulsory for every student to be a member of a House. The main idea of the House System is to inculcate in them the essential qualities of leadership, teamwork, co-operation, mutual understanding and self-reliance. Various inter-house activities are held for this purpose throughout the year.</p>
+            </section>
 
-            <div class="ic-intro-icon">
-                <i class="fa-solid fa-circle-info"></i>
-            </div>
-        </div>
-    </section>
+            <div class="special-features-sidebar">
+                <section class="house-names-card" aria-labelledby="house-names-title">
+                    <h2 id="house-names-title">Name of the Houses</h2>
+                    <ul>
+                        <li><span class="house-swatch house-red" aria-hidden="true"></span>Dayanand House</li>
+                        <li><span class="house-swatch house-blue" aria-hidden="true"></span>Shraddhanand House</li>
+                        <li><span class="house-swatch house-yellow" aria-hidden="true"></span>Aurobindo House</li>
+                        <li><span class="house-swatch house-green" aria-hidden="true"></span>Vivekanand House</li>
+                    </ul>
+                </section>
 
-    <!-- RESOURCE GRID -->
-    <section class="ic-resource-section" id="ic-resources">
-        <div class="ic-container">
-
-            <div class="ic-section-heading">
-                <div>
-                    <span class="ic-section-label">EXPLORE OUR RESOURCES</span>
-                    <h2>Information & <span>Services</span></h2>
-                </div>
-                <p>
-                    Browse school updates, documents and academic
-                    information using the sections below.
-                </p>
-            </div>
-
-            <div class="ic-resource-grid">
-
-                <!-- NEWS -->
-                <a href="#ic-news" class="ic-resource-card">
-                    <div class="ic-card-icon ic-blue">
-                        <i class="fa-solid fa-newspaper"></i>
-                    </div>
-                    <span class="ic-card-number">01</span>
-                    <h3>News & Announcements</h3>
-                    <p>
-                        School news, important updates and announcements
-                        for students and families.
-                    </p>
-                    <span class="ic-card-link">
-                        Explore Updates <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- NOTICES -->
-                <a href="#ic-notices" class="ic-resource-card">
-                    <div class="ic-card-icon ic-gold">
-                        <i class="fa-solid fa-clipboard-list"></i>
-                    </div>
-                    <span class="ic-card-number">02</span>
-                    <h3>Notices & Circulars</h3>
-                    <p>
-                        Official circulars, instructions and important
-                        school communications.
-                    </p>
-                    <span class="ic-card-link">
-                        View Notices <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- CALENDAR -->
-                <a href="#ic-calendar" class="ic-resource-card">
-                    <div class="ic-card-icon ic-blue">
-                        <i class="fa-solid fa-calendar-days"></i>
-                    </div>
-                    <span class="ic-card-number">03</span>
-                    <h3>Events Calendar</h3>
-                    <p>
-                        Important dates, school events, programmes
-                        and academic activities.
-                    </p>
-                    <span class="ic-card-link">
-                        View Calendar <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- HOLIDAYS -->
-                <a href="#ic-holidays" class="ic-resource-card">
-                    <div class="ic-card-icon ic-gold">
-                        <i class="fa-solid fa-calendar-check"></i>
-                    </div>
-                    <span class="ic-card-number">04</span>
-                    <h3>Holiday List</h3>
-                    <p>
-                        Find the scheduled holidays and school closure
-                        information for the academic year.
-                    </p>
-                    <span class="ic-card-link">
-                        View Holidays <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- DOWNLOADS -->
-                <a href="#ic-downloads" class="ic-resource-card">
-                    <div class="ic-card-icon ic-blue">
-                        <i class="fa-solid fa-cloud-arrow-down"></i>
-                    </div>
-                    <span class="ic-card-number">05</span>
-                    <h3>Important Downloads</h3>
-                    <p>
-                        Access school forms, documents, guidelines
-                        and useful resources.
-                    </p>
-                    <span class="ic-card-link">
-                        Explore Documents <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- SYLLABUS -->
-                <a href="#ic-syllabus" class="ic-resource-card">
-                    <div class="ic-card-icon ic-gold">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <span class="ic-card-number">06</span>
-                    <h3>Syllabus & Book Lists</h3>
-                    <p>
-                        Academic syllabus and recommended books
-                        organised to support learning.
-                    </p>
-                    <span class="ic-card-link">
-                        Academic Resources <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- TC -->
-                <a href="#ic-tc" class="ic-resource-card ic-resource-wide">
-                    <div class="ic-card-icon ic-blue">
-                        <i class="fa-solid fa-file-circle-check"></i>
-                    </div>
-                    <span class="ic-card-number">07</span>
-                    <h3>Transfer Certificate Information & Verification</h3>
-                    <p>
-                        Guidance regarding Transfer Certificate requests
-                        and verification of school-issued certificates.
-                    </p>
-                    <span class="ic-card-link">
-                        Certificate Assistance <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
+                <section class="special-feature-card" aria-labelledby="online-classes-title">
+                    <h2 class="special-feature-title" id="online-classes-title">Online Classes for Extra Support</h2>
+                    <p>Every child learns at their own pace. To help students who find certain subjects difficult, we provide special online classes where they can understand lessons better, clear their doubts, and improve their performance. Our goal is to make learning easier, build confidence, and help every child move forward.</p>
+                </section>
             </div>
         </div>
-    </section>
-    
-    <!-- CONTACT CTA -->
-    <section class="ic-contact-section">
-        <div class="ic-container">
-            <div class="ic-contact-banner">
-                <div class="ic-contact-content">
-                    <span>WE ARE HERE TO HELP</span>
-                    <h2>Need More Information?</h2>
-                    <p>
-                        Our school office is happy to assist parents,
-                        students and visitors with their queries.
-                    </p>
-                    <a href="{% url 'contact' %}" class="ic-contact-button">
-                        Contact Us
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-                <div class="ic-contact-visual">
-                    <i class="fa-solid fa-headset"></i>
-                </div>
-            </div>
-        </div>
-    </section>
 
+        <div class="special-features-grid">
+            <section class="special-feature-card" aria-labelledby="visits-title">
+                <h2 class="special-feature-title" id="visits-title">Visits and Excursions</h2>
+                <p>The school ensures a harmonious balance between co-curricular activities and academics, offering excursions and Summer Camps that provide students with diverse avenues for learning, growth and enjoyment beyond the confines of the classroom. Through such immersive activities, students develop a broader perspective, social adaptability and a deeper connection to the world around them.</p>
+            </section>
+
+            <section class="special-feature-card" aria-labelledby="parental-collaboration-title">
+                <h2 class="special-feature-title" id="parental-collaboration-title">Parental Collaboration</h2>
+                <p>Our school believes in fostering strong partnerships with parents, recognising their vital role in shaping a child's educational journey. Through regular orientations, interactive workshops and collaborative activities, we ensure parents are actively involved in their child's development. This approach not only strengthens the parent-school bond but also creates a supportive environment where students thrive academically, socially and emotionally.</p>
+            </section>
+
+            <section class="special-feature-card" aria-labelledby="sustainability-title">
+                <h2 class="special-feature-title" id="sustainability-title">Sustainability and Eco-Friendly Programmes</h2>
+                <p>For making its students environmental stewards who would be future advocates of a sustainable future, the school organises drives like tree plantation, waste segregation and conserving resources.</p>
+            </section>
+
+            <section class="special-feature-card" aria-labelledby="cultural-awareness-title">
+                <h2 class="special-feature-title" id="cultural-awareness-title">Cultural Awareness</h2>
+                <p>B.M.D.A.V Public School takes pride in fostering cultural awareness by celebrating a diverse array of festivals and traditions such as Chhath, Diwali, Bihar Diwas, Holi, etc. The vibrant celebrations provide students with an opportunity to understand and honor the richness of our heritage while promoting unity and respect for diversity. Through these events, we instill in our students a deep sense of pride, inclusivity and an appreciation for shared values.</p>
+            </section>
+
+            <section class="special-feature-card" aria-labelledby="sports-facilities-title">
+                <h2 class="special-feature-title" id="sports-facilities-title">Sports Facilities</h2>
+                <p>Our school stands for its integrated approach to physical education, emphasizing yoga, meditation and outdoor sports. These practices not only enhance physical fitness but also nurture mental well-being, focus and resilience. With dedicated staff and expert guidance, we inspire students to embrace a balanced lifestyle, fostering harmony between body and mind while promoting the values of discipline, teamwork and holistic growth.</p>
+            </section>
+
+            <section class="special-feature-card" aria-labelledby="foundation-title">
+                <h2 class="special-feature-title" id="foundation-title">IIT-JEE and NEET Foundation</h2>
+                <p>At B.M.D.A.V Public School, we provide specialized IIT-JEE and NEET Foundation classes to nurture students' scientific aptitude, analytical skills and problem-solving abilities from an early stage. Through concept-based learning, we invigorate students' minds; with expert guidance, we build a strong foundation for future competitive examinations and academic excellence.</p>
+            </section>
+
+            <section class="special-feature-card infrastructure-feature" aria-labelledby="infrastructure-feature-title">
+                <h2 class="special-feature-title" id="infrastructure-feature-title">State-of-the-Art Infrastructure for a Modern Learning Experience</h2>
+                <p>Leveraging the advancements in technology, the school has Smart Classrooms that offer immersive and engaging learning experiences. These tech-enhanced classrooms utilize audio-visual tools such as photos, graphs, maps, flowcharts and animated videos to make lessons vivid, exciting and comprehensible.</p>
+            </section>
+        </div>
+    </div>
 </main>
 {% endblock %}

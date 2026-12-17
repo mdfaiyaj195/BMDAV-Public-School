@@ -1,0 +1,92 @@
+{% extends "Home/Base.html" %}
+{% load static %}
+
+{% block title %}Examination Schedule | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/academic-exams.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="exam-schedule-page">
+    <div class="exam-schedule-container">
+        <header class="exam-schedule-heading">
+            <h1>Examination Schedule</h1>
+        </header>
+
+        <section aria-label="Examination schedule by stage">
+            <div class="exam-schedule-table-wrap">
+                <table class="exam-schedule-table">
+                    <caption class="visually-hidden">Examination schedule by stage and month</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Stage</th>
+                            <th scope="col">July</th>
+                            <th scope="col">September</th>
+                            <th scope="col">Nov.-Dec.</th>
+                            <th scope="col">January</th>
+                            <th scope="col">February</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Nursery to UKG</th>
+                            <td colspan="5" class="exam-continuous-evaluation">Continuous &ndash; Evaluation on the basis of class-performance.</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">I to V Standard</th>
+                            <td>Periodic Test</td>
+                            <td>Half-Yearly Examination</td>
+                            <td>Periodic Test</td>
+                            <td>&mdash;</td>
+                            <td>Annual Examination<br>(As mentioned in the syllabus)</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">VI to VIII Standard</th>
+                            <td>Periodic Test</td>
+                            <td>Half-Yearly Examination</td>
+                            <td>Periodic Test</td>
+                            <td>&mdash;</td>
+                            <td>Annual Examination<br>(Class VIII Annual Exam as per DAVCAE Board Datesheet)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="exam-attendance-notes" aria-labelledby="exam-attendance-title">
+            <h2 id="exam-attendance-title">Important Examination &amp; Attendance Notes</h2>
+            <div class="exam-notes-grid">
+                <p>Date-sheet will be given before the exams.</p>
+                <p>Every Saturday will be activity based classes for Nursery, L.K.G, &amp; U.K.G.</p>
+                <p>Students will be allowed half-day / short leave only in an emergency situation, when either of the parents comes personally to take the child. It is mandatory for the parents to bring the Parent I-Card.</p>
+                <p>Results of all the position holders / A1 Graders in Annual Examinations will be posted on the school website. Parents are requested to visit the Result Section on the HOME page for information.</p>
+            </div>
+        </section>
+
+        <section class="exam-ptm-schedule" aria-labelledby="exam-ptm-title">
+            <h2 id="exam-ptm-title">Parent-Teacher Meeting (PTM) Schedule</h2>
+            <p>Parents will be intimated well before time for the day scheduled for Parents&rsquo; Day. There will be no teaching on this day. Parents are welcome to meet the teachers of their wards in their respective schools as per the time slots provided to them. Children must accompany the parents.</p>
+        </section>
+
+        <section class="exam-facilities" aria-labelledby="exam-facilities-title">
+            <h2 id="exam-facilities-title">Facilities Available at School</h2>
+            <div class="exam-facility-columns">
+                <ol class="exam-facility-list">
+                    <li><i class="fa-solid fa-droplet" aria-hidden="true"></i><span>R.O. Drinking Water</span></li>
+                    <li><i class="fa-solid fa-chalkboard" aria-hidden="true"></i><span>Digital Classroom</span></li>
+                    <li><i class="fa-solid fa-flask" aria-hidden="true"></i><span>Advance Science Lab</span></li>
+                    <li><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Library cum Conference Room</span></li>
+                </ol>
+                <ol class="exam-facility-list" start="5">
+                    <li><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i><span>Play Station for Pre-Primary</span></li>
+                    <li><i class="fa-solid fa-tv" aria-hidden="true"></i><span>TV room for Pre-Primary</span></li>
+                    <li><i class="fa-solid fa-kit-medical" aria-hidden="true"></i><span>First Aid</span></li>
+                    <li><i class="fa-solid fa-bus" aria-hidden="true"></i><span>A fleet of 14 Students</span></li>
+                </ol>
+            </div>
+        </section>
+    </div>
+</main>
+{% endblock %}

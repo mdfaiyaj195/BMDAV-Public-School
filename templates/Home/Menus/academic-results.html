@@ -1,0 +1,646 @@
+
+{% extends "Home/Base.html" %}
+{% load static %}
+
+{% block title %}Results & Achievements | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/academic-details.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= RESULTS PAGE ================= */
+
+.results-page {
+    --navy: #071B3A;
+    --royal: #164A9C;
+    --gold: #D4AF37;
+    --white: #FFFFFF;
+    background: var(--white);
+    color: var(--navy);
+    overflow: hidden;
+}
+
+.results-page * {
+    box-sizing: border-box;
+}
+
+.results-page .results-container {
+    width: min(1160px, 92%);
+    margin: auto;
+}
+
+.results-page .results-heading {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.results-page .results-heading small {
+    color: var(--royal);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.results-page .results-heading h2 {
+    color: var(--navy);
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.results-page .results-heading p {
+    color: #64748b;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.results-page .results-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.results-page .results-image {
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.results-page .results-image img {
+    width: 100%;
+    height: 310px;
+    display: block;
+    object-fit: cover;
+}
+
+@media (max-width: 1366px) {
+    .results-page .results-image img {
+        height: 280px;
+    }
+}
+@media (max-width: 1024px) {
+    .results-page .results-image img {
+        height: 250px;
+    }
+}
+@media (max-width: 768px) {
+    .results-page .results-image img {
+        height: 187px;
+    }
+}
+
+.results-page .results-intro-content h2 {
+    color: var(--navy);
+    font-size: 32px;
+    font-weight: 800;
+    margin: 0 0 18px;
+}
+
+.results-page .results-intro-content p {
+    color: #64748b;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.results-page .results-highlight {
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    background: #f4f7fc;
+    padding: 18px 20px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.results-page .results-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.results-page .results-card {
+    background: var(--white);
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s ease;
+}
+
+.results-page .results-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 15px 35px rgba(7,27,58,.09);
+}
+
+.results-page .results-card-image {
+    height: 210px;
+    overflow: hidden;
+}
+
+.results-page .results-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s ease;
+}
+
+.results-page .results-card:hover .results-card-image img {
+    transform: scale(1.06);
+}
+
+.results-page .results-card-content {
+    padding: 24px;
+}
+
+.results-page .results-card-content h3 {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.results-page .results-card-content p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.results-page .results-achievement-section {
+    background: #f4f7fc;
+}
+
+.results-page .results-achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.results-page .results-achievement {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    border: 1px solid #e5eaf2;
+    transition: .3s ease;
+}
+
+.results-page .results-achievement:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.results-page .results-achievement-icon {
+    min-width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background: var(--navy);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.results-page .results-achievement h3 {
+    font-size: 19px;
+    color: var(--navy);
+    margin: 0 0 9px;
+}
+
+.results-page .results-achievement p {
+    color: #64748b;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.results-page .results-values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.results-page .results-value {
+    padding: 28px 18px;
+    text-align: center;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 13px;
+}
+
+.results-page .results-value span {
+    color: var(--gold);
+    font-size: 32px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.results-page .results-value h3 {
+    font-size: 17px;
+    margin: 0 0 9px;
+}
+
+.results-page .results-value p {
+    color: #dce5f2;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.results-page .results-parent-box {
+    background: var(--royal);
+    border-radius: 18px;
+    color: var(--white);
+    text-align: center;
+    padding: 55px 25px;
+}
+
+.results-page .results-parent-box h2 {
+    font-size: clamp(25px, 4vw, 35px);
+    font-weight: 800;
+    margin: 0 0 15px;
+}
+
+.results-page .results-parent-box p {
+    max-width: 720px;
+    margin: 0 auto 25px;
+    line-height: 1.8;
+    color: #edf2fa;
+}
+
+.results-page .results-button {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    padding: 13px 28px;
+    border-radius: 7px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.results-page .results-button:hover {
+    background: var(--white);
+    color: var(--navy);
+}
+
+.results-page .results-faq {
+    max-width: 850px;
+    margin: auto;
+}
+
+.results-page .results-faq details {
+    border: 1px solid #e5eaf2;
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 13px;
+}
+
+.results-page .results-faq summary {
+    color: var(--navy);
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.results-page .results-faq details p {
+    color: #64748b;
+    line-height: 1.8;
+    margin: 14px 0 0;
+}
+
+@media(max-width: 850px) {
+    .results-page .results-intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-page .results-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .results-page .results-values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 576px) {
+    .results-page .results-hero {
+        min-height: 300px;
+    }
+
+    .results-page .results-hero-content {
+        padding: 55px 0;
+    }
+
+    .results-page .results-section {
+        padding: 55px 0;
+    }
+
+    .results-page .results-cards,
+    .results-page .results-achievement-grid,
+    .results-page .results-values-grid {
+        grid-template-columns: 1fr;
+    }
+    .results-page .results-achievement {
+        padding: 22px 18px;
+    }
+}
+</style>
+
+<div class="results-page">
+    <!-- INTRODUCTION -->
+    <section class="results-section">
+        <div class="results-container">
+            <div class="results-intro-grid">
+
+                <div class="results-image">
+                    <img src="{% static 'images/Achievement.png' %}" alt="img">
+                </div>
+
+                <div class="results-intro-content">
+                    <span class="results-label">OUR JOURNEY OF SUCCESS</span>
+                    <h2>Every Achievement Tells a Story</h2>
+
+                    <p>
+                        At B.M. DAV Public School, we believe that every
+                        student's journey is unique. Academic results
+                        reflect not only knowledge but also dedication,
+                        discipline, perseverance and continuous effort.
+                    </p>
+
+                    <p>
+                        We encourage students to set meaningful goals,
+                        discover their strengths and work towards their
+                        fullest potential. Our teachers support learners
+                        throughout their academic journey.
+                    </p>
+
+                    <div class="results-highlight">
+                        Success is not just about marks. It is about
+                        developing knowledge, confidence, character
+                        and the ability to face new challenges.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AREAS OF ACHIEVEMENT -->
+    <section class="results-section results-achievement-section">
+        <div class="results-container">
+
+            <div class="results-heading">
+                <small>AREAS OF EXCELLENCE</small>
+                <h2>Recognising Student Achievements</h2>
+                <p>
+                    We value achievements in academics, sports,
+                    creativity and every field that helps students
+                    grow into confident individuals.
+                </p>
+            </div>
+
+            <div class="results-cards">
+
+                <div class="results-card">
+                    <div class="results-card-image">
+                        <i class="fa-solid fa-award" aria-hidden="true"></i>
+                    </div>
+                    <div class="results-card-content">
+                        <h3>Academic Excellence</h3>
+                        <p>
+                            Encouraging strong subject knowledge,
+                            consistent performance and a passion
+                            for lifelong learning.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="results-card">
+                    <div class="results-card-image">
+                        <i class="fa-solid fa-medal" aria-hidden="true"></i>
+                    </div>
+                    <div class="results-card-content">
+                        <h3>Sports Achievements</h3>
+                        <p>
+                            Recognising teamwork, sportsmanship,
+                            discipline and dedication through
+                            sporting activities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="results-card">
+                    <div class="results-card-image">
+                        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                    </div>
+                    <div class="results-card-content">
+                        <h3>Cultural Excellence</h3>
+                        <p>
+                            Celebrating creativity, artistic expression,
+                            cultural participation and individual talents.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENT CATEGORIES -->
+    <section class="results-section">
+        <div class="results-container">
+
+            <div class="results-heading">
+                <small>BEYOND THE CLASSROOM</small>
+                <h2>More Than Academic Results</h2>
+                <p>
+                    We recognise the different abilities and qualities
+                    that contribute to the overall development of students.
+                </p>
+            </div>
+
+            <div class="results-achievement-grid">
+
+                <div class="results-achievement">
+                    <div class="results-achievement-icon"><i class="fa-solid fa-star" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Academic Recognition</h3>
+                        <p>
+                            Appreciating students for academic effort,
+                            subject understanding and excellent performance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="results-achievement">
+                    <div class="results-achievement-icon"><i class="fa-solid fa-futbol" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Sports Recognition</h3>
+                        <p>
+                            Encouraging physical fitness, teamwork,
+                            determination and a healthy competitive spirit.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="results-achievement">
+                    <div class="results-achievement-icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Creative Recognition</h3>
+                        <p>
+                            Promoting imagination and creativity through
+                            art, music, dance and other activities.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="results-achievement">
+                    <div class="results-achievement-icon"><i class="fa-solid fa-user-check" aria-hidden="true"></i></div>
+                    <div>
+                        <h3>Personal Development</h3>
+                        <p>
+                            Valuing leadership, discipline, responsibility,
+                            confidence and positive behaviour.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SCHOOL VALUES -->
+    <section class="results-section results-achievement-section">
+        <div class="results-container">
+
+            <div class="results-heading">
+                <small>OUR FOUNDATION</small>
+                <h2>Qualities Behind Every Success</h2>
+                <p>
+                    We encourage students to develop the values
+                    and habits that support meaningful achievement.
+                </p>
+            </div>
+
+            <div class="results-values-grid">
+
+                <div class="results-value">
+                    <span>01</span>
+                    <h3>Hard Work</h3>
+                    <p>
+                        Building a habit of consistent effort
+                        and dedication.
+                    </p>
+                </div>
+
+                <div class="results-value">
+                    <span>02</span>
+                    <h3>Discipline</h3>
+                    <p>
+                        Developing responsibility and positive
+                        learning habits.
+                    </p>
+                </div>
+
+                <div class="results-value">
+                    <span>03</span>
+                    <h3>Confidence</h3>
+                    <p>
+                        Encouraging students to believe in
+                        their abilities.
+                    </p>
+                </div>
+
+                <div class="results-value">
+                    <span>04</span>
+                    <h3>Perseverance</h3>
+                    <p>
+                        Inspiring learners to keep improving
+                        and face challenges.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PARENTS INFORMATION -->
+    <section class="results-section">
+        <div class="results-container">
+
+            <div class="results-parent-box">
+                <h2>Stay Connected with Academic Progress</h2>
+                <p>
+                    Parents are encouraged to stay in touch with the school
+                    and follow official announcements regarding academic
+                    results, student progress and achievement updates.
+                </p>
+                <a href="/contact/" class="results-button">
+                    Contact School
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="results-section">
+        <div class="results-container">
+
+            <div class="results-heading">
+                <small>FREQUENTLY ASKED QUESTIONS</small>
+                <h2>Results & Achievements FAQs</h2>
+                <p>
+                    Find answers to common questions about academic
+                    performance and student achievements.
+                </p>
+            </div>
+
+            <div class="results-faq">
+
+                <details>
+                    <summary>How can parents get information about results?</summary>
+                    <p>
+                        Parents should follow official school communications
+                        and contact the school office for information
+                        regarding result announcements.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How does the school recognise student achievements?</summary>
+                    <p>
+                        Students may be recognised for academic performance,
+                        sports, cultural activities, creativity, leadership
+                        and other areas of development.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>Does the school encourage participation beyond academics?</summary>
+                    <p>
+                        Yes. Students are encouraged to participate in
+                        sports, cultural events, creative activities
+                        and other learning opportunities.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>How can students improve their results?</summary>
+                    <p>
+                        Regular study, classroom participation, consistent
+                        practice, proper guidance and constructive feedback
+                        can help students improve their academic performance.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

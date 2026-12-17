@@ -3,38 +3,34 @@
 
 {% block title %}Home{% endblock %}
 
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/facilities.css' %}">
+{% endblock %}
+
 {% block content %}
 <div class="home-page">
     <section class="bm-collage-hero" aria-label="Life at B.M. DAV Public School">
         <div class="bm-photo-track">
             {% if crousel_list %}
-            <div class="bm-photo-set">
                 {% for crousel in crousel_list %}
                 <div class="bm-photo-item">
                     <img src="{{ crousel.image.url }}" alt="{{ crousel.title|default:'School life' }}">
                 </div>
                 {% endfor %}
-            </div>
-            <div class="bm-photo-set" aria-hidden="true">
-                {% for crousel in crousel_list %}
-                <div class="bm-photo-item">
-                    <img src="{{ crousel.image.url }}" alt="">
-                </div>
-                {% endfor %}
-            </div>
             {% else %}
-            <div class="bm-photo-set">
-                <div class="bm-photo-item"><img src="/media/crousel/istockphoto-1516276543-612x612.jpg" alt="School life"></div>
-                <div class="bm-photo-item"><img src="/media/crousel/outdoor-event-view-stage-image-orientation-horizontal-there-copy-space-30856948.webp" alt="School gathering"></div>
-                <div class="bm-photo-item"><img src="/media/crousel/istockphoto-2122148349-612x612.jpg" alt="Learning in action"></div>
-            </div>
-            <div class="bm-photo-set" aria-hidden="true">
-                <div class="bm-photo-item"><img src="/media/crousel/istockphoto-1516276543-612x612.jpg" alt=""></div>
-                <div class="bm-photo-item"><img src="/media/crousel/outdoor-event-view-stage-image-orientation-horizontal-there-copy-space-30856948.webp" alt=""></div>
-                <div class="bm-photo-item"><img src="/media/crousel/istockphoto-2122148349-612x612.jpg" alt=""></div>
-            </div>
+                <div class="bm-photo-item">
+                    <img src="/media/crousel/istockphoto-1516276543-612x612.jpg" alt="School life">
+                </div>
             {% endif %}
         </div>
+        {% if crousel_list|length > 1 %}
+        <button class="bm-photo-nav bm-photo-prev" type="button" aria-label="Previous image" aria-controls="bm-photo-track">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button class="bm-photo-nav bm-photo-next" type="button" aria-label="Next image" aria-controls="bm-photo-track">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+        {% endif %}
     </section>
 
     <section class="home-welcome-strip" aria-label="School welcome">
@@ -46,14 +42,10 @@
     </section>
 
     <main>
-        <section class="home-section" id="school-intro">
+        <section class="home-section home-intro-section" id="school-intro">
             <div class="home-container home-intro-grid">
                 <div class="home-intro-visual">
-                    {% if crousel_list %}
-                    <img src="{{ crousel_list.0.image.url }}" alt="Students and staff at a school celebration">
-                    {% else %}
-                    <img src="/media/crousel/istockphoto-1516276543-612x612.jpg" alt="Students and staff at a school celebration">
-                    {% endif %}
+                    <img src="{% static 'images/about.png' %}" alt="Students and staff at a school celebration">
                     <div class="home-image-caption">
                         <span class="home-caption-mark"><i class="fa-solid fa-star" aria-hidden="true"></i></span>
                         <span><strong>Learning beyond the classroom</strong><small>Growing together, every day</small></span>
@@ -61,38 +53,24 @@
                 </div>
                 <div class="home-intro-copy" id="about">
                     <span class="home-section-label">ABOUT OUR SCHOOL</span>
-                    <h2>Education that helps every learner <em>thrive.</em></h2>
-                    <p>B.M. DAV Public School is a place to learn, discover and build lasting confidence. We believe education is about more than lessons: it is about nurturing thoughtful, capable and compassionate people.</p>
-                    <p>With a supportive school community and a commitment to well-rounded growth, we encourage every student to approach the future with curiosity and courage.</p>
-                    <a class="home-text-link" href="#vision-mission">Our vision and mission <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
-            </div>
-        </section>
-
-        <section class="home-values-section" id="vision-mission">
-            <div class="home-container">
-                <div class="home-section-heading home-section-heading-light">
-                    <span class="home-section-label">WHAT GUIDES US</span>
-                    <h2>Our vision &amp; mission</h2>
-                    <p>Shared values shape how we learn, lead and care for one another.</p>
-                </div>
-                <div class="home-values-grid">
-                    <article class="home-value-card">
-                        <span class="home-value-icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
-                        <div>
-                            <span class="home-card-kicker">OUR VISION</span>
-                            <h3>Inspiring potential</h3>
-                            <p>To empower every learner with the knowledge, confidence and values to contribute positively to the world.</p>
-                        </div>
-                    </article>
-                    <article class="home-value-card">
-                        <span class="home-value-icon"><i class="fa-solid fa-compass" aria-hidden="true"></i></span>
-                        <div>
-                            <span class="home-card-kicker">OUR MISSION</span>
-                            <h3>Learning with purpose</h3>
-                            <p>To provide a caring, engaging environment where curiosity, integrity and a love of learning can flourish.</p>
-                        </div>
-                    </article>
+                    <h2>Welcome to BMDAV Public School, <em>Motihari</em></h2>
+                    <p>
+                        BMDAV Public School, Bajhiya, nurtures confident,
+                        responsible and compassionate learners. As part of the
+                        MLZS family, we bring together academic excellence and a
+                        progressive, child-centred approach.
+                    </p>
+                    <p>
+                        Our holistic curriculum, modern facilities and dedicated
+                        educators inspire curiosity, critical thinking and
+                        creativity. Through academics, sports, arts and community
+                        engagement, students build character and prepare to make a
+                        positive contribution to society.
+                    </p>
+                    <a class="home-text-link" href="#vision-mission">
+                        Discover our vision and mission
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
                 </div>
             </div>
         </section>
@@ -152,56 +130,13 @@
             </div>
         </section>
 
-        <section class="home-facilities-section" id="facilities">
-            <div class="home-container home-facilities-grid">
-                <div class="home-facilities-intro">
-                    <span class="home-section-label">THE SCHOOL EXPERIENCE</span>
-                    <h2>Room to learn.<br>Space to grow.</h2>
-                    <p>Every part of school life can inspire a new interest, a new skill or a new connection.</p>
-                    <a class="home-text-link" href="#gallery">See school life <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </div>
-                <div class="home-facility-list">
-                    <article class="home-facility-item">
-                        <span><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
-                        <div><h3>Learning spaces</h3><p>Welcoming classrooms for focused learning and collaboration.</p></div>
-                    </article>
-                    <article class="home-facility-item">
-                        <span><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-                        <div><h3>Discovery &amp; exploration</h3><p>Opportunities to explore ideas through practical learning.</p></div>
-                    </article>
-                    <article class="home-facility-item">
-                        <span><i class="fa-solid fa-book" aria-hidden="true"></i></span>
-                        <div><h3>Reading &amp; research</h3><p>Encouraging students to read widely and follow their questions.</p></div>
-                    </article>
-                    <article class="home-facility-item">
-                        <span><i class="fa-solid fa-person-running" aria-hidden="true"></i></span>
-                        <div><h3>Sports &amp; wellbeing</h3><p>Building teamwork, confidence and healthy habits through activity.</p></div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="home-admission-banner" id="admissions">
-            <div class="home-container home-admission-inner">
-                <div>
-                    <span class="home-section-label">YOUR NEXT STEP STARTS HERE</span>
-                    <h2>Let’s make their next chapter a great one.</h2>
-                    <p>Talk to our team about admissions and find out more about life at B.M. DAV Public School.</p>
-                </div>
-                <a class="home-button home-button-gold" href="{% url 'admissions' %}">
-                    Enquire about admission <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
-            </div>
-        </section>
-
+        {% include 'Home/partials/infrastructure_section.html' with section_id="facilities" %}
         <section class="home-section home-news-section" id="notices">
             <div class="home-container">
                 <div class="home-section-heading home-section-heading-row">
                     <div>
-                        <span class="home-section-label">STAY UP TO DATE</span>
                         <h2>Latest news &amp; notices</h2>
                     </div>
-                    <a class="home-text-link" href="{% url 'contact' %}">Contact the school <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="home-news-board">
                     <section class="home-news-panel" aria-labelledby="home-news-title">
@@ -314,7 +249,6 @@
         <section class="home-section home-events-section" id="events">
             <div class="home-container">
                 <div class="home-section-heading">
-                    <span class="home-section-label">LEARNING IN ACTION</span>
                     <h2>Events &amp; activities</h2>
                     <p>Shared experiences help students discover their strengths and make lasting memories.</p>
                 </div>
@@ -347,7 +281,6 @@
         <section class="home-gallery-section" id="gallery">
             <div class="home-container">
                 <div class="home-section-heading home-section-heading-light">
-                    <span class="home-section-label">A GLIMPSE OF SCHOOL LIFE</span>
                     <h2>Moments that bring us together</h2>
                     <p>Explore the people, activities and experiences that make our community special.</p>
                 </div>
@@ -375,17 +308,58 @@
             </div>
         </section>
 
-        <section class="home-section home-disclosure-section" id="public-disclosure">
-            <div class="home-container home-disclosure-card">
-                <div class="home-disclosure-icon"><i class="fa-solid fa-file-shield" aria-hidden="true"></i></div>
-                <div class="home-disclosure-copy">
-                    <span class="home-section-label">INFORMATION &amp; TRANSPARENCY</span>
-                    <h2>Public disclosure</h2>
-                    <p>For official school information and public disclosure documents, please contact the school office.</p>
+        <section class="school-purpose-section" id="vision-mission">
+            <div class="school-purpose-heading">
+                <h2>Our Vision &amp; Mission</h2>
+            </div>
+
+            <div class="school-purpose-grid">
+                <article class="school-purpose-card school-purpose-vision">
+                    <img src="{% static 'images/vision-img.jpg' %}" alt="Students learning together in a classroom" loading="lazy">
+                    <div class="school-purpose-copy">
+                        <h3>Our Vision</h3>
+                        <p>
+                            To nurture confident, compassionate and capable
+                            individuals who use their knowledge, values and
+                            creativity to contribute positively to society.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="school-purpose-card school-purpose-mission">
+                    <div class="school-purpose-copy">
+                        <h3>Our Mission</h3>
+                        <p>
+                            To provide balanced and supportive education that
+                            encourages academic excellence, creativity,
+                            discipline, respect, responsibility and lifelong learning.
+                        </p>
+                        <p class="school-purpose-practices-heading">
+                            We put our mission into practice by:
+                        </p>
+                        <ul>
+                            <li>Recognising each learner’s strengths and potential.</li>
+                            <li>Supporting growth in academics, creativity and character.</li>
+                            <li>Encouraging curiosity, independent thinking and care for others.</li>
+                        </ul>
+                    </div>
+                    <img src="{% static 'images/mission-img.jpg' %}" alt="Students celebrating achievement at a school event" loading="lazy">
+                </article>
+            </div>
+
+            <div class="school-inspiration-block">
+                <div class="school-inspiration-heading">
+                    <span>THE DAV LEGACY</span>
+                    <h3>Our Inspiration &amp; Pioneers</h3>
                 </div>
-                <a class="home-button home-button-navy" href="{% url 'public-disclosure' %}">
-                    Request information <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
+                <div class="school-inspiration-grid">
+                    <figure class="school-inspiration-card">
+                        <img src="{% static 'images/dayanand.png' %}" alt="Infographic about Swami Dayanand Saraswati and his message on education" loading="lazy">
+                    </figure>
+                    <figure class="school-inspiration-card">
+                        <img src="{% static 'images/Hansraj.png' %}" alt="Infographic about Mahatma Hansraj and his message on education" loading="lazy">
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -395,7 +369,7 @@
                     <span class="home-section-label">WE’RE HERE TO HELP</span>
                     <h2>Let’s start a conversation.</h2>
                     <p>Questions about admissions, school life or public information? Reach out to our team.</p>
-                    <a class="home-button home-button-gold" href="{% url 'contact' %}">Admission enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                    <a class="home-button home-button-gold" href="{% url 'student-enquiry' %}">Admission enquiry <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
                 <div class="home-contact-details">
                     {% if brand.primary_phone %}

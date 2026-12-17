@@ -1,0 +1,466 @@
+
+{% extends "Content_creator/Base.html" %}
+{% load static %}
+
+{% block content %}
+
+{% if messages %}
+{% for message in messages %}
+<script>
+    Swal.fire({
+        icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% else %}info{% endif %}",
+        title: "{{ message|escapejs }}"
+    });
+</script>
+{% endfor %}
+{% endif %}
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+
+            <div class="row gx-5 gx-xl-10">
+                <div class="col-lg-12">
+
+                    <div class="card card-flush mb-5"
+                         style="padding:10px;box-shadow:0px 4px 4px gray;">
+
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <a href="javascript:history.back()">
+                                    <i class="fa fa-backward"></i> Back
+                                </a>
+                            </div>
+
+                            <div class="col-lg-6 text-end">
+                                <button class="btn btn-info"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#addSEOModal">
+                                    ADD SEO
+                                </button>
+                            </div>
+                        </div>
+
+                        <h5 class="my-2 bg-success text-white p-2">
+                            SEO Settings
+                        </h5>
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover">
+
+                                <thead>
+                                    <tr>
+                                        <th>S.No.</th>
+                                        <th>Meta Title</th>
+                                        <th>Meta Description</th>
+                                        <th>OG Image</th>
+                                        <th>Robots</th>
+                                        <th>Created Date</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {% for item in seo_settings %}
+
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+
+                                        <td>{{ item.meta_title }}</td>
+
+                                        <td>
+                                            {{ item.meta_description|truncatewords:12 }}
+                                        </td>
+
+                                        <td>
+                                            {% if item.og_image %}
+                                                <img src="{{ item.og_image.url }}"
+                                                     width="90"
+                                                     style="height:60px;object-fit:cover;">
+                                            {% else %}
+                                                No Image
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {% if item.robots_index %}
+                                                <span class="badge bg-success">Index</span>
+                                            {% else %}
+                                                <span class="badge bg-danger">No Index</span>
+                                            {% endif %}
+
+                                            {% if item.robots_follow %}
+                                                <span class="badge bg-success">Follow</span>
+                                            {% else %}
+                                                <span class="badge bg-danger">No Follow</span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td>
+                                            {{ item.created_at|date:"d-m-Y H:i" }}
+                                        </td>
+
+                                        <td>
+                                            <button class="btn btn-warning btn-sm"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#editSEOModal{{ item.id }}">
+                                                <i class="fa fa-edit"></i>
+                                            </button>
+
+                                            <form action="{% url 'content_creator_delete_seo_settings' item.id %}"
+                                                  method="POST"
+                                                  class="delete-form d-inline">
+                                                {% csrf_token %}
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+
+                                    <!-- EDIT SEO MODAL -->
+                                    <div class="modal fade"
+                                         id="editSEOModal{{ item.id }}"
+                                         tabindex="-1">
+
+                                        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                                            <div class="modal-content">
+
+                                                <form action="{% url 'content_creator_edit_seo_settings' item.id %}"
+                                                      method="POST"
+                                                      enctype="multipart/form-data">
+
+                                                    {% csrf_token %}
+
+                                                    <div class="modal-header bg-warning">
+                                                        <h5 class="text-white">
+                                                            Edit SEO Settings
+                                                        </h5>
+
+                                                        <button type="button"
+                                                                class="btn-close"
+                                                                data-bs-dismiss="modal"></button>
+                                                    </div>
+
+                                                    <div class="modal-body">
+
+                                                        <label>Meta Title</label>
+                                                        <input type="text"
+                                                               name="meta_title"
+                                                               class="form-control"
+                                                               maxlength="255"
+                                                               value="{{ item.meta_title }}"
+                                                               required>
+                                                        <br>
+
+                                                        <label>Meta Description</label>
+                                                        <textarea name="meta_description"
+                                                                  class="form-control"
+                                                                  rows="3"
+                                                                  required>{{ item.meta_description }}</textarea>
+                                                        <br>
+
+                                                        <label>Meta Keywords</label>
+                                                        <textarea name="meta_keywords"
+                                                                  class="form-control"
+                                                                  rows="2">{{ item.meta_keywords }}</textarea>
+                                                        <br>
+
+                                                        <label>Canonical URL</label>
+                                                        <input type="url"
+                                                               name="canonical_url"
+                                                               class="form-control"
+                                                               value="{{ item.canonical_url }}">
+                                                        <br>
+
+                                                        <hr>
+                                                        <h6>Open Graph Settings</h6>
+
+                                                        <label>OG Title</label>
+                                                        <input type="text"
+                                                               name="og_title"
+                                                               class="form-control"
+                                                               value="{{ item.og_title }}">
+                                                        <br>
+
+                                                        <label>OG Description</label>
+                                                        <textarea name="og_description"
+                                                                  class="form-control"
+                                                                  rows="3">{{ item.og_description }}</textarea>
+                                                        <br>
+
+                                                        <label>OG Image</label>
+                                                        <input type="file"
+                                                               name="og_image"
+                                                               class="form-control"
+                                                               accept="image/*">
+
+                                                        {% if item.og_image %}
+                                                        <br>
+                                                        <img src="{{ item.og_image.url }}"
+                                                             width="120"
+                                                             style="height:80px;object-fit:cover;">
+                                                        {% endif %}
+
+                                                        <br><br>
+
+                                                        <hr>
+                                                        <h6>Google Verification</h6>
+
+                                                        <label>Google Verification Code</label>
+                                                        <input type="text"
+                                                               name="google_verification"
+                                                               class="form-control"
+                                                               value="{{ item.google_verification }}">
+                                                        <br>
+
+                                                        <hr>
+                                                        <h6>Robots Settings</h6>
+
+                                                        <div class="form-check">
+                                                            <input type="checkbox"
+                                                                   class="form-check-input"
+                                                                   name="robots_index"
+                                                                   {% if item.robots_index %}checked{% endif %}>
+                                                            <label class="form-check-label">
+                                                                Allow Search Engine Indexing
+                                                            </label>
+                                                        </div>
+
+                                                        <div class="form-check mt-2">
+                                                            <input type="checkbox"
+                                                                   class="form-check-input"
+                                                                   name="robots_follow"
+                                                                   {% if item.robots_follow %}checked{% endif %}>
+                                                            <label class="form-check-label">
+                                                                Allow Search Engine Following
+                                                            </label>
+                                                        </div>
+
+                                                    </div>
+
+                                                    <div class="modal-footer">
+                                                        <button type="submit"
+                                                                class="btn btn-warning">
+                                                            Update
+                                                        </button>
+
+                                                        <button type="button"
+                                                                class="btn btn-danger"
+                                                                data-bs-dismiss="modal">
+                                                            Close
+                                                        </button>
+                                                    </div>
+
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {% empty %}
+                                    <tr>
+                                        <td colspan="7" class="text-center">
+                                            No SEO Record Found
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- ADD SEO MODAL -->
+
+<style>
+    #addSEOModal .modal-content {
+        max-height: calc(100vh - 2rem);
+    }
+
+    #addSEOModal form {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    #addSEOModal .modal-header,
+    #addSEOModal .modal-footer {
+        flex-shrink: 0;
+    }
+
+    #addSEOModal .modal-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+    }
+</style>
+
+<div class="modal fade" id="addSEOModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <form action="{% url 'content_creator_seo_settings' %}"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="modal-header bg-success">
+                    <h5 class="text-white">Add SEO Settings</h5>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <label>Meta Title</label>
+                    <input type="text"
+                           name="meta_title"
+                           class="form-control"
+                           maxlength="255"
+                           placeholder="Enter Meta Title"
+                           required>
+                    <br>
+
+                    <label>Meta Description</label>
+                    <textarea name="meta_description"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Enter Meta Description"
+                              required></textarea>
+                    <br>
+
+                    <label>Meta Keywords</label>
+                    <textarea name="meta_keywords"
+                              class="form-control"
+                              rows="2"
+                              placeholder="Enter keywords separated by commas"></textarea>
+                    <br>
+
+                    <label>Canonical URL</label>
+                    <input type="url"
+                           name="canonical_url"
+                           class="form-control"
+                           placeholder="https://example.com/">
+                    <br>
+
+                    <hr>
+                    <h6>Open Graph Settings</h6>
+
+                    <label>OG Title</label>
+                    <input type="text"
+                           name="og_title"
+                           class="form-control"
+                           placeholder="Enter OG Title">
+                    <br>
+
+                    <label>OG Description</label>
+                    <textarea name="og_description"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Enter OG Description"></textarea>
+                    <br>
+
+                    <label>OG Image</label>
+                    <input type="file"
+                           name="og_image"
+                           class="form-control"
+                           accept="image/*">
+                    <br>
+
+                    <hr>
+                    <h6>Google Verification</h6>
+
+                    <label>Google Verification Code</label>
+                    <input type="text"
+                           name="google_verification"
+                           class="form-control"
+                           placeholder="Enter Google Verification Code">
+                    <br>
+
+                    <hr>
+                    <h6>Robots Settings</h6>
+
+                    <div class="form-check">
+                        <input type="checkbox"
+                               class="form-check-input"
+                               name="robots_index"
+                               checked>
+                        <label class="form-check-label">
+                            Allow Search Engine Indexing
+                        </label>
+                    </div>
+
+                    <div class="form-check mt-2">
+                        <input type="checkbox"
+                               class="form-check-input"
+                               name="robots_follow"
+                               checked>
+                        <label class="form-check-label">
+                            Allow Search Engine Following
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-info">
+                        Submit
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-danger"
+                            data-bs-dismiss="modal">
+                        Close
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+document.querySelectorAll(".delete-form").forEach(form => {
+
+    form.addEventListener("submit", function(e) {
+
+        e.preventDefault();
+
+        Swal.fire({
+            title: "Delete SEO Settings?",
+            text: "Are you sure you want to delete this record?",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#d33",
+            cancelButtonColor: "#3085d6",
+            confirmButtonText: "Yes, Delete"
+        }).then((result) => {
+
+            if (result.isConfirmed) {
+                form.submit();
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

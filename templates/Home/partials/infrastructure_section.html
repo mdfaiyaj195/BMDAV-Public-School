@@ -1,0 +1,41 @@
+<section class="infrastructure-section" id="{{ section_id|default:'infrastructure' }}">
+    <div class="facilities-section-heading">
+        <span class="facilities-section-label">
+            <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+            &nbsp; OUR INFRASTRUCTURE
+        </span>
+        <h2>Infrastructure That Empowers Learning</h2>
+    </div>
+
+    {% if infrastructure_list %}
+    <div class="infrastructure-grid">
+        {% for infrastructure in infrastructure_list %}
+        <article class="infrastructure-card">
+            {% if infrastructure.image %}
+            <img
+                class="infrastructure-card-image"
+                src="{{ infrastructure.image.url }}"
+                alt="{{ infrastructure.category }}"
+                loading="lazy"
+            >
+            {% endif %}
+
+            <h3>{{ infrastructure.category }}</h3>
+            <p>{{ infrastructure.description }}</p>
+
+            <a
+                class="infrastructure-read-more"
+                href="{% url 'infrastructure_detail' infrastructure.id %}"
+                aria-label="Read more about {{ infrastructure.category }}"
+            >
+                READ MORE <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="infrastructure-empty">
+        Infrastructure details are being updated. Please check back soon.
+    </p>
+    {% endif %}
+</section>

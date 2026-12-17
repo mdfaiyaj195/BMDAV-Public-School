@@ -1,0 +1,297 @@
+.admission-resource-page {
+    min-height: 70vh;
+    padding: 28px 24px 80px;
+    color: var(--school-navy);
+    background: var(--school-light);
+}
+
+.admission-resource-container {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+.admission-resource-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: var(--school-navy);
+    font-size: 13px;
+}
+
+.admission-resource-breadcrumb a {
+    color: var(--school-blue);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admission-resource-breadcrumb a:hover,
+.admission-resource-back:hover {
+    color: #a77c24;
+}
+
+.admission-resource-breadcrumb i {
+    color: var(--school-gold);
+    font-size: 10px;
+}
+
+.admission-resource-hero {
+    position: relative;
+    display: flex;
+    min-height: 270px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+    padding: 40px 48px;
+    border: 1px solid var(--school-gold);
+    border-radius: 20px;
+    color: var(--school-white);
+    background: linear-gradient(115deg, var(--school-navy), var(--school-blue));
+    box-shadow: 0 18px 42px rgba(16, 38, 75, .16);
+}
+
+.admission-resource-hero::after {
+    position: absolute;
+    top: -170px;
+    right: -80px;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(213, 173, 83, .4);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255, 255, 255, .035),
+        0 0 0 56px rgba(255, 255, 255, .025);
+    content: "";
+}
+
+.admission-resource-hero-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.admission-resource-eyebrow {
+    color: var(--school-gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .16em;
+}
+
+.admission-resource-hero h1 {
+    margin: 13px 0;
+    color: var(--school-white);
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.12;
+}
+
+.admission-resource-hero h1 span {
+    color: #f0d68e;
+}
+
+.admission-resource-hero p {
+    max-width: 700px;
+    margin: 0;
+    color: var(--school-white);
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: .84;
+}
+
+.admission-resource-hero-icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: 0 0 118px;
+    width: 118px;
+    height: 118px;
+    place-items: center;
+    border: 1px solid var(--school-gold);
+    border-radius: 50%;
+    color: var(--school-gold);
+    background: rgba(255, 255, 255, .08);
+    box-shadow: inset 0 0 0 10px rgba(255, 255, 255, .04);
+    font-size: 44px;
+}
+
+.admission-document-card {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+    margin-top: 24px;
+    padding: 34px;
+    border: 1px solid rgba(16, 38, 75, .12);
+    border-radius: 18px;
+    background: var(--school-white);
+    box-shadow: 0 14px 36px rgba(16, 38, 75, .08);
+}
+
+.admission-document-icon {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    border-radius: 16px;
+    color: var(--school-gold);
+    background: var(--school-navy);
+    font-size: 30px;
+}
+
+.admission-document-copy h2 {
+    margin: 9px 0 10px;
+    color: var(--school-navy);
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+.admission-document-copy > p {
+    max-width: 760px;
+    margin: 0 0 20px;
+    color: var(--school-navy);
+    font-size: 15px;
+    line-height: 1.75;
+    opacity: .78;
+}
+
+.admission-document-copy > .admission-document-pending {
+    padding-left: 14px;
+    border-left: 3px solid var(--school-gold);
+    color: var(--school-navy);
+    opacity: 1;
+}
+
+.admission-document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+}
+
+.admission-resource-button {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 20px;
+    border: 1px solid var(--school-gold);
+    border-radius: 8px;
+    color: var(--school-white);
+    background: var(--school-navy);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.admission-resource-button:hover {
+    transform: translateY(-2px);
+    color: var(--school-white);
+    background: var(--school-blue);
+}
+
+.admission-resource-download,
+.admission-resource-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--school-blue);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admission-resource-download:hover {
+    color: #a77c24;
+}
+
+.admission-resource-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 18px 20px;
+    border: 1px solid rgba(16, 38, 75, .1);
+    border-radius: 12px;
+    color: var(--school-navy);
+    background: rgba(255, 255, 255, .72);
+}
+
+.admission-resource-note i {
+    margin-top: 3px;
+    color: var(--school-blue);
+}
+
+.admission-resource-note p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+    opacity: .8;
+}
+
+.admission-resource-back {
+    margin-top: 24px;
+}
+
+.admission-resource-button:focus-visible,
+.admission-resource-download:focus-visible,
+.admission-resource-back:focus-visible,
+.admission-resource-breadcrumb a:focus-visible {
+    outline: 3px solid var(--school-gold);
+    outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+    .admission-resource-page {
+        padding: 20px 16px 54px;
+    }
+
+    .admission-resource-hero {
+        min-height: 0;
+        padding: 30px 26px;
+        border-radius: 15px;
+    }
+
+    .admission-resource-hero-icon {
+        flex-basis: 82px;
+        width: 82px;
+        height: 82px;
+        font-size: 32px;
+    }
+
+    .admission-document-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px 22px;
+        border-radius: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .admission-resource-hero {
+        align-items: flex-start;
+        padding: 26px 20px;
+    }
+
+    .admission-resource-hero-icon {
+        display: none;
+    }
+
+    .admission-document-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .admission-resource-download {
+        justify-content: center;
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admission-resource-button {
+        transition: none;
+    }
+}

@@ -214,6 +214,8 @@
     z-index: 2;
     border-radius: 10px;
     object-position: center;
+    object-fit: contain;
+    background: var(--bm-white);
 }
 
 .bm-about-image-decoration {
@@ -1120,5 +1122,183 @@
         animation: none !important;
         transition: none !important;
         scroll-behavior: auto !important;
+    }
+}
+
+.bm-about .school-purpose-section {
+    width: 100%;
+    padding: 58px 3.5%;
+    background: #071b3a;
+}
+
+.bm-about .school-purpose-heading {
+    margin: 0 auto 28px;
+}
+
+.bm-about .school-purpose-heading > span,
+.bm-about .school-inspiration-heading > span {
+    color: #d8ab39;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.bm-about .school-purpose-heading h2 {
+    margin: 8px 0 0;
+    color: #fff;
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+}
+
+.bm-about .school-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.bm-about .school-purpose-card {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    overflow: hidden;
+    border: 2px solid #d8ab39;
+    background: #fff;
+}
+
+.bm-about .school-purpose-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    object-fit: cover;
+}
+
+.bm-about .school-purpose-copy {
+    padding: clamp(20px, 2.2vw, 32px);
+    color: #071b3a;
+}
+
+.bm-about .school-purpose-copy h3 {
+    margin: 0 0 14px;
+    color: #2457c5;
+    font-family: "Lato", sans-serif;
+    font-size: clamp(23px, 2.2vw, 30px);
+    font-weight: 700;
+}
+
+.bm-about .school-purpose-copy h3::after {
+    display: block;
+    width: 54px;
+    height: 3px;
+    margin-top: 10px;
+    background: #d8ab39;
+    content: "";
+}
+
+.bm-about .school-purpose-copy p,
+.bm-about .school-purpose-copy li {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.bm-about .school-purpose-copy p {
+    margin: 0 0 14px;
+}
+
+.bm-about .school-purpose-copy .school-purpose-practices-heading {
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.bm-about .school-purpose-copy ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.bm-about .school-purpose-copy li + li {
+    margin-top: 7px;
+}
+
+.bm-about .school-purpose-mission {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+}
+
+.bm-about .school-inspiration-block {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(216, 171, 57, .55);
+}
+
+.bm-about .school-inspiration-heading {
+    margin-bottom: 18px;
+}
+
+.bm-about .school-inspiration-heading h3 {
+    margin: 7px 0 0;
+    color: #fff;
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+}
+
+.bm-about .school-inspiration-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 20px);
+}
+
+.bm-about .school-inspiration-card {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 2px solid #d8ab39;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .16);
+}
+
+.bm-about .school-inspiration-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 1050px) {
+    .bm-about .school-purpose-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bm-about .school-purpose-card {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    }
+
+    .bm-about .school-purpose-mission {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .bm-about .school-purpose-section {
+        padding: 42px 5%;
+    }
+
+    .bm-about .school-purpose-grid,
+    .bm-about .school-purpose-card,
+    .bm-about .school-purpose-mission {
+        grid-template-columns: 1fr;
+    }
+
+    .bm-about .school-purpose-card img {
+        min-height: 0;
+        height: 230px;
+    }
+
+    .bm-about .school-purpose-copy {
+        padding: 22px;
+    }
+
+    .bm-about .school-inspiration-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
     }
 }

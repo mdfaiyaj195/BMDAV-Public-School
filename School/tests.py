@@ -1,4 +1,5 @@
 import os
+import base64
 from datetime import date
 from smtplib import SMTPException
 from tempfile import TemporaryDirectory
@@ -9,7 +10,167 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from School.models import Carousel, Event, Gallery, Notice, Profile, SchoolMessage, StudentEnquiry, WelcomePopup, brandInformation, brandLogo
+from School.models import (
+    AdmissionDocuments,
+    Carousel,
+    Event,
+    Gallery,
+    Infrastructure,
+    Notice,
+    Profile,
+    SEOSetting,
+    SchoolMessage,
+    StudentEnquiry,
+    WelcomePopup,
+    brandInformation,
+    brandLogo,
+)
+
+
+class AcademicTopicPageTests(TestCase):
+    def test_academic_topic_menu_links_open_separate_pages(self):
+        response = self.client.get(reverse("academics"))
+
+        self.assertEqual(response.status_code, 200)
+        for route_name, template_name in (
+            ("academic-classes", "Home/Menus/academic-classes.html"),
+            ("academic-calendar", "Home/Menus/academic-calendar.html"),
+            ("academic-exams", "Home/Menus/academic-exams.html"),
+            ("academic-results", "Home/Menus/academic-results.html"),
+            ("academic-books", "Home/Menus/academic-books.html"),
+        ):
+            self.assertContains(response, reverse(route_name))
+            topic_response = self.client.get(reverse(route_name))
+            self.assertEqual(topic_response.status_code, 200)
+            self.assertTemplateUsed(topic_response, template_name)
+        self.assertContains(
+            response,
+            f'class="dropdown-item" href="{reverse("academic-calendar")}">Year Planner</a>',
+        )
+
+    def test_each_academic_topic_has_its_own_page(self):
+        pages = (
+            ("academic-classes", "Subjects and Options", "Environmental Studies (EVS)"),
+            ("academic-calendar", "Year Planner", "Class-wise Inter-House / School Competitions"),
+            ("academic-exams", "Examination Schedule", "Important Examination &amp; Attendance Notes"),
+            ("academic-results", "Results &amp; Achievements", "Academic Excellence"),
+            ("academic-books", "Books &amp; Syllabus", "Prescribed Textbooks"),
+        )
+
+        for route_name, heading, unique_content in pages:
+            with self.subTest(route_name=route_name):
+                response = self.client.get(reverse(route_name))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, heading)
+                self.assertContains(response, unique_content)
+                if route_name == "academic-calendar":
+                    for planner_detail in (
+                        "CONCORRENZA (2027-2028)",
+                        "Nursery, L.K.G., I &amp; II",
+                        "Kalabriti Group",
+                        "Click Club Hub",
+                        "Celebrations (Classes I to VIII)",
+                        "Udham Singh Jayanti",
+                        "Exact dates will be announced in the first week of the respective month.",
+                        "WhatsApp_Image_2026-11-30_at_8.06.26_PM_1.jpeg",
+                        "WhatsApp_Image_2026-11-30_at_8.06.25_PM.jpeg",
+                    ):
+                        self.assertContains(response, planner_detail)
+                if route_name == "academic-exams":
+                    for exam_detail in (
+                        "Annual Examination",
+                        "Date-sheet will be given before the exams.",
+                        "Parent-Teacher Meeting (PTM) Schedule",
+                        "Facilities Available at School",
+                        "A fleet of 14 Students",
+                    ):
+                        self.assertContains(response, exam_detail)
+
+
+class AdmissionDocumentPageTests(TestCase):
+    def setUp(self):
+        self.media_directory = TemporaryDirectory()
+        self.settings_override = override_settings(MEDIA_ROOT=self.media_directory.name)
+        self.settings_override.enable()
+
+    def tearDown(self):
+        self.settings_override.disable()
+        self.media_directory.cleanup()
+
+    def test_document_pages_show_clear_pending_state_without_uploads(self):
+        fee_response = self.client.get(reverse("fee-structure"))
+        forms_response = self.client.get(reverse("admission-forms"))
+
+        self.assertEqual(fee_response.status_code, 200)
+        self.assertContains(fee_response, "The official fee structure document has not been uploaded yet.")
+        for fee_detail in (
+            "School Fee and Fee Regulations",
+            "School Fee for 2027-2028",
+            "From Nursery to Class 3rd",
+            "1000/-",
+            "1500/-",
+            "Admission Fee for 2027-28",
+            "Quarterly Fee",
+            "Half-Yearly Fee",
+            "Yearly Fee",
+            "Re-admission Policy",
+            "Clearance of Dues",
+        ):
+            with self.subTest(fee_detail=fee_detail):
+                self.assertContains(fee_response, fee_detail)
+        self.assertEqual(forms_response.status_code, 200)
+        self.assertContains(forms_response, "The official admission form has not been uploaded yet.")
+
+    def test_document_pages_link_to_uploaded_pdfs(self):
+        documents = AdmissionDocuments.objects.create(
+            fee_structure=SimpleUploadedFile("fees.pdf", b"fee-pdf", content_type="application/pdf"),
+            admission_form=SimpleUploadedFile("admission-form.pdf", b"form-pdf", content_type="application/pdf"),
+        )
+
+        fee_response = self.client.get(reverse("fee-structure"))
+        forms_response = self.client.get(reverse("admission-forms"))
+
+        self.assertContains(fee_response, documents.fee_structure.url)
+        self.assertContains(forms_response, documents.admission_form.url)
+        self.assertContains(forms_response, "Download form")
+
+    def test_admission_overview_links_to_separate_information_pages(self):
+        response = self.client.get(reverse("admissions"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, reverse("fee-structure"))
+        self.assertContains(response, reverse("student-enquiry"))
+        self.assertContains(response, reverse("admission-forms"))
+
+    def test_admission_page_renders_with_or_without_seo_settings(self):
+        response = self.client.get(reverse("admissions"))
+        self.assertEqual(response.status_code, 200)
+
+        SEOSetting.objects.create(
+            meta_title="Admissions",
+            meta_description="Admission information for families.",
+        )
+        response = self.client.get(reverse("admissions"))
+
+        self.assertContains(
+            response,
+            '<meta name="description" content="Admission information for families.">',
+        )
+
+    def test_admission_process_page_and_header_dropdown_link(self):
+        response = self.client.get(reverse("admission-process"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Admission Procedure")
+        self.assertContains(response, "10 December 2026")
+        self.assertContains(response, "Eligibility and Conditions")
+        self.assertContains(response, "Aadhaar Card")
+        self.assertContains(response, "Grounds for Cancellation of Provisional Admission")
+        self.assertContains(response, "Violation of rules and regulations of the school")
+        self.assertContains(
+            response,
+            f'class="dropdown-item" href="{reverse("admission-process")}">Admission Process</a>',
+        )
 
 
 class CarouselViewTests(TestCase):
@@ -76,6 +237,29 @@ class LoginViewTests(TestCase):
         self.assertEqual(len(response.context['show_otp']), 6)
         self.assertEqual(self.client.session['user_id'], self.user.id)
         self.assertNotIn('_auth_user_id', self.client.session)
+
+    def test_verify_otp_redirects_admin_to_admin_dashboard(self):
+        session = self.client.session
+        session["otp"] = "123456"
+        session["user_id"] = self.user.id
+        session.save()
+
+        response = self.client.post(reverse("verify_otp"), {"otp": "123456"})
+
+        self.assertRedirects(response, reverse("dashboard"))
+
+    def test_verify_otp_redirects_content_editor_to_content_creator_dashboard(self):
+        Profile.objects.create(user=self.user, role="content_editor")
+        session = self.client.session
+        session["otp"] = "123456"
+        session["user_id"] = self.user.id
+        session.save()
+
+        response = self.client.post(reverse("verify_otp"), {"otp": "123456"})
+
+        self.assertRedirects(response, reverse("content_creator_dashboard"))
+        dashboard_response = self.client.get(reverse("content_creator_dashboard"))
+        self.assertTemplateUsed(dashboard_response, "Content_creator/index.html")
 
     def test_missing_credentials_show_an_error(self):
         response = self.client.post(reverse('login'), {})
@@ -330,6 +514,22 @@ class SchoolMessageManagementViewTests(TestCase):
 
 
 class AboutSchoolViewTests(TestCase):
+    def test_about_page_shows_vision_mission_layout_and_static_images(self):
+        response = self.client.get(reverse("about-school"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="bm-about-vision"')
+        self.assertContains(response, "images/vision-img.jpg")
+        self.assertContains(response, "images/mission-img.jpg")
+        self.assertContains(response, "images/dayanand.png")
+        self.assertContains(response, "images/Hansraj.png")
+        self.assertContains(response, "To nurture confident, compassionate and capable")
+        self.assertContains(response, "To provide balanced and supportive education")
+        self.assertLess(
+            response.content.index(b"Our Vision"),
+            response.content.index(b"Our Mission"),
+        )
+
     def test_about_page_uses_available_school_image_in_full_width_hero(self):
         Carousel.objects.create(image="crousel/campus.jpg")
 
@@ -396,6 +596,65 @@ class AboutSchoolViewTests(TestCase):
         self.assertContains(response, reverse("principal-message"))
 
 
+class InformationCentreFeaturesTests(TestCase):
+    def test_information_centre_shows_school_special_features(self):
+        response = self.client.get(reverse("information-centre"))
+
+        self.assertEqual(response.status_code, 200)
+        for feature in (
+            "Special Features",
+            "House System",
+            "Dayanand House",
+            "Shraddhanand House",
+            "Aurobindo House",
+            "Vivekanand House",
+            "Online Classes for Extra Support",
+            "Visits and Excursions",
+            "Parental Collaboration",
+            "Sustainability and Eco-Friendly Programmes",
+            "Cultural Awareness",
+            "Sports Facilities",
+            "IIT-JEE and NEET Foundation",
+            "State-of-the-Art Infrastructure for a Modern Learning Experience",
+            "Smart Classrooms",
+        ):
+            with self.subTest(feature=feature):
+                self.assertContains(response, feature)
+
+
+class HeaderNoticeTickerTests(TestCase):
+    def test_header_ticker_shows_active_notices_and_skips_other_records(self):
+        Notice.objects.create(
+            title="Admissions schedule updated",
+            category="notice",
+            status=True,
+        )
+        Notice.objects.create(
+            title="Unpublished announcement",
+            category="notice",
+            status=False,
+        )
+        Notice.objects.create(
+            title="News story only",
+            category="news",
+            status=True,
+        )
+
+        response = self.client.get(reverse("about-school"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'class="topbar-right topbar-notice-ticker"')
+        self.assertContains(response, "Admissions schedule updated")
+        self.assertNotContains(response, "Unpublished announcement")
+        self.assertNotContains(response, "News story only")
+
+    def test_header_ticker_shows_welcome_message_when_no_notices_are_published(self):
+        response = self.client.get(reverse("about-school"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Welcome to B.M. DAV Public School")
+
+
 class FooterNavigationTests(TestCase):
     def test_footer_repeats_the_header_navigation_routes(self):
         response = self.client.get(reverse("index"))
@@ -434,7 +693,10 @@ class PageStylesheetTests(TestCase):
             "director-message": "leadership-messages.css",
             "principal-message": "leadership-messages.css",
             "academics": "academics.css",
+            "academic-calendar": "academic-calendar.css",
+            "academic-exams": "academic-exams.css",
             "admissions": "admissions.css",
+            "fee-structure": "fee-structure.css",
             "facilities": "facilities.css",
             "student-life": "student-life.css",
             "information-centre": "information-centre.css",
@@ -708,6 +970,27 @@ class StudentEnquiryAdminTests(TestCase):
         self.assertContains(response, "City School")
         self.assertContains(response, "Please share admission details.")
 
+    def test_content_editor_uses_content_creator_enquiry_pages(self):
+        account = get_user_model().objects.get(username="enquiry-admin")
+        Profile.objects.create(user=account, role="content_editor")
+        enquiry = StudentEnquiry.objects.create(
+            student_name="Aarav Sharma",
+            Guardian_name="Parent Sharma",
+            applying_for_class="Class 6",
+            mobile="9876543210",
+            message="Please share admission details.",
+        )
+
+        list_response = self.client.get(reverse("content_creator_student_enquiry_list"))
+        detail_response = self.client.get(
+            reverse("content_creator_student_enquiry_detail", args=[enquiry.id])
+        )
+
+        self.assertTemplateUsed(list_response, "Content_creator/student_enquiries.html")
+        self.assertTemplateUsed(
+            detail_response, "Content_creator/student_enquiry_detail.html"
+        )
+
     def test_enquiry_pages_require_authentication(self):
         enquiry = StudentEnquiry.objects.create(
             student_name="Aarav Sharma",
@@ -748,6 +1031,130 @@ class StudentEnquiryAdminTests(TestCase):
         self.assertRedirects(response, reverse("student_enquiry_list"))
         self.assertFalse(StudentEnquiry.objects.filter(id=enquiry.id).exists())
         self.assertContains(response, "Student enquiry deleted successfully.")
+
+
+class ContentCreatorRouteTests(TestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_user(
+            username="content-creator",
+            password="StrongPass123!",
+        )
+        Profile.objects.create(user=self.user, role="content_editor")
+        self.client.force_login(self.user)
+
+    def test_content_creator_pages_use_separate_routes_and_templates(self):
+        enquiry = StudentEnquiry.objects.create(
+            student_name="Aarav Sharma",
+            Guardian_name="Parent Sharma",
+            applying_for_class="Class 6",
+            mobile="9876543210",
+            message="Please share admission details.",
+        )
+        pages = (
+            ("content_creator_dashboard", (), "Content_creator/index.html"),
+            ("content_creator_brand_info", (), "Content_creator/add_brand_information.html"),
+            ("content_creator_brand_logo", (), "Content_creator/brand_logo.html"),
+            ("content_creator_notice_list", (), "Content_creator/notice_list.html"),
+            ("content_creator_crousel", (), "Content_creator/crousel_list.html"),
+            ("content_creator_school_message_list", (), "Content_creator/Schoolmessage.html"),
+            ("content_creator_event_school", (), "Content_creator/inside_school.html"),
+            ("content_creator_photo_gallery", (), "Content_creator/photo_gallery.html"),
+            ("content_creator_welcome_popup", (), "Content_creator/welcome_popup.html"),
+            ("content_creator_infrastructure", (), "Content_creator/infrastructure.html"),
+            ("content_creator_seo_settings", (), "Content_creator/seo_settings.html"),
+            ("content_creator_student_enquiry_list", (), "Content_creator/student_enquiries.html"),
+            ("content_creator_student_enquiry_detail", (enquiry.id,), "Content_creator/student_enquiry_detail.html"),
+            ("content_creator_edit_user", (self.user.id,), "Content_creator/edit_user.html"),
+            ("content_creator_change_password", (), "Content_creator/change_password.html"),
+        )
+
+        for route_name, args, template_name in pages:
+            with self.subTest(route=route_name):
+                response = self.client.get(reverse(route_name, args=args))
+                self.assertEqual(response.status_code, 200)
+                self.assertTemplateUsed(response, template_name)
+
+        admin_dashboard = self.client.get(reverse("dashboard"))
+        self.assertTemplateUsed(admin_dashboard, "Admin/index.html")
+
+    def test_content_creator_seo_creation_returns_to_its_own_route(self):
+        response = self.client.post(reverse("content_creator_seo_settings"), {
+            "meta_title": "Content creator SEO",
+            "meta_description": "SEO settings created by a content creator.",
+        })
+
+        self.assertRedirects(response, reverse("content_creator_seo_settings"))
+        self.assertTrue(SEOSetting.objects.filter(meta_title="Content creator SEO").exists())
+
+    def test_content_creator_infrastructure_creation_returns_to_its_own_route(self):
+        image_bytes = base64.b64decode(
+            "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        )
+        with TemporaryDirectory() as media_root:
+            with override_settings(MEDIA_ROOT=media_root):
+                response = self.client.post(reverse("content_creator_infrastructure"), {
+                    "category": "Library",
+                    "description": "A welcoming reading space.",
+                    "details": "<p>Library details.</p>",
+                    "image": SimpleUploadedFile(
+                        "library.gif",
+                        image_bytes,
+                        content_type="image/gif",
+                    ),
+                })
+
+                self.assertRedirects(
+                    response,
+                    reverse("content_creator_infrastructure"),
+                )
+                item = Infrastructure.objects.get()
+                self.assertEqual(item.category, "Library")
+                self.assertTrue(os.path.isfile(item.image.path))
+
+    def test_content_creator_notice_creation_returns_to_its_own_route(self):
+        response = self.client.post(reverse("content_creator_add_notice"), {
+            "title": "Content creator notice",
+            "description": "A test notice.",
+            "category": "news",
+            "status": "on",
+        })
+
+        self.assertRedirects(response, reverse("content_creator_notice_list"))
+        self.assertTrue(Notice.objects.filter(title="Content creator notice").exists())
+
+    def test_content_creator_can_change_password_without_losing_session(self):
+        response = self.client.post(reverse("content_creator_change_password"), {
+            "old_password": "StrongPass123!",
+            "new_password1": "NewStrongPass456!",
+            "new_password2": "NewStrongPass456!",
+        })
+
+        self.assertRedirects(response, reverse("content_creator_change_password"))
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("NewStrongPass456!"))
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_content_creator_password_change_rejects_wrong_current_password(self):
+        response = self.client.post(reverse("content_creator_change_password"), {
+            "old_password": "wrong-password",
+            "new_password1": "NewStrongPass456!",
+            "new_password2": "NewStrongPass456!",
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Your old password was entered incorrectly.")
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("StrongPass123!"))
+
+    def test_admin_dashboard_uses_model_counts_without_download_controls(self):
+        Notice.objects.create(title="School update", category="news")
+
+        response = self.client.get(reverse("dashboard"))
+
+        self.assertEqual(response.context["total_notices"], 1)
+        self.assertEqual(response.context["published_notices"], 1)
+        self.assertEqual(response.context["total_enquiries"], 0)
+        self.assertNotContains(response, "Download")
 
 
 class NoticeManagementViewTests(TestCase):
@@ -826,3 +1233,189 @@ class GalleryManagementViewTests(TestCase):
         gallery.refresh_from_db()
         self.assertEqual(gallery.title, "Updated event")
         self.assertTrue(os.path.isfile(gallery.video.path))
+
+
+class FacilitiesViewTests(TestCase):
+    def test_homepage_shows_vision_mission_layout_and_static_images(self):
+        response = self.client.get(reverse("index"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'id="vision-mission"')
+        self.assertContains(response, "images/vision-img.jpg")
+        self.assertContains(response, "images/mission-img.jpg")
+        self.assertContains(response, "images/dayanand.png")
+        self.assertContains(response, "images/Hansraj.png")
+        self.assertLess(
+            response.content.index(b"Our Vision"),
+            response.content.index(b"Our Mission"),
+        )
+
+    def test_homepage_renders_dynamic_infrastructure_cards(self):
+        item = Infrastructure.objects.create(
+            image="infrastructure/sports.jpg",
+            category="Sports",
+            description="Outdoor courts and fields.",
+            details="<p>Sports facilities details.</p>",
+        )
+
+        response = self.client.get(reverse("index"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Infrastructure That Empowers Learning")
+        self.assertContains(response, "Outdoor courts and fields.")
+        self.assertContains(response, 'id="facilities"')
+        self.assertContains(response, reverse("infrastructure_detail", args=[item.id]))
+
+    def test_facilities_page_renders_infrastructure_records(self):
+        sports = Infrastructure.objects.create(
+            image="infrastructure/sports.jpg",
+            category="Sports",
+            description="Outdoor courts and fields.",
+            details="Sports facilities details.",
+        )
+        Infrastructure.objects.create(
+            image="infrastructure/library.jpg",
+            category="Library",
+            description="Books and research resources.",
+            details="Library details.",
+        )
+
+        response = self.client.get(reverse("facilities"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Infrastructure That Empowers Learning")
+        self.assertContains(response, sports.image.url)
+        self.assertContains(response, reverse("infrastructure_detail", args=[sports.id]))
+        self.assertContains(response, "Sports facilities details.")
+        self.assertLess(
+            response.content.index(b"<h3>Sports</h3>"),
+            response.content.index(b"<h3>Library</h3>"),
+        )
+
+    def test_infrastructure_detail_has_its_own_page(self):
+        item = Infrastructure.objects.create(
+            image="infrastructure/library.jpg",
+            category="Library",
+            description="A welcoming reading space.",
+            details="<p><strong>Books and research resources.</strong></p>",
+        )
+
+        response = self.client.get(reverse("infrastructure_detail", args=[item.id]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "Home/Menus/infrastructure_detail.html")
+        self.assertContains(response, "Books and research resources.")
+        self.assertNotContains(response, item.image.url)
+
+    def test_facilities_page_shows_empty_state_without_records(self):
+        response = self.client.get(reverse("facilities"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Infrastructure details are being updated.")
+
+
+class InfrastructureManagementViewTests(TestCase):
+    def setUp(self):
+        self.media_directory = TemporaryDirectory()
+        self.settings_override = override_settings(MEDIA_ROOT=self.media_directory.name)
+        self.settings_override.enable()
+
+    def tearDown(self):
+        self.settings_override.disable()
+        self.media_directory.cleanup()
+
+    def test_infrastructure_and_seo_sidebar_items_are_active_on_their_pages(self):
+        for route_name in ("infrastructure", "seo_settings"):
+            with self.subTest(route=route_name):
+                response = self.client.get(reverse(route_name))
+                self.assertContains(
+                    response,
+                    f'href="{reverse(route_name)}" class="nav-link active"',
+                )
+                self.assertContains(
+                    response,
+                    '<div class="collapse menu-dropdown show" id="General_Information">',
+                )
+                self.assertContains(response, 'aria-expanded="true"')
+
+    def test_infrastructure_form_saves_uploaded_image_and_editor_details(self):
+        image_bytes = base64.b64decode(
+            "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        )
+        response = self.client.post(reverse("infrastructure"), {
+            "category": "Library",
+            "description": "A welcoming reading space.",
+            "details": (
+                "<p><strong>Library details and resources.</strong></p>"
+                "<script>alert('unsafe')</script>"
+                "<a href='javascript:alert(1)'>unsafe link</a>"
+            ),
+            "image": SimpleUploadedFile("library.gif", image_bytes, content_type="image/gif"),
+        })
+
+        self.assertRedirects(response, reverse("infrastructure"))
+        item = Infrastructure.objects.get()
+        self.assertEqual(item.category, "Library")
+        self.assertEqual(item.description, "A welcoming reading space.")
+        self.assertEqual(
+            item.details,
+            "<p><strong>Library details and resources.</strong></p><a>unsafe link</a>",
+        )
+        self.assertTrue(os.path.isfile(item.image.path))
+
+    def test_infrastructure_form_rejects_empty_rich_text_details(self):
+        image_bytes = base64.b64decode(
+            "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        )
+        response = self.client.post(reverse("infrastructure"), {
+            "category": "Library",
+            "description": "A welcoming reading space.",
+            "details": "<p><br></p>",
+            "image": SimpleUploadedFile("library.gif", image_bytes, content_type="image/gif"),
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Please enter infrastructure details.")
+        self.assertFalse(Infrastructure.objects.exists())
+
+    def test_infrastructure_edit_updates_record_and_keeps_existing_image(self):
+        item = Infrastructure.objects.create(
+            image="infrastructure/existing.gif",
+            category="Library",
+            description="Original description.",
+            details="<p>Original details.</p>",
+        )
+
+        response = self.client.post(
+            reverse("edit_infrastructure", args=[item.id]),
+            {
+                "category": "Updated Library",
+                "description": "Updated description.",
+                "details": "<p><strong>Updated details.</strong></p>",
+            },
+        )
+
+        self.assertRedirects(response, reverse("infrastructure"))
+        item.refresh_from_db()
+        self.assertEqual(item.category, "Updated Library")
+        self.assertEqual(item.description, "Updated description.")
+        self.assertEqual(item.details, "<p><strong>Updated details.</strong></p>")
+        self.assertEqual(item.image.name, "infrastructure/existing.gif")
+
+    def test_infrastructure_delete_requires_post(self):
+        item = Infrastructure.objects.create(
+            image="infrastructure/existing.gif",
+            category="Library",
+            description="A welcoming reading space.",
+            details="Library details.",
+        )
+
+        response = self.client.get(reverse("delete_infrastructure", args=[item.id]))
+
+        self.assertEqual(response.status_code, 405)
+        self.assertTrue(Infrastructure.objects.filter(pk=item.id).exists())
+
+        response = self.client.post(reverse("delete_infrastructure", args=[item.id]))
+
+        self.assertRedirects(response, reverse("infrastructure"))
+        self.assertFalse(Infrastructure.objects.filter(pk=item.id).exists())

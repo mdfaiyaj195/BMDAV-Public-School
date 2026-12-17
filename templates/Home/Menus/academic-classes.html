@@ -1,0 +1,129 @@
+{% extends "Home/Base.html" %}
+{% load static %}
+
+{% block title %}Subjects and Options | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/academic-subjects.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="academic-subjects-page">
+    <div class="academic-subjects-container">
+        <header class="academic-subjects-heading">
+            <h1>Subjects and Options</h1>
+        </header>
+
+        <div class="academic-subjects-table-wrap">
+            <table class="academic-subjects-table">
+                <caption class="visually-hidden">Subjects offered at each learning stage</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">S. No.</th>
+                        <th scope="col">Classes LKG, UKG, I &amp; II<br><span>(EEDP Level)</span></th>
+                        <th scope="col">Classes III to V<br><span>(Preparatory Stage)</span></th>
+                        <th scope="col">Classes VI to VIII<br><span>(Middle Stage)</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">1.</th>
+                        <td>English</td>
+                        <td>English</td>
+                        <td>English</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">2.</th>
+                        <td>Hindi</td>
+                        <td>Hindi</td>
+                        <td>Hindi</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">3.</th>
+                        <td>Mathematics</td>
+                        <td>Mathematics</td>
+                        <td>Sanskrit</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">4.</th>
+                        <td>Environmental Studies (EVS)</td>
+                        <td>Science</td>
+                        <td>Mathematics</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">5.</th>
+                        <td>General Knowledge</td>
+                        <td>Social Science</td>
+                        <td>Science</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">6.</th>
+                        <td>Dharam Shiksha / Moral Science</td>
+                        <td>Sanskrit</td>
+                        <td>Social Science</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">7.</th>
+                        <td>Drawing</td>
+                        <td>Information &amp; Comm. Tech. (ICT)</td>
+                        <td>Art Education (Music, Dance &amp; Painting)</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">8.</th>
+                        <td>Music &amp; Dance</td>
+                        <td>Dharam Shiksha / Moral Science</td>
+                        <td>Skill Education</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">9.</th>
+                        <td>Yoga</td>
+                        <td>Physical Health Education</td>
+                        <td>Dharam Shiksha / Moral Science</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">10.</th>
+                        <td aria-label="Not applicable">&mdash;</td>
+                        <td>Art &amp; Craft</td>
+                        <td>Yoga</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">11.</th>
+                        <td aria-label="Not applicable">&mdash;</td>
+                        <td>Yoga</td>
+                        <td>General Knowledge</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">12.</th>
+                        <td aria-label="Not applicable">&mdash;</td>
+                        <td>General Knowledge</td>
+                        <td aria-label="Not applicable">&mdash;</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">13.</th>
+                        <td aria-label="Not applicable">&mdash;</td>
+                        <td>Music &amp; Dance</td>
+                        <td aria-label="Not applicable">&mdash;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <section class="academic-subjects-gallery" aria-label="School facilities and activities">
+            <figure class="academic-subjects-photo">
+                <img
+                    src="{% static 'images/computer.jpeg' %}"
+                    alt="Students working in the computer lab"
+                    loading="lazy">
+                <figcaption>Computer lab</figcaption>
+            </figure>
+            <figure class="academic-subjects-photo">
+                <img
+                    src="{% static 'images/Independence.jpeg' %}"
+                    alt="Students at the Independence Day programme"
+                    loading="lazy">
+                <figcaption>Students at the Independence Day programme, 2026</figcaption>
+            </figure>
+        </section>
+    </div>
+</main>
+{% endblock %}

@@ -1,6 +1,7 @@
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
 # Create your models here.
 
 class Profile(models.Model):
@@ -146,6 +147,34 @@ class StudentEnquiry(models.Model):
 
     def __str__(self):
         return self.student_name
+
+class Infrastructure(models.Model):
+    image = models.ImageField(upload_to='infrastructure/')
+    category = models.CharField(max_length=100)
+    description = models.CharField(max_length=300)
+    details = models.TextField()
+
+    def __str__(self):
+        return self.category
+
+
+class AdmissionDocuments(models.Model):
+    fee_structure = models.FileField(
+        upload_to="admission_documents/",
+        blank=True,
+        verbose_name="Fee structure document",
+        validators=[FileExtensionValidator(allowed_extensions=["pdf"])],
+    )
+    admission_form = models.FileField(
+        upload_to="admission_documents/",
+        blank=True,
+        verbose_name="Admission form",
+        validators=[FileExtensionValidator(allowed_extensions=["pdf"])],
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return "Admission documents"
 
 
 class SEOSetting(models.Model):

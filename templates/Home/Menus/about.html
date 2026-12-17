@@ -17,62 +17,21 @@
     <section class="bm-about-hero">
 
         <div class="bm-about-hero-content">
-            <span class="bm-about-overline">
-                <span class="bm-about-overline-line"></span>
-                ROOTED IN VALUES · READY FOR TOMORROW
-            </span>
-
             <h1>
-                Education that<br>
-                <span>shapes tomorrow.</span>
+                About School<br>
             </h1>
 
             <p>
-                Discover a school where knowledge, character, curiosity
-                and confidence come together to create a brighter future
-                for every learner.
+                BMDAV Public School, Bajhiya, is committed to nurturing young minds and guiding them towards becoming confident, responsible, and compassionate global citizens. As part of the renowned MLZS family, we combine a rich legacy of academic excellence with a progressive, child-centric approach to education.
             </p>
+            <p>At our school, learning is not confined to classrooms—it is an engaging journey that inspires students to think critically, aim high, and develop a lifelong passion for knowledge. With a well-structured holistic curriculum, modern facilities, and a team of dedicated educators, we provide an environment where intellectual curiosity, creativity, and strong values thrive.</p>
+            <p>We welcome you to explore BMDAV School, and witness how we are shaping bright, capable, and future-ready individuals. Together, “let us build the foundation for a promising tomorrow nurturing potential,unleashing brilliance</p>
 
-            <div class="bm-about-hero-buttons">
-                <a href="#bm-about-vision" class="bm-about-btn-primary">
-                    Discover Our Purpose
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-                <a href="#bm-about-leadership" class="bm-about-btn-outline">
-                    Meet Our Leadership
-                </a>
-            </div>
-
-            <div class="bm-about-hero-bottom">
-                <div class="bm-about-hero-feature">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>Academic Excellence</span>
-                </div>
-
-                <div class="bm-about-hero-feature">
-                    <i class="fa-solid fa-heart"></i>
-                    <span>Values & Character</span>
-                </div>
-
-                <div class="bm-about-hero-feature">
-                    <i class="fa-solid fa-lightbulb"></i>
-                    <span>Future Ready</span>
-                </div>
-            </div>
         </div>
 
         <div class="bm-about-hero-image">
-            {% if hero_image %}
-                <img src="{{ hero_image.image.url }}"
+                <img src="{% static 'images/about.png' %}"
                      alt="B.M. DAV Public School campus">
-            {% else %}
-                <div class="bm-about-placeholder">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>B.M. DAV</span>
-                    <small>PUBLIC SCHOOL</small>
-                </div>
-            {% endif %}
 
             <div class="bm-about-image-label">
                 <span class="bm-about-label-icon">
@@ -230,76 +189,6 @@
 
     </section>
 
-    <!-- VISION & MISSION -->
-    <section class="bm-about-purpose" id="bm-about-vision">
-
-        <div class="bm-about-purpose-heading">
-            <div class="bm-about-section-label">
-                <span class="bm-about-section-number">03</span>
-                <span>OUR PURPOSE</span>
-            </div>
-
-            <h2>
-                A vision for learning.<br>
-                <span>A mission for life.</span>
-            </h2>
-
-            <p>
-                Our purpose shapes the way we teach, learn, lead
-                and inspire.
-            </p>
-        </div>
-
-        <div class="bm-about-purpose-grid">
-
-            <article class="bm-about-purpose-card bm-about-vision-card">
-                <div class="bm-about-purpose-top">
-                    <span class="bm-about-purpose-icon">
-                        <i class="fa-solid fa-eye"></i>
-                    </span>
-                    <span class="bm-about-purpose-tag">OUR VISION</span>
-                </div>
-
-                <h3>Inspiring a better tomorrow</h3>
-
-                <p>
-                    To nurture confident, compassionate and capable
-                    individuals who use their knowledge, values and
-                    creativity to contribute positively to society.
-                </p>
-
-                <div class="bm-about-purpose-footer">
-                    <span>VISION</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </article>
-
-            <article class="bm-about-purpose-card bm-about-mission-card">
-                <div class="bm-about-purpose-top">
-                    <span class="bm-about-purpose-icon">
-                        <i class="fa-solid fa-bullseye"></i>
-                    </span>
-                    <span class="bm-about-purpose-tag">OUR MISSION</span>
-                </div>
-
-                <h3>Learning with meaning</h3>
-
-                <p>
-                    To provide balanced and supportive education that
-                    encourages academic excellence, creativity,
-                    discipline, respect, responsibility and lifelong learning.
-                </p>
-
-                <div class="bm-about-purpose-footer">
-                    <span>MISSION</span>
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-            </article>
-
-        </div>
-
-    </section>
-
     <!-- MANAGEMENT & PHILOSOPHY -->
     <section class="bm-about-management">
 
@@ -346,34 +235,60 @@
         </article>
 
     </section>
-
-    <!-- FINAL CTA -->
-    <section class="bm-about-closing">
-
-        <div class="bm-about-closing-content">
-            <span class="bm-about-closing-label">
-                B.M. DAV PUBLIC SCHOOL
-            </span>
-
-            <h2>
-                Growing in knowledge.<br>
-                <span>Leading with character.</span>
-            </h2>
-
-            <p>
-                Every learner. Every opportunity. A brighter tomorrow.
-            </p>
-
-            <a href="{% url 'index' %}" class="bm-about-closing-btn">
-                Explore Our School
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
+    <section class="school-purpose-section" id="bm-about-vision">
+        <div class="school-purpose-heading">
+            <span>WHAT GUIDES US</span>
+            <h2>Our Vision &amp; Mission</h2>
         </div>
 
-        <div class="bm-about-closing-decoration">
-            <i class="fa-solid fa-graduation-cap"></i>
+        <div class="school-purpose-grid">
+            <article class="school-purpose-card school-purpose-vision">
+                <img src="{% static 'images/vision-img.jpg' %}" alt="Students learning together in a classroom" loading="lazy">
+                <div class="school-purpose-copy">
+                    <h3>Our Vision</h3>
+                    <p>
+                        To nurture confident, compassionate and capable
+                        individuals who use their knowledge, values and
+                        creativity to contribute positively to society.
+                    </p>
+                </div>
+            </article>
+
+            <article class="school-purpose-card school-purpose-mission">
+                <div class="school-purpose-copy">
+                    <h3>Our Mission</h3>
+                    <p>
+                        To provide balanced and supportive education that
+                        encourages academic excellence, creativity,
+                        discipline, respect, responsibility and lifelong learning.
+                    </p>
+                    <p class="school-purpose-practices-heading">
+                        We put our mission into practice by:
+                    </p>
+                    <ul>
+                        <li>Recognising each learner’s strengths and potential.</li>
+                        <li>Supporting growth in academics, creativity and character.</li>
+                        <li>Encouraging curiosity, independent thinking and care for others.</li>
+                    </ul>
+                </div>
+                <img src="{% static 'images/mission-img.jpg' %}" alt="Students celebrating achievement at a school event" loading="lazy">
+            </article>
         </div>
 
+        <div class="school-inspiration-block">
+            <div class="school-inspiration-heading">
+                <span>THE DAV LEGACY</span>
+                <h3>Our Inspiration &amp; Pioneers</h3>
+            </div>
+            <div class="school-inspiration-grid">
+                <figure class="school-inspiration-card">
+                    <img src="{% static 'images/dayanand.png' %}" alt="Infographic about Swami Dayanand Saraswati and his message on education" loading="lazy">
+                </figure>
+                <figure class="school-inspiration-card">
+                    <img src="{% static 'images/Hansraj.png' %}" alt="Infographic about Mahatma Hansraj and his message on education" loading="lazy">
+                </figure>
+            </div>
+        </div>
     </section>
 
 </main>

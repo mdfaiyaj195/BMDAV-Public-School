@@ -1,0 +1,54 @@
+{% extends 'Home/Base.html' %}
+{% load static %}
+
+{% block title %}{{ infrastructure.category }} | Infrastructure | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/facilities.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="facilities-page">
+    <section class="facilities-intro">
+        <div class="facilities-intro-heading">
+            <span class="facilities-section-label">OUR INFRASTRUCTURE</span>
+            <h2>{{ infrastructure.category }}</h2>
+            <div class="facilities-heading-line"></div>
+        </div>
+
+        <div class="facilities-intro-content">
+            <p>{{ infrastructure.description }}</p>
+        </div>
+    </section>
+
+    <section class="facilities-details-section">
+        <div class="facilities-details-heading">
+            <span class="facilities-section-label">FACILITY DETAILS</span>
+            <h2>About {{ infrastructure.category }}</h2>
+        </div>
+
+        <article class="facility-detail-item">
+            <div class="facility-detail-icon">
+                <i class="fa-solid fa-book-open-reader" aria-hidden="true"></i>
+            </div>
+            <div>
+                <span class="facility-detail-tag">OUR INFRASTRUCTURE</span>
+                <div class="facility-detail-html">{{ infrastructure.details|safe }}</div>
+            </div>
+        </article>
+    </section>
+
+    <section class="facilities-cta">
+        <div class="facilities-cta-content">
+            <span class="facilities-section-label">B.M. DAV PUBLIC SCHOOL</span>
+            <h2>Discover more of our facilities.</h2>
+            <p>Explore the spaces that support learning and student wellbeing.</p>
+            <a href="{% url 'facilities' %}" class="facilities-cta-btn">
+                Back to all facilities
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+</main>
+{% endblock %}

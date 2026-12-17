@@ -1,0 +1,84 @@
+{% extends "Content_creator/Base.html" %}
+
+{% block head_title %}Student Enquiries | Content Creator{% endblock %}
+
+{% block content %}
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="card shadow">
+                <div class="card-header bg-success text-white">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <h4 class="mb-0">Student Enquiries</h4>
+                        <span class="badge bg-light text-dark">{{ enquiries|length }} total</span>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    {% if messages %}
+                    {% for message in messages %}
+                    <div class="alert alert-success" role="status">{{ message }}</div>
+                    {% endfor %}
+                    {% endif %}
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>S.No.</th>
+                                    <th>Student</th>
+                                    <th>Parent / Guardian</th>
+                                    <th>Class</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Received</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for enquiry in enquiries %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ enquiry.student_name }}</td>
+                                    <td>{{ enquiry.Guardian_name }}</td>
+                                    <td>{{ enquiry.applying_for_class }}</td>
+                                    <td><a href="tel:{{ enquiry.mobile }}">{{ enquiry.mobile }}</a></td>
+                                    <td>
+                                        {% if enquiry.email %}
+                                        <a href="mailto:{{ enquiry.email }}">{{ enquiry.email }}</a>
+                                        {% else %}
+                                        <span class="text-muted">Not provided</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ enquiry.created_at|date:"d-m-Y H:i" }}</td>
+                                    <td class="text-nowrap">
+                                        <a href="{% url 'content_creator_student_enquiry_detail' enquiry.id %}"
+                                           class="btn btn-info btn-sm" aria-label="View {{ enquiry.student_name }} enquiry">
+                                            <i class="fa fa-eye"></i> View
+                                        </a>
+                                        <form action="{% url 'content_creator_delete_student_enquiry' enquiry.id %}" method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Delete this student enquiry?');">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="8" class="text-center text-muted py-4">
+                                        No student enquiries have been received.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

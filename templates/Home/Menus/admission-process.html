@@ -1,0 +1,82 @@
+{% extends 'Home/Base.html' %}
+{% load static %}
+
+{% block title %}Admission Procedure | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/admission-process.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="admission-procedure-page">
+    <div class="admission-procedure-container">
+        <header class="admission-procedure-heading">
+            <h1>Admission Procedure</h1>
+        </header>
+
+        <section class="admission-timeline" aria-label="Admission procedure steps">
+            <article class="admission-step">
+                <span class="admission-step-number">1</span>
+                <h2>Registration</h2>
+                <p>Registration forms will be available at the school counter from 10 December 2026. Parents are required to purchase and duly fill out the registration form.</p>
+            </article>
+            <article class="admission-step">
+                <span class="admission-step-number">2</span>
+                <h2>Admit Card</h2>
+                <p>Upon submission of the duly completed registration form, an admit card mentioning the date of the entrance examination will be issued.</p>
+            </article>
+            <article class="admission-step">
+                <span class="admission-step-number">3</span>
+                <h2>Declaration of Results</h2>
+                <p>The entrance examination will be conducted on the date mentioned on the admit card. The results will be declared within five days of the examination.</p>
+            </article>
+            <article class="admission-step">
+                <span class="admission-step-number">4</span>
+                <h2>Confirmation of Admission</h2>
+                <p>Selected candidates must complete their admission formalities before the next scheduled entrance examination. Failing to do so, the vacant seats may be allotted to candidates selected in the subsequent result.</p>
+            </article>
+        </section>
+
+        <div class="admission-details-grid">
+            <section class="admission-eligibility" aria-labelledby="admission-eligibility-title">
+                <h2 class="admission-section-title" id="admission-eligibility-title">Eligibility and Conditions</h2>
+                <ol class="admission-eligibility-list">
+                    <li>The Admission Schedule is supposed to be followed strictly. This also applies to old students seeking admission to next class.</li>
+                    <li>A child must complete the age of 3+ years for admission to Nursery as on 1st April of the admission year.</li>
+                    <li>Admission in Nursery and LKG is given after interaction with parent and child.</li>
+                    <li>Admission in Class Nursery onwards depends on the availability of seats or vacant seats announced.</li>
+                    <li>The Principal reserves the right to deny admission to any candidate without assigning any reason whatsoever.</li>
+                    <li>The admission stands automatically cancelled if the admission dues are not paid by the last date and time as given in the Fee Schedule/Admission Schedule. This applies to old students also.</li>
+                    <li>Fee once paid is non-refundable.</li>
+                    <li>Parents apply for School Leaving Certificate (SLC) on the basis of their transfer. Such request should be submitted in writing before 31st March and should also be supported with a copy of transfer orders.</li>
+                    <li>Issue of SLC will be done after clearance of dues.</li>
+                </ol>
+            </section>
+
+            <section class="admission-documents" aria-labelledby="admission-documents-title">
+                <h2 class="admission-section-title" id="admission-documents-title">Documents Required at Admission</h2>
+                <ul class="admission-documents-list">
+                    <li><i class="fa-regular fa-square" aria-hidden="true"></i> Aadhaar Card</li>
+                    <li><i class="fa-regular fa-square" aria-hidden="true"></i> Date of Birth Certificate</li>
+                    <li><i class="fa-regular fa-square" aria-hidden="true"></i> School Leaving Certificate</li>
+                    <li><i class="fa-regular fa-square" aria-hidden="true"></i> Two photographs</li>
+                </ul>
+                <p class="admission-documents-note">Photocopies of the above-mentioned documents are to be attached with the admission form after proper verification by the admission committee.</p>
+            </section>
+        </div>
+
+        <section class="admission-cancellation" aria-labelledby="admission-cancellation-title">
+            <h2 class="admission-section-title" id="admission-cancellation-title">Grounds for Cancellation of Provisional Admission</h2>
+            <p>The admission is provisional and can be cancelled any time during the session on any of the following grounds:</p>
+            <ol class="admission-cancellation-list">
+                <li>Serious acts of indiscipline / indulgence in any unlawful activity</li>
+                <li>Misbehaviour with fellow students or teachers</li>
+                <li>Regular default in payment of school dues</li>
+                <li>Submission of wrong or misleading facts / fake certificates at the time of admission</li>
+                <li>Cheating in examinations</li>
+                <li>Violation of rules and regulations of the school</li>
+            </ol>
+        </section>
+    </div>
+</main>
+{% endblock %}

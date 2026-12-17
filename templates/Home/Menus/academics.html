@@ -1,605 +1,167 @@
 
-{% extends 'Home/Base.html' %}
+{% extends "Home/Base.html" %}
 {% load static %}
-
-{% block title %}Academics | B.M. DAV Public School{% endblock %}
 
 {% block page_styles %}
 <link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
-<link rel="stylesheet" href="{% static 'css/academics.css' %}">
 {% endblock %}
 
 {% block content %}
+<div class="academic-overview-page">
+    <!-- Introduction -->
+    <section class="academic-section">
+        <div class="intro-grid">
 
-<main class="bm-academics">
+            <div class="intro-image"></div>
 
-    <!-- HERO -->
-    <section class="bm-ac-hero">
+            <div class="intro-content">
+                <span class="section-label">OUR ACADEMIC PHILOSOPHY</span>
 
-        <div class="bm-ac-hero-content">
+                <h2>Education That Inspires Every Child to Excel</h2>
 
-            <span class="bm-ac-eyebrow">
-                <span></span>
-                LEARNING · EXPLORATION · EXCELLENCE
-            </span>
+                <div class="gold-line"></div>
 
-            <h1>
-                Learning today.<br>
-                <span>Leading tomorrow.</span>
-            </h1>
+                <p>
+                    At B.M. DAV Public School, we believe that education
+                    goes beyond textbooks and examinations. It is about
+                    developing knowledge, confidence, creativity and
+                    essential life skills.
+                </p>
 
-            <p>
-                Empowering students with knowledge, curiosity,
-                creativity and the confidence to shape their future.
-            </p>
+                <p>
+                    Our academic approach focuses on conceptual clarity,
+                    active participation, disciplined learning and the
+                    overall development of every student.
+                </p>
 
-            <div class="bm-ac-hero-actions">
-                <a href="#bm-ac-programme" class="bm-ac-btn">
-                    Explore Academics
-                    <i class="fa-solid fa-arrow-right"></i>
+                <p>
+                    We aim to create a positive learning environment where
+                    students are encouraged to ask questions, explore new
+                    ideas and discover their individual potential.
+                </p>
+
+                <a href="#academic-pillars" class="academic-btn">
+                    Explore Our Academics
                 </a>
-
-                <a href="#bm-ac-resources" class="bm-ac-btn-secondary">
-                    Explore Resources
-                </a>
-            </div>
-
-            <div class="bm-ac-hero-features">
-                <div>
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>Meaningful Learning</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-lightbulb"></i>
-                    <span>Critical Thinking</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span>Academic Growth</span>
-                </div>
             </div>
 
         </div>
-
-        <div class="bm-ac-hero-visual">
-
-            <div class="bm-ac-hero-photo">
-                <div class="bm-ac-hero-photo-placeholder">
-                    <i class="fa-solid fa-book-open-reader"></i>
-                    <span>LEARN · DISCOVER · GROW</span>
-                </div>
-            </div>
-
-            <div class="bm-ac-hero-floating-card">
-                <div class="bm-ac-floating-icon">
-                    <i class="fa-solid fa-award"></i>
-                </div>
-
-                <div>
-                    <strong>Knowledge with Purpose</strong>
-                    <span>Building foundations for life</span>
-                </div>
-            </div>
-
-            <div class="bm-ac-hero-frame"></div>
-
-        </div>
-
     </section>
 
-    <!-- ACADEMIC INTRODUCTION -->
-    <section class="bm-ac-intro" id="bm-ac-programme">
+    <!-- Academic Pillars -->
+    <section class="academic-section pillars-section" id="academic-pillars">
+        <div>
+            <span class="section-label">OUR COMMITMENT</span>
 
-        <div class="bm-ac-intro-side">
-            <span class="bm-ac-number">01</span>
-            <span class="bm-ac-label">OUR ACADEMIC APPROACH</span>
-        </div>
-
-        <div class="bm-ac-intro-main">
-
-            <h2>
-                Education that goes
-                <span>beyond the classroom.</span>
+            <h2 class="section-title">
+                Strong Foundations for a Bright Future
             </h2>
 
-            <p>
-                At B.M. DAV Public School, learning is designed to help
-                students build strong foundations, develop independent
-                thinking and discover their abilities. We encourage
-                students to ask questions, explore ideas and approach
-                challenges with confidence.
-            </p>
+            <div class="gold-line"></div>
 
-            <p>
-                Through structured teaching, meaningful activities,
-                consistent assessment and guidance, we aim to create
-                a learning experience that supports academic development
-                and prepares students for the opportunities of tomorrow.
+            <p class="section-description">
+                Our academic programme is designed to help students
+                grow intellectually, socially and personally.
             </p>
-
         </div>
 
-    </section>
+        <div class="pillar-grid">
 
-    <!-- ACADEMIC OVERVIEW -->
-    <section class="bm-ac-overview">
-
-        <article class="bm-ac-overview-card">
-            <span class="bm-ac-overview-icon">
-                <i class="fa-solid fa-brain"></i>
-            </span>
-
-            <h3>Conceptual Learning</h3>
-
-            <p>
-                Encouraging students to understand concepts,
-                connect ideas and develop strong foundations.
-            </p>
-        </article>
-
-        <article class="bm-ac-overview-card">
-            <span class="bm-ac-overview-icon">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </span>
-
-            <h3>Curiosity & Discovery</h3>
-
-            <p>
-                Creating opportunities for questioning,
-                exploration and independent thinking.
-            </p>
-        </article>
-
-        <article class="bm-ac-overview-card">
-            <span class="bm-ac-overview-icon">
-                <i class="fa-solid fa-chart-line"></i>
-            </span>
-
-            <h3>Continuous Progress</h3>
-
-            <p>
-                Supporting learning through feedback,
-                practice, reflection and improvement.
-            </p>
-        </article>
-
-    </section>
-
-    <!-- ACADEMIC PHILOSOPHY -->
-    <section class="bm-ac-detail-section" id="bm-ac-philosophy">
-
-        <div class="bm-ac-detail-icon">
-            <i class="fa-solid fa-compass"></i>
-        </div>
-
-        <div class="bm-ac-detail-content">
-
-            <span class="bm-ac-detail-label">
-                OUR BELIEF · 02
-            </span>
-
-            <h2>Academic Philosophy</h2>
-
-            <p>
-                We believe education should nurture the whole learner.
-                Strong academic foundations, curiosity, independent
-                thinking, creativity and responsible behaviour are
-                important parts of meaningful education.
-            </p>
-
-            <p>
-                Our approach encourages students to understand
-                concepts rather than simply memorise them. Through
-                guidance, practice and exploration, students are
-                encouraged to become confident learners who take
-                responsibility for their growth.
-            </p>
-
-        </div>
-
-    </section>
-
-    <!-- CURRICULUM & TEACHING -->
-    <section class="bm-ac-detail-section bm-ac-detail-reverse"
-             id="bm-ac-curriculum">
-
-        <div class="bm-ac-detail-icon">
-            <i class="fa-solid fa-chalkboard-user"></i>
-        </div>
-
-        <div class="bm-ac-detail-content">
-
-            <span class="bm-ac-detail-label">
-                HOW WE TEACH · 03
-            </span>
-
-            <h2>Curriculum & Teaching Methodology</h2>
-
-            <p>
-                Our curriculum is delivered through structured
-                classroom teaching and age-appropriate learning
-                activities. Teachers guide students through
-                lessons, discussions, practical exercises and
-                learning experiences that strengthen understanding.
-            </p>
-
-            <p>
-                Our teaching methodology encourages participation,
-                project-based exploration, problem-solving,
-                collaborative learning and regular feedback.
-                Students are supported in connecting classroom
-                knowledge with everyday experiences.
-            </p>
-
-            <div class="bm-ac-mini-tags">
-                <span>Classroom Learning</span>
-                <span>Projects</span>
-                <span>Discussion</span>
-                <span>Practice</span>
+            <div class="pillar-card">
+                <div class="pillar-number">01</div>
+                <h3>Academic Excellence</h3>
+                <p>
+                    Building strong subject knowledge and clear
+                    understanding through structured classroom
+                    learning and regular academic practice.
+                </p>
             </div>
 
-        </div>
-
-    </section>
-
-    <!-- CLASSES & SECTIONS -->
-    <section class="bm-ac-detail-section" id="bm-ac-classes">
-
-        <div class="bm-ac-detail-icon">
-            <i class="fa-solid fa-users"></i>
-        </div>
-
-        <div class="bm-ac-detail-content">
-
-            <span class="bm-ac-detail-label">
-                LEARNING GROUPS · 04
-            </span>
-
-            <h2>Classes & Sections</h2>
-
-            <p>
-                Students are organised into classes and sections
-                to support focused teaching, classroom interaction
-                and individual progress. Each class follows its
-                prescribed academic programme according to
-                the learning level of its students.
-            </p>
-
-            <p>
-                Teachers guide students through learning objectives,
-                encourage classroom participation and support
-                students in developing academic skills, confidence
-                and discipline.
-            </p>
-
-            <div class="bm-ac-class-note">
-                <i class="fa-solid fa-circle-info"></i>
+            <div class="pillar-card">
+                <div class="pillar-number">02</div>
+                <h3>Creative Thinking</h3>
                 <p>
-                    Class-specific information, subject details
-                    and academic instructions are communicated
-                    through the school's official channels.
+                    Encouraging curiosity, imagination, independent
+                    thinking and problem-solving abilities among students.
+                </p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-number">03</div>
+                <h3>Holistic Development</h3>
+                <p>
+                    Supporting the physical, emotional, social and
+                    intellectual growth of every learner.
                 </p>
             </div>
 
         </div>
-
     </section>
 
-    <!-- ACADEMIC CALENDAR -->
-    <section class="bm-ac-detail-section bm-ac-detail-reverse"
-             id="bm-ac-calendar">
+    <!-- Learning Approach -->
+    <section class="academic-section">
+        <span class="section-label">HOW WE TEACH</span>
 
-        <div class="bm-ac-detail-icon">
-            <i class="fa-solid fa-calendar-days"></i>
-        </div>
+        <h2 class="section-title">Our Approach to Learning</h2>
 
-        <div class="bm-ac-detail-content">
+        <div class="gold-line"></div>
 
-            <span class="bm-ac-detail-label">
-                YEAR AT A GLANCE · 05
-            </span>
+        <p class="section-description">
+            We combine effective teaching practices with student-centred
+            activities to make learning engaging and meaningful.
+        </p>
 
-            <h2>Academic Calendar</h2>
+        <div class="approach-grid">
 
-            <p>
-                The academic calendar offers an overview of
-                the school year and helps students and families
-                stay informed about important academic dates,
-                assessment periods, holidays and school activities.
-            </p>
-
-            <p>
-                Families are encouraged to refer to the latest
-                academic calendar issued by the school for
-                current dates, events and schedule updates.
-            </p>
-
-            <div class="bm-ac-calendar-points">
-
-                <div>
-                    <i class="fa-solid fa-calendar-check"></i>
-                    <span>Academic Schedule</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-file-lines"></i>
-                    <span>Assessment Dates</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-umbrella"></i>
-                    <span>School Holidays</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-school"></i>
-                    <span>School Activities</span>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- EXAMINATION SYSTEM -->
-    <section class="bm-ac-detail-section" id="bm-ac-examination">
-
-        <div class="bm-ac-detail-icon">
-            <i class="fa-solid fa-file-circle-check"></i>
-        </div>
-
-        <div class="bm-ac-detail-content">
-
-            <span class="bm-ac-detail-label">
-                ASSESSMENT · 06
-            </span>
-
-            <h2>Examination System</h2>
-
-            <p>
-                Assessment is an important part of the learning
-                journey. Student progress is evaluated through
-                classwork, assignments, projects, classroom
-                participation and scheduled examinations.
-            </p>
-
-            <p>
-                Regular assessments help teachers understand
-                individual learning needs and provide students
-                with guidance and feedback to improve their
-                understanding, preparation and performance.
-            </p>
-
-            <div class="bm-ac-exam-highlight">
-                <span class="bm-ac-exam-highlight-icon">
-                    <i class="fa-solid fa-clipboard-list"></i>
-                </span>
-
-                <div>
-                    <h3>Learning through assessment</h3>
-                    <p>
-                        Assessments support progress, identify
-                        learning needs and encourage consistent preparation.
-                    </p>
-                </div>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- RESULTS & ACHIEVEMENTS -->
-    <section class="bm-ac-detail-section bm-ac-detail-reverse"
-             id="bm-ac-results">
-
-        <div class="bm-ac-detail-icon">
-            <i class="fa-solid fa-trophy"></i>
-        </div>
-
-        <div class="bm-ac-detail-content">
-
-            <span class="bm-ac-detail-label">
-                PROGRESS & PRIDE · 07
-            </span>
-
-            <h2>Results & Achievements</h2>
-
-            <p>
-                We recognise academic progress, dedication,
-                perseverance and the achievements of our students.
-                Every learner's effort and commitment are important
-                parts of the school's learning community.
-            </p>
-
-            <p>
-                Students are encouraged to set goals, celebrate
-                milestones, participate in academic activities
-                and continue developing their abilities with
-                confidence and determination.
-            </p>
-
-            <div class="bm-ac-achievement-points">
-
-                <div>
-                    <i class="fa-solid fa-medal"></i>
-                    <span>Academic Recognition</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-star"></i>
-                    <span>Student Excellence</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-chart-line"></i>
-                    <span>Continuous Improvement</span>
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- BOOKS & SYLLABUS -->
-    <section class="bm-ac-detail-section" id="bm-ac-resources">
-
-        <div class="bm-ac-detail-icon">
-            <i class="fa-solid fa-book"></i>
-        </div>
-
-        <div class="bm-ac-detail-content">
-
-            <span class="bm-ac-detail-label">
-                STUDY RESOURCES · 08
-            </span>
-
-            <h2>Books & Syllabus</h2>
-
-            <p>
-                Each class follows its prescribed syllabus,
-                supported by textbooks, classroom materials
-                and additional learning resources.
-            </p>
-
-            <p>
-                Students and parents should refer to the book
-                list and syllabus provided by the school for
-                their respective class and academic year.
-                These resources help students organise their
-                studies and follow learning objectives.
-            </p>
-
-            <div class="bm-ac-book-note">
-                <i class="fa-solid fa-book-open"></i>
+            <div class="approach-card">
+                <span>LEARNING 01</span>
+                <h3>Student-Centred Teaching</h3>
                 <p>
-                    Please refer to the school-issued book list
-                    and syllabus for the latest class-specific
-                    academic information.
+                    Creating opportunities for students to participate,
+                    communicate and take an active role in their learning.
+                </p>
+            </div>
+
+            <div class="approach-card">
+                <span>LEARNING 02</span>
+                <h3>Concept-Based Education</h3>
+                <p>
+                    Focusing on understanding concepts rather than
+                    relying only on memorisation.
+                </p>
+            </div>
+
+            <div class="approach-card">
+                <span>LEARNING 03</span>
+                <h3>Continuous Assessment</h3>
+                <p>
+                    Monitoring student progress through classroom
+                    activities, assignments, tests and feedback.
+                </p>
+            </div>
+
+            <div class="approach-card">
+                <span>LEARNING 04</span>
+                <h3>Individual Attention</h3>
+                <p>
+                    Recognising different learning needs and providing
+                    guidance to help every student progress.
                 </p>
             </div>
 
         </div>
-
     </section>
 
-    <!-- ACADEMIC INFORMATION -->
-    <section class="bm-ac-information" id="bm-ac-information">
+    <!-- Closing Banner -->
+    <section class="academic-cta">
+        <h2>Learning Today, Leading Tomorrow</h2>
 
-        <div class="bm-ac-information-heading">
-
-            <span class="bm-ac-detail-label">
-                FOR STUDENTS & FAMILIES · 09
-            </span>
-
-            <h2>
-                Academic Information
-            </h2>
-
-            <p>
-                A shared commitment to learning helps students
-                make the most of their academic journey.
-            </p>
-
-        </div>
-
-        <div class="bm-ac-information-grid">
-
-            <article class="bm-ac-information-card">
-
-                <div class="bm-ac-information-icon">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-
-                <span class="bm-ac-information-card-label">
-                    FOR STUDENTS
-                </span>
-
-                <h3>Learning Expectations</h3>
-
-                <p>
-                    Attend classes regularly, participate in
-                    learning activities, complete assigned work,
-                    practise consistently and seek guidance
-                    from teachers when needed.
-                </p>
-
-                <ul>
-                    <li>Regular attendance</li>
-                    <li>Active classroom participation</li>
-                    <li>Responsible study habits</li>
-                    <li>Respect for teachers and peers</li>
-                </ul>
-
-            </article>
-
-            <article class="bm-ac-information-card">
-
-                <div class="bm-ac-information-icon">
-                    <i class="fa-solid fa-handshake"></i>
-                </div>
-
-                <span class="bm-ac-information-card-label">
-                    FOR PARENTS
-                </span>
-
-                <h3>Family Partnership</h3>
-
-                <p>
-                    Families play an important role in supporting
-                    learning. Staying informed, encouraging
-                    consistent routines and communicating
-                    with teachers helps students progress.
-                </p>
-
-                <ul>
-                    <li>Stay informed about school updates</li>
-                    <li>Encourage daily learning routines</li>
-                    <li>Support homework and preparation</li>
-                    <li>Discuss progress with teachers</li>
-                </ul>
-
-            </article>
-
-        </div>
-
+        <p>
+            At B.M. DAV Public School, every learning experience is
+            an opportunity to discover potential and build a better future.
+        </p>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="bm-ac-closing">
-
-        <div class="bm-ac-closing-content">
-
-            <span class="bm-ac-closing-label">
-                THE B.M. DAV LEARNING JOURNEY
-            </span>
-
-            <h2>
-                Discover knowledge.<br>
-                <span>Build your future.</span>
-            </h2>
-
-            <p>
-                Every lesson is an opportunity to grow,
-                every challenge is an opportunity to learn.
-            </p>
-
-            <a href="{% url 'index' %}" class="bm-ac-closing-btn">
-                Explore Our School
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-        <div class="bm-ac-closing-decoration">
-            <i class="fa-solid fa-book-open"></i>
-        </div>
-
-    </section>
-
-</main>
+</div>
 
 {% endblock %}

@@ -1,0 +1,490 @@
+{% extends "Content_creator/Base.html" %}
+
+{% block head_title %}Content Creator | Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    .cc-dashboard {
+        --cc-ink: #172b4d;
+        --cc-muted: #718096;
+        --cc-line: #e8edf4;
+        --cc-primary: #3157d5;
+        color: var(--cc-ink);
+    }
+
+    .cc-dashboard .cc-hero {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        min-height: 190px;
+        padding: 2rem 2.25rem;
+        margin-bottom: 1.5rem;
+        color: #fff;
+        border-radius: 18px;
+        background: linear-gradient(118deg, #1d347f 0%, #3157d5 58%, #6385ed 100%);
+        box-shadow: 0 16px 38px rgba(49, 87, 213, .19);
+    }
+
+    .cc-dashboard .cc-hero::after {
+        position: absolute;
+        top: -110px;
+        right: 12%;
+        width: 310px;
+        height: 310px;
+        content: "";
+        border: 1px solid rgba(255, 255, 255, .13);
+        border-radius: 50%;
+        box-shadow: 0 0 0 34px rgba(255, 255, 255, .045), 0 0 0 72px rgba(255, 255, 255, .035);
+        pointer-events: none;
+    }
+
+    .cc-dashboard .cc-hero-content,
+    .cc-dashboard .cc-hero-action {
+        position: relative;
+        z-index: 1;
+    }
+
+    .cc-dashboard .cc-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        padding: .38rem .72rem;
+        margin-bottom: .85rem;
+        color: #e4eaff;
+        font-size: .73rem;
+        font-weight: 700;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .1);
+    }
+
+    .cc-dashboard .cc-hero h1 {
+        margin: 0 0 .45rem;
+        color: #fff;
+        font-size: clamp(1.55rem, 3vw, 2.2rem);
+        font-weight: 700;
+        letter-spacing: -.035em;
+    }
+
+    .cc-dashboard .cc-hero p {
+        max-width: 570px;
+        margin: 0;
+        color: rgba(255, 255, 255, .78);
+        font-size: .96rem;
+    }
+
+    .cc-dashboard .cc-date {
+        margin-top: 1.15rem;
+        color: rgba(255, 255, 255, .82);
+        font-size: .82rem;
+    }
+
+    .cc-dashboard .cc-hero-action {
+        flex: 0 0 auto;
+        padding: .8rem 1.1rem;
+        color: #233d9b;
+        font-weight: 600;
+        border: 0;
+        border-radius: 10px;
+        box-shadow: 0 6px 16px rgba(13, 30, 82, .15);
+    }
+
+    .cc-dashboard .cc-stat-card,
+    .cc-dashboard .cc-panel {
+        height: 100%;
+        border: 1px solid var(--cc-line);
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 5px 18px rgba(25, 42, 70, .045);
+    }
+
+    .cc-dashboard .cc-stat-card {
+        padding: 1.2rem;
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .cc-dashboard .cc-stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 26px rgba(25, 42, 70, .09);
+    }
+
+    .cc-dashboard .cc-stat-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: .75rem;
+    }
+
+    .cc-dashboard .cc-stat-label {
+        margin: .15rem 0 .45rem;
+        color: var(--cc-muted);
+        font-size: .79rem;
+        font-weight: 600;
+        letter-spacing: .045em;
+        text-transform: uppercase;
+    }
+
+    .cc-dashboard .cc-stat-value {
+        margin: 0;
+        color: var(--cc-ink);
+        font-size: 1.9rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .cc-dashboard .cc-stat-icon {
+        display: grid;
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        place-items: center;
+        font-size: 1.35rem;
+        border-radius: 13px;
+    }
+
+    .cc-dashboard .cc-stat-link {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
+        margin-top: 1.15rem;
+        font-size: .83rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .cc-dashboard .cc-panel-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.3rem 1.4rem 1rem;
+        border-bottom: 1px solid #f0f3f8;
+    }
+
+    .cc-dashboard .cc-panel-title {
+        margin: 0;
+        color: var(--cc-ink);
+        font-size: 1rem;
+        font-weight: 700;
+    }
+
+    .cc-dashboard .cc-panel-subtitle {
+        margin: .3rem 0 0;
+        color: var(--cc-muted);
+        font-size: .84rem;
+    }
+
+    .cc-dashboard .cc-panel-body {
+        padding: 1.2rem 1.4rem 1.4rem;
+    }
+
+    .cc-dashboard .cc-section-label {
+        margin: 0 0 .8rem;
+        color: #7b879a;
+        font-size: .73rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .cc-dashboard .cc-update {
+        display: flex;
+        align-items: flex-start;
+        gap: .8rem;
+        padding: .85rem 0;
+        border-bottom: 1px solid #f0f3f8;
+    }
+
+    .cc-dashboard .cc-update:last-child {
+        border-bottom: 0;
+    }
+
+    .cc-dashboard .cc-update-icon {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        place-items: center;
+        color: #3157d5;
+        font-size: 1.1rem;
+        border-radius: 11px;
+        background: #eef2ff;
+    }
+
+    .cc-dashboard .cc-update-content {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .cc-dashboard .cc-update-title {
+        overflow: hidden;
+        margin: 0 0 .25rem;
+        color: var(--cc-ink);
+        font-size: .9rem;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .cc-dashboard .cc-update-meta {
+        color: var(--cc-muted);
+        font-size: .78rem;
+    }
+
+    .cc-dashboard .cc-empty {
+        display: flex;
+        align-items: center;
+        gap: .7rem;
+        padding: 1rem;
+        color: var(--cc-muted);
+        font-size: .85rem;
+        border-radius: 11px;
+        background: #f7f9fc;
+    }
+
+    .cc-dashboard .cc-empty i {
+        color: #9aa8bc;
+        font-size: 1.15rem;
+    }
+
+    .cc-dashboard .cc-action-link {
+        display: flex;
+        align-items: center;
+        gap: .8rem;
+        padding: .85rem .2rem;
+        color: var(--cc-ink);
+        font-size: .88rem;
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px solid #f0f3f8;
+    }
+
+    .cc-dashboard .cc-action-link:last-child {
+        border-bottom: 0;
+    }
+
+    .cc-dashboard .cc-action-link:hover,
+    .cc-dashboard .cc-stat-link:hover {
+        color: var(--cc-primary);
+    }
+
+    .cc-dashboard .cc-action-icon {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        place-items: center;
+        color: #3157d5;
+        font-size: 1.05rem;
+        border-radius: 10px;
+        background: #eef2ff;
+    }
+
+    .cc-dashboard .cc-action-arrow {
+        margin-left: auto;
+        color: #9aa8bc;
+    }
+
+    .cc-dashboard .cc-tip {
+        padding: 1rem;
+        color: #32507a;
+        font-size: .84rem;
+        border: 1px solid #e6edff;
+        border-radius: 12px;
+        background: #f5f7ff;
+    }
+
+    .cc-dashboard .cc-tip strong {
+        display: block;
+        margin-bottom: .25rem;
+        color: #263f79;
+    }
+
+    @media (max-width: 767.98px) {
+        .cc-dashboard .cc-hero {
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 1.5rem;
+        }
+
+        .cc-dashboard .cc-hero-action {
+            width: 100%;
+        }
+
+        .cc-dashboard .cc-panel-header,
+        .cc-dashboard .cc-panel-body {
+            padding-right: 1rem;
+            padding-left: 1rem;
+        }
+    }
+</style>
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid cc-dashboard">
+            <header class="cc-hero">
+                <div class="cc-hero-content">
+                    <span class="cc-eyebrow"><i class="ri-sparkling-2-line" aria-hidden="true"></i> Content workspace</span>
+                    <h1>Welcome back, {{ request.user.first_name|default:request.user.username }}</h1>
+                    <p>Manage your school updates, messages, events, and media from one place.</p>
+                    <div class="cc-date"><i class="ri-calendar-line me-1" aria-hidden="true"></i> {% now "l, F j, Y" %}</div>
+                </div>
+                <a class="btn btn-light cc-hero-action" href="{% url 'content_creator_notice_list' %}">
+                    <i class="ri-edit-2-line me-1" aria-hidden="true"></i> Manage school content
+                </a>
+            </header>
+
+            <section class="row g-3 mb-4" aria-label="Content overview">
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="cc-stat-card">
+                        <div class="cc-stat-top">
+                            <div>
+                                <p class="cc-stat-label">Banners</p>
+                                <p class="cc-stat-value">{{ total_banners }}</p>
+                            </div>
+                            <span class="cc-stat-icon bg-soft-primary text-primary"><i class="ri-image-2-line" aria-hidden="true"></i></span>
+                        </div>
+                        <a class="cc-stat-link text-primary" href="{% url 'content_creator_crousel' %}">
+                            Manage banners <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="cc-stat-card">
+                        <div class="cc-stat-top">
+                            <div>
+                                <p class="cc-stat-label">Notices &amp; news</p>
+                                <p class="cc-stat-value">{{ total_notices }}</p>
+                            </div>
+                            <span class="cc-stat-icon bg-soft-info text-info"><i class="ri-notification-3-line" aria-hidden="true"></i></span>
+                        </div>
+                        <a class="cc-stat-link text-info" href="{% url 'content_creator_notice_list' %}">
+                            Open notice board <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="cc-stat-card">
+                        <div class="cc-stat-top">
+                            <div>
+                                <p class="cc-stat-label">School messages</p>
+                                <p class="cc-stat-value">{{ total_messages }}</p>
+                            </div>
+                            <span class="cc-stat-icon bg-soft-success text-success"><i class="ri-chat-3-line" aria-hidden="true"></i></span>
+                        </div>
+                        <a class="cc-stat-link text-success" href="{% url 'content_creator_school_message_list' %}">
+                            Manage messages <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                </div>
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <article class="cc-stat-card">
+                        <div class="cc-stat-top">
+                            <div>
+                                <p class="cc-stat-label">Gallery items</p>
+                                <p class="cc-stat-value">{{ total_gallery_items }}</p>
+                            </div>
+                            <span class="cc-stat-icon bg-soft-warning text-warning"><i class="ri-gallery-line" aria-hidden="true"></i></span>
+                        </div>
+                        <a class="cc-stat-link text-warning" href="{% url 'content_creator_photo_gallery' %}">
+                            Open gallery <i class="ri-arrow-right-line" aria-hidden="true"></i>
+                        </a>
+                    </article>
+                </div>
+            </section>
+
+            <div class="row g-4">
+                <div class="col-12 col-xl-8">
+                    <section class="cc-panel">
+                        <div class="cc-panel-header">
+                            <div>
+                                <h2 class="cc-panel-title">Recent updates</h2>
+                                <p class="cc-panel-subtitle">A quick look at the latest school content.</p>
+                            </div>
+                            <span class="badge rounded-pill bg-soft-primary text-primary px-3 py-2">
+                                {{ recent_updates_count }} items
+                            </span>
+                        </div>
+                        <div class="cc-panel-body">
+                            <div class="row g-4">
+                                <div class="col-12 col-md-6">
+                                    <h3 class="cc-section-label">Notices &amp; news</h3>
+                                    {% for notice in recent_notices %}
+                                    <div class="cc-update">
+                                        <span class="cc-update-icon"><i class="ri-file-list-3-line" aria-hidden="true"></i></span>
+                                        <div class="cc-update-content">
+                                            <p class="cc-update-title">{{ notice.title|default:"Untitled notice" }}</p>
+                                            <span class="cc-update-meta">{{ notice.get_category_display }}{% if notice.publish_date %} · {{ notice.publish_date|date:"M j, Y" }}{% endif %}</span>
+                                        </div>
+                                    </div>
+                                    {% empty %}
+                                    <div class="cc-empty"><i class="ri-inbox-line" aria-hidden="true"></i> No notices or news yet.</div>
+                                    {% endfor %}
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <h3 class="cc-section-label">School events</h3>
+                                    {% for activity in recent_activities %}
+                                    <div class="cc-update">
+                                        <span class="cc-update-icon"><i class="ri-calendar-event-line" aria-hidden="true"></i></span>
+                                        <div class="cc-update-content">
+                                            <p class="cc-update-title">{{ activity.title }}</p>
+                                            <span class="cc-update-meta">{{ activity.create_date|date:"M j, Y" }}</span>
+                                        </div>
+                                    </div>
+                                    {% empty %}
+                                    <div class="cc-empty"><i class="ri-calendar-line" aria-hidden="true"></i> No school events yet.</div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="col-12 col-xl-4">
+                    <section class="cc-panel mb-4">
+                        <div class="cc-panel-header">
+                            <div>
+                                <h2 class="cc-panel-title">Quick actions</h2>
+                                <p class="cc-panel-subtitle">Jump straight to a content area.</p>
+                            </div>
+                            <i class="ri-flashlight-line text-warning fs-4" aria-hidden="true"></i>
+                        </div>
+                        <div class="cc-panel-body pt-2">
+                            <a class="cc-action-link" href="{% url 'content_creator_notice_list' %}">
+                                <span class="cc-action-icon"><i class="ri-file-add-line" aria-hidden="true"></i></span>
+                                <span>Notice board</span>
+                                <i class="cc-action-arrow ri-arrow-right-s-line" aria-hidden="true"></i>
+                            </a>
+                            <a class="cc-action-link" href="{% url 'content_creator_event_school' %}">
+                                <span class="cc-action-icon"><i class="ri-calendar-event-line" aria-hidden="true"></i></span>
+                                <span>School events</span>
+                                <i class="cc-action-arrow ri-arrow-right-s-line" aria-hidden="true"></i>
+                            </a>
+                            <a class="cc-action-link" href="{% url 'content_creator_crousel' %}">
+                                <span class="cc-action-icon"><i class="ri-image-add-line" aria-hidden="true"></i></span>
+                                <span>Website banners</span>
+                                <i class="cc-action-arrow ri-arrow-right-s-line" aria-hidden="true"></i>
+                            </a>
+                            <a class="cc-action-link" href="{% url 'content_creator_student_enquiry_list' %}">
+                                <span class="cc-action-icon"><i class="ri-question-answer-line" aria-hidden="true"></i></span>
+                                <span>Student enquiries</span>
+                                <i class="cc-action-arrow ri-arrow-right-s-line" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </section>
+
+                    <aside class="cc-tip">
+                        <strong><i class="ri-lightbulb-flash-line me-1" aria-hidden="true"></i> Keep your website fresh</strong>
+                        Add current notices, event updates, and gallery photos so families can find the latest school information.
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

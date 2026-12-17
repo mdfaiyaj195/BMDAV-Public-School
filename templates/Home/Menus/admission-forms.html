@@ -1,0 +1,72 @@
+{% extends 'Home/Base.html' %}
+{% load static %}
+
+{% block title %}Admission Forms | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/admission-resources.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="admission-resource-page">
+    <div class="admission-resource-container">
+        <nav class="admission-resource-breadcrumb" aria-label="Breadcrumb">
+            <a href="{% url 'index' %}">Home</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <a href="{% url 'admissions' %}">Admissions</a>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            <span>Admission Forms</span>
+        </nav>
+
+        <section class="admission-resource-hero">
+            <div class="admission-resource-hero-copy">
+                <span class="admission-resource-eyebrow">APPLICATION DOCUMENTS</span>
+                <h1>Admission <span>Forms</span></h1>
+                <p>Open or download the official admission form and follow the instructions provided by the school. Please use the form published for the applicable admission session.</p>
+            </div>
+            <div class="admission-resource-hero-icon" aria-hidden="true">
+                <i class="fa-solid fa-file-signature"></i>
+            </div>
+        </section>
+
+        <section class="admission-document-card" aria-labelledby="admission-form-title">
+            <div class="admission-document-icon" aria-hidden="true">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <div class="admission-document-copy">
+                <span class="admission-resource-eyebrow">OFFICIAL SCHOOL DOCUMENT</span>
+                <h2 id="admission-form-title">Admission application form</h2>
+                {% if admission_documents and admission_documents.admission_form %}
+                <p>Open the form to review it, or download a copy to complete and submit as instructed by the school.</p>
+                <div class="admission-document-actions">
+                    <a class="admission-resource-button" href="{{ admission_documents.admission_form.url }}" target="_blank" rel="noopener">
+                        Open admission form
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    <a class="admission-resource-download" href="{{ admission_documents.admission_form.url }}" download>
+                        Download form
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    </a>
+                </div>
+                {% else %}
+                <p class="admission-document-pending">The official admission form has not been uploaded yet. Please contact the school office for the current form and submission instructions.</p>
+                <a class="admission-resource-button" href="{% url 'contact' %}">
+                    Contact the school
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                {% endif %}
+            </div>
+        </section>
+
+        <aside class="admission-resource-note">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <p>Check that you have the latest form before submitting. The school office can guide you about required documents and submission timelines.</p>
+        </aside>
+
+        <a class="admission-resource-back" href="{% url 'admissions' %}">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            Back to admission overview
+        </a>
+    </div>
+</main>
+{% endblock %}

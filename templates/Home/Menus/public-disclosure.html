@@ -10,228 +10,166 @@
 
 {% block content %}
 <main class="pd-page">
-
-    <!-- INTRO -->
-    <section class="pd-intro">
-        <div class="pd-container">
-
-            <div class="pd-intro-content">
-                <span class="pd-section-label">OUR COMMITMENT</span>
-
-                <h2>Committed to <span>Transparency</span></h2>
-
+    <section class="pd-hero">
+        <div class="pd-container pd-hero-grid">
+            <div class="pd-hero-copy">
+                <nav class="pd-breadcrumb" aria-label="Breadcrumb">
+                    <a href="{% url 'index' %}">Home</a>
+                    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    <span>Mandatory Public Disclosure</span>
+                </nav>
+                <span class="pd-eyebrow">Transparency &amp; Accountability</span>
+                <h1>Mandatory Public <span>Disclosure</span></h1>
                 <p>
-                    B.M. DAV Public School strives to make relevant school
-                    information and applicable documents accessible
-                    to families and the wider community. This section
-                    provides an organised overview of school particulars,
-                    academic information, facilities, certificates
-                    and important records.
+                    Access essential school information, certificates and official
+                    records maintained for the benefit of parents, students and the community.
                 </p>
+            </div>
+            <div class="pd-hero-mark" aria-hidden="true">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+        </div>
+    </section>
 
-                <a href="{% url 'contact' %}" class="pd-inline-link">
+    <nav class="pd-jump-nav" aria-label="Public disclosure sections">
+        <div class="pd-container">
+            <a href="#official-documents"><i class="fa-solid fa-file-lines"></i>Official Documents</a>
+            <a href="#disclosure-information"><i class="fa-solid fa-circle-info"></i>Information Categories</a>
+            <a href="#document-help"><i class="fa-solid fa-headset"></i>Document Assistance</a>
+        </div>
+    </nav>
+
+    <section class="pd-documents-section" id="official-documents">
+        <div class="pd-container">
+            <div class="pd-section-heading">
+                <div>
+                    <span class="pd-eyebrow pd-eyebrow-dark">Available Records</span>
+                    <h2>Official <span>Documents</span></h2>
+                </div>
+                <p>Open the verified school records below in a new tab or download them for reference.</p>
+            </div>
+
+            <div class="pd-document-grid">
+                <article class="pd-document-card">
+                    <div class="pd-document-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    <div class="pd-document-content">
+                        <span>Financial Information</span>
+                        <h3>Fee Structure</h3>
+                        <p>Class-wise school fee structure.</p>
+                    </div>
+                    <a href="{% static 'Documents/Fee_Structure.pdf' %}" target="_blank" rel="noopener"
+                       aria-label="Open Fee Structure PDF">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <article class="pd-document-card">
+                    <div class="pd-document-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="pd-document-content">
+                        <span>Personnel Records</span>
+                        <h3>Staff Details</h3>
+                        <p>Information regarding school staff and appointments.</p>
+                    </div>
+                    <a href="{% static 'Documents/Staff_Details.pdf' %}" target="_blank" rel="noopener"
+                       aria-label="Open Staff Details PDF">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <article class="pd-document-card">
+                    <div class="pd-document-icon"><i class="fa-solid fa-file-circle-check"></i></div>
+                    <div class="pd-document-content">
+                        <span>Recognition &amp; Compliance</span>
+                        <h3>RTE Recognition Certificate</h3>
+                        <p>RTE recognition certificate for the school.</p>
+                    </div>
+                    <a href="{% static 'Documents/RTE_Recognition_Certificate.pdf' %}" target="_blank" rel="noopener"
+                       aria-label="Open RTE Recognition Certificate PDF">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <article class="pd-document-card">
+                    <div class="pd-document-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <div class="pd-document-content">
+                        <span>Property Records</span>
+                        <h3>Lease &amp; Rental Agreement</h3>
+                        <p>Agreement relating to the school premises.</p>
+                    </div>
+                    <a href="{% static 'Documents/Lease_Rental_Agreement.pdf' %}" target="_blank" rel="noopener"
+                       aria-label="Open Lease and Rental Agreement PDF">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="pd-information-section" id="disclosure-information">
+        <div class="pd-container">
+            <div class="pd-section-heading pd-section-heading-centered">
+                <div>
+                    <span class="pd-eyebrow pd-eyebrow-dark">Disclosure Framework</span>
+                    <h2>Information <span>Categories</span></h2>
+                </div>
+                <p>A structured overview of the information commonly included in mandatory school disclosure.</p>
+            </div>
+
+            <div class="pd-category-grid">
+                <article class="pd-category-card">
+                    <span>01</span>
+                    <i class="fa-solid fa-school"></i>
+                    <h3>General School Information</h3>
+                    <p>School profile, affiliation, contact details and general particulars.</p>
+                </article>
+                <article class="pd-category-card">
+                    <span>02</span>
+                    <i class="fa-solid fa-award"></i>
+                    <h3>Documents &amp; Certificates</h3>
+                    <p>Recognition, approvals and applicable official certificates.</p>
+                </article>
+                <article class="pd-category-card">
+                    <span>03</span>
+                    <i class="fa-solid fa-book-open"></i>
+                    <h3>Academic Information</h3>
+                    <p>Curriculum, academic structure and learning resources.</p>
+                </article>
+                <article class="pd-category-card">
+                    <span>04</span>
+                    <i class="fa-solid fa-coins"></i>
+                    <h3>Fees &amp; Staff</h3>
+                    <p>Applicable fee information and personnel records.</p>
+                </article>
+                <article class="pd-category-card">
+                    <span>05</span>
+                    <i class="fa-solid fa-building"></i>
+                    <h3>Infrastructure</h3>
+                    <p>Campus facilities, classrooms and learning infrastructure.</p>
+                </article>
+                <article class="pd-category-card">
+                    <span>06</span>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Safety &amp; Compliance</h3>
+                    <p>Safety-related documents and applicable compliance records.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="pd-help-section" id="document-help">
+        <div class="pd-container">
+            <div class="pd-help-banner">
+                <div>
+                    <span>Information &amp; Assistance</span>
+                    <h2>Need help locating an official document?</h2>
+                    <p>Contact the school office for document, disclosure or administrative assistance.</p>
+                </div>
+                <a href="{% url 'contact' %}">
                     Contact the School Office
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
-
-            <div class="pd-intro-visual">
-                <div class="pd-intro-icon">
-                    <i class="fa-solid fa-landmark"></i>
-                </div>
-                <span>OPEN INFORMATION</span>
-                <strong>Responsible Education</strong>
-            </div>
-
         </div>
     </section>
-
-    <!-- DISCLOSURE NAVIGATION -->
-    <section class="pd-categories-section" id="pd-documents">
-        <div class="pd-container">
-
-            <div class="pd-section-heading">
-                <div>
-                    <span class="pd-section-label">SCHOOL DOCUMENTATION</span>
-                    <h2>Public Disclosure <span>Sections</span></h2>
-                </div>
-
-                <p>
-                    Explore school particulars, certificates,
-                    academic records and other relevant information
-                    through the categories below.
-                </p>
-            </div>
-
-            <div class="pd-grid">
-
-                <!-- 01 -->
-                <a href="#pd-general" class="pd-card">
-                    <div class="pd-card-icon pd-icon-blue">
-                        <i class="fa-solid fa-school"></i>
-                    </div>
-                    <span class="pd-card-number">01</span>
-                    <h3>General School Information</h3>
-                    <p>
-                        School profile, particulars, contact details
-                        and general school information.
-                    </p>
-                    <span class="pd-card-link">
-                        View Information
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- 02 -->
-                <a href="#pd-certificates" class="pd-card">
-                    <div class="pd-card-icon pd-icon-gold">
-                        <i class="fa-solid fa-file-circle-check"></i>
-                    </div>
-                    <span class="pd-card-number">02</span>
-                    <h3>Documents and Certificates</h3>
-                    <p>
-                        Relevant official school documents
-                        and applicable certificates.
-                    </p>
-                    <span class="pd-card-link">
-                        View Documents
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- 03 -->
-                <a href="#pd-academic" class="pd-card">
-                    <div class="pd-card-icon pd-icon-blue">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <span class="pd-card-number">03</span>
-                    <h3>Academic Information</h3>
-                    <p>
-                        Curriculum, classes, academic resources
-                        and teaching information.
-                    </p>
-                    <span class="pd-card-link">
-                        Academic Details
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- 04 -->
-                <a href="#pd-fees" class="pd-card">
-                    <div class="pd-card-icon pd-icon-gold">
-                        <i class="fa-solid fa-indian-rupee-sign"></i>
-                    </div>
-                    <span class="pd-card-number">04</span>
-                    <h3>Fee Structure</h3>
-                    <p>
-                        Information regarding school fees
-                        and applicable payment details.
-                    </p>
-                    <span class="pd-card-link">
-                        Fee Information
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- 05 -->
-                <a href="#pd-staff" class="pd-card">
-                    <div class="pd-card-icon pd-icon-blue">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <span class="pd-card-number">05</span>
-                    <h3>Staff Details</h3>
-                    <p>
-                        School personnel, professional roles
-                        and applicable staff information.
-                    </p>
-                    <span class="pd-card-link">
-                        View Staff Information
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- 06 -->
-                <a href="#pd-infrastructure" class="pd-card">
-                    <div class="pd-card-icon pd-icon-gold">
-                        <i class="fa-solid fa-building"></i>
-                    </div>
-                    <span class="pd-card-number">06</span>
-                    <h3>Infrastructure Details</h3>
-                    <p>
-                        Campus, facilities, learning spaces
-                        and school infrastructure.
-                    </p>
-                    <span class="pd-card-link">
-                        Explore Facilities
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- 07 -->
-                <a href="#pd-safety" class="pd-card">
-                    <div class="pd-card-icon pd-icon-blue">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <span class="pd-card-number">07</span>
-                    <h3>Safety and Other Applicable Certificates</h3>
-                    <p>
-                        Relevant safety, compliance and
-                        applicable certification records.
-                    </p>
-                    <span class="pd-card-link">
-                        Safety Information
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-                <!-- 08 -->
-                <a href="#pd-downloads" class="pd-card pd-card-wide">
-                    <div class="pd-card-icon pd-icon-gold">
-                        <i class="fa-solid fa-file-pdf"></i>
-                    </div>
-                    <span class="pd-card-number">08</span>
-                    <h3>Downloadable PDF Documents</h3>
-                    <p>
-                        Official disclosure documents, reports
-                        and relevant downloadable records.
-                    </p>
-                    <span class="pd-card-link">
-                        Browse Documents
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </span>
-                </a>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="pd-contact-section">
-        <div class="pd-container">
-            <div class="pd-contact-banner">
-
-                <div class="pd-contact-text">
-                    <span>INFORMATION & ASSISTANCE</span>
-                    <h2>Need an Official Document?</h2>
-                    <p>
-                        Contact the school office for assistance
-                        with school records, certificates,
-                        disclosures and other information.
-                    </p>
-
-                    <a href="{% url 'contact' %}" class="pd-contact-btn">
-                        Contact School Office
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-
-                <div class="pd-contact-visual">
-                    <i class="fa-solid fa-file-signature"></i>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
 </main>
 {% endblock %}

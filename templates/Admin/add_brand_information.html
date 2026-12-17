@@ -37,56 +37,56 @@
                                 <div class="row pt-2">
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>Brand Name</label>
-                                        <input type="text" required class="form-control form-control-sm" placeholder="Enter Brand Name" name="brand_name">
+                                        <input type="text" required class="form-control form-control-sm" placeholder="Enter Brand Name" name="brand_name" value="{{ brand_info.brand_name|default:'' }}">
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>About Brand</label>
-                                        <textarea required class="form-control form-control-sm" placeholder="Enter Brand Details" name="about_brand"></textarea>
+                                        <textarea required class="form-control form-control-sm" placeholder="Enter Brand Details" name="about_brand">{{ brand_info.about_brand|default:'' }}</textarea>
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>Email id</label>
-                                        <input type="email" required class="form-control form-control-sm" placeholder="Enter Email" name="email">
+                                        <input type="email" required class="form-control form-control-sm" placeholder="Enter Email" name="email" value="{{ brand_info.email|default:'' }}">
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>Primary Phone</label>
-                                        <input type="text" required class="form-control form-control-sm" placeholder="Enter Primary Phone" name="primary_phone">
+                                        <input type="text" required class="form-control form-control-sm" placeholder="Enter Primary Phone" name="primary_phone" value="{{ brand_info.primary_phone|default:'' }}">
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>Secondary Phone</label>
-                                        <input type="text" class="form-control form-control-sm" placeholder="Enter Secondary Phone" name="secondary_phone">
+                                        <input type="text" class="form-control form-control-sm" placeholder="Enter Secondary Phone" name="secondary_phone" value="{{ brand_info.secondary_phone|default:'' }}">
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>Address</label>
-                                        <textarea required class="form-control form-control-sm" placeholder="Enter Address" name="address"></textarea>
+                                        <textarea required class="form-control form-control-sm" placeholder="Enter Address" name="address">{{ brand_info.address|default:'' }}</textarea>
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>Facebook Link</label>
-                                        <input type="text" class="form-control form-control-sm" placeholder="Enter Facebook URL" name="fb_link">
+                                        <input type="text" class="form-control form-control-sm" placeholder="Enter Facebook URL" name="fb_link" value="{{ brand_info.fb_link|default:'' }}">
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>YouTube Link</label>
-                                        <input type="text" class="form-control form-control-sm" placeholder="Enter YouTube URL" name="yt_link">
+                                        <input type="text" class="form-control form-control-sm" placeholder="Enter YouTube URL" name="yt_link" value="{{ brand_info.yt_link|default:'' }}">
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>Instagram Link</label>
-                                        <input type="text" class="form-control form-control-sm" placeholder="Enter Instagram URL" name="inst_link">
+                                        <input type="text" class="form-control form-control-sm" placeholder="Enter Instagram URL" name="inst_link" value="{{ brand_info.inst_link|default:'' }}">
                                     </div>
 
                                     <div class="col-lg-6 col-md-6 col-12 mb-4">
                                         <label>Twitter Link</label>
-                                        <input type="text" class="form-control form-control-sm" placeholder="Enter Twitter URL" name="twitter_link">
+                                        <input type="text" class="form-control form-control-sm" placeholder="Enter Twitter URL" name="twitter_link" value="{{ brand_info.twitter_link|default:'' }}">
                                     </div>
 
                                     <div class="col-lg-12 col-md-12 col-12 mb-4">
-                                        <button type="submit" style="float: right; margin-right: 20px;" class="btn btn-info">Submit</button>
+                                        <button type="submit" style="float: right; margin-right: 20px;" class="btn btn-info">{% if brand_info %} Update {% else %} Submit {% endif %}</button>
                                     </div>
                                 </div>
                             </form>

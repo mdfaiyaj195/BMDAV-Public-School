@@ -1,0 +1,176 @@
+{% extends 'Home/Base.html' %}
+{% load static %}
+
+{% block title %}School Fee and Fee Regulations | B.M. DAV Public School{% endblock %}
+
+{% block page_styles %}
+<link rel="stylesheet" href="{% static 'css/school-pages.css' %}">
+<link rel="stylesheet" href="{% static 'css/fee-structure.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="fee-structure-page">
+    <div class="fee-structure-container">
+        <header class="fee-structure-heading">
+            <h1>School Fee and Fee Regulations</h1>
+        </header>
+
+        <section class="fee-summary-grid" aria-label="School and admission fees">
+            <article class="fee-summary-card">
+                <h2>School Fee for 2027-2028</h2>
+                <div class="fee-summary-row">
+                    <span>From Nursery to Class 3rd</span>
+                    <strong>1000/- <small>per month</small></strong>
+                </div>
+                <div class="fee-summary-row">
+                    <span>From Class 4th to 8th</span>
+                    <strong>1500/- <small>per month</small></strong>
+                </div>
+            </article>
+
+            <article class="fee-summary-card">
+                <h2>Admission Fee for 2027-28</h2>
+                <div class="fee-summary-row">
+                    <span>Nursery to UKG</span>
+                    <strong>2000/-</strong>
+                </div>
+                <div class="fee-summary-row">
+                    <span>Class 1st to 4th (Boys)</span>
+                    <strong>2000/-</strong>
+                </div>
+                <div class="fee-summary-row">
+                    <span>Class 5th to 8th (Boys)</span>
+                    <strong>Free</strong>
+                </div>
+                <div class="fee-summary-row">
+                    <span>Class 1st to 8th (Girls)</span>
+                    <strong>Free</strong>
+                </div>
+            </article>
+        </section>
+
+        <section class="fee-regulations" aria-labelledby="fee-regulations-title">
+            <h2 class="fee-section-title" id="fee-regulations-title">Fee Regulations (Session 2027-28)</h2>
+            <p class="fee-regulations-intro">School fee and other charges are announced before the commencement of the Academic Session. The fee is to be paid Monthly / Quarterly / Half-Yearly / Yearly as per the schedule given below.</p>
+
+            <div class="fee-schedules-grid">
+                <section class="fee-schedule-card" aria-labelledby="monthly-fee-title">
+                    <h3 id="monthly-fee-title"><span>1.</span> Monthly Fee</h3>
+                    <p class="fee-schedule-note">All dues are to be deposited by the 20th of the payable month. Late fine for defaulters:</p>
+                    <div class="fee-table-wrap">
+                        <table class="fee-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Month</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Late Fine Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>First Month</td>
+                                    <td>21st to the last day of the month</td>
+                                    <td>&#8377; 50</td>
+                                </tr>
+                                <tr>
+                                    <td>Second Month</td>
+                                    <td>Up to 20th</td>
+                                    <td>&#8377; 100</td>
+                                </tr>
+                                <tr>
+                                    <td>Second Month</td>
+                                    <td>21st to the last day of the month</td>
+                                    <td>&#8377; 150</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="fee-schedule-card" aria-labelledby="quarterly-fee-title">
+                    <h3 id="quarterly-fee-title"><span>2.</span> Quarterly Fee</h3>
+                    <div class="fee-table-wrap">
+                        <table class="fee-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. No.</th>
+                                    <th scope="col">Fee for the Months Of</th>
+                                    <th scope="col">Last Date of Payment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1.</td><td>April, May &amp; June</td><td>20th April 2027</td></tr>
+                                <tr><td>2.</td><td>July, August &amp; September</td><td>20th July 2027</td></tr>
+                                <tr><td>3.</td><td>October, November &amp; December</td><td>20th October 2027</td></tr>
+                                <tr><td>4.</td><td>January, February &amp; March</td><td>20th January 2028</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="fee-schedule-card" aria-labelledby="half-yearly-fee-title">
+                    <h3 id="half-yearly-fee-title"><span>3.</span> Half-Yearly Fee</h3>
+                    <div class="fee-table-wrap">
+                        <table class="fee-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. No.</th>
+                                    <th scope="col">For the Months Of</th>
+                                    <th scope="col">Last Date of Payment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1.</td><td>April to September 2027</td><td>20th April 2027</td></tr>
+                                <tr><td>2.</td><td>October 2027 to March 2028</td><td>20th October 2027</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="fee-schedule-card" aria-labelledby="yearly-fee-title">
+                    <h3 id="yearly-fee-title"><span>4.</span> Yearly Fee</h3>
+                    <div class="fee-table-wrap">
+                        <table class="fee-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">S. No.</th>
+                                    <th scope="col">Session Period</th>
+                                    <th scope="col">Last Date of Payment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1.</td><td>April 2027 &ndash; March 2028</td><td>20th April 2027</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section class="fee-policies-grid" aria-label="Fee policies">
+            <article class="fee-policy-card">
+                <h2>Re-admission Policy</h2>
+                <p>If the parents wish to seek re-admission of their ward, the same will depend on the availability of seat and at the sole discretion of school management. If the admission is allowed, the child will be treated as a new admission and supposed to pay the new admission fee along with due charges.</p>
+            </article>
+            <article class="fee-policy-card">
+                <h2>Clearance of Dues</h2>
+                <p>Issue of Report Card, School Leaving Certificate and promotion of the students to the next class are subject to clearance of all dues.</p>
+            </article>
+        </section>
+
+        <section class="fee-document-section" aria-labelledby="fee-document-title">
+            <h2 id="fee-document-title">Fee Structure Document</h2>
+            {% if admission_documents and admission_documents.fee_structure %}
+            <p>Open or download the published fee structure PDF.</p>
+            <div class="fee-document-actions">
+                <a href="{{ admission_documents.fee_structure.url }}" target="_blank" rel="noopener">Open fee structure</a>
+                <a href="{{ admission_documents.fee_structure.url }}" download>Download PDF</a>
+            </div>
+            {% else %}
+            <p>The official fee structure document has not been uploaded yet. The 2027-2028 fee details are shown above; contact the school for current updates.</p>
+            <a href="{% url 'contact' %}">Contact the school</a>
+            {% endif %}
+        </section>
+    </div>
+</main>
+{% endblock %}

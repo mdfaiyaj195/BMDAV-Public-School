@@ -1,0 +1,45 @@
+:is(.content-creator-theme, .admin-theme) .app-menu.navbar-menu {
+    background: linear-gradient(180deg, #071b3a 0%, #102a56 56%, #1646a0 100%) !important;
+    border-right: 1px solid #d8b45a;
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .navbar-brand-box {
+    background: transparent !important;
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .logo-lg > span,
+:is(.content-creator-theme, .admin-theme) .app-menu .logo-sm > span,
+:is(.content-creator-theme, .admin-theme) .app-menu .logo-sm > i {
+    color: #ffffff !important;
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .navbar-nav .menu-title {
+    color: #d8b45a !important;
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, .86) !important;
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .navbar-nav .nav-link i {
+    color: #d8b45a !important;
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, .1);
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .navbar-nav .nav-link:hover i {
+    color: #ffffff !important;
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .navbar-nav .nav-link.active {
+    color: #071b3a !important;
+    background-color: #d8b45a;
+}
+
+:is(.content-creator-theme, .admin-theme) .app-menu .navbar-nav .nav-link.active i {
+    color: #071b3a !important;
+}

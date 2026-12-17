@@ -1,0 +1,238 @@
+.admission-procedure-page {
+    padding: 22px 20px 48px;
+    color: #27364a;
+    background: #f6f8fb;
+}
+
+.admission-procedure-container {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+}
+
+.admission-procedure-heading {
+    margin-bottom: 22px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #d5ad53;
+}
+
+.admission-procedure-heading h1 {
+    margin: 0;
+    color: #10264b;
+    font-size: clamp(1.65rem, 3vw, 2rem);
+    font-weight: 750;
+}
+
+.admission-timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-top: 21px;
+}
+
+.admission-timeline::before {
+    position: absolute;
+    top: 21px;
+    right: 8%;
+    left: 8%;
+    border-top: 2px dashed #d5ad53;
+    content: "";
+}
+
+.admission-step {
+    position: relative;
+    min-width: 0;
+    padding: 29px 16px 16px;
+    border: 1px solid #d5ad53;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(28, 48, 77, .05);
+}
+
+.admission-step-number {
+    position: absolute;
+    top: -21px;
+    left: 50%;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    transform: translateX(-50%);
+    border: 4px solid #fff;
+    border-radius: 50%;
+    color: #fff;
+    background: #174a91;
+    box-shadow: 0 0 0 2px #d5ad53;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.admission-step h2 {
+    margin: 0 0 8px;
+    color: #10264b;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.admission-step p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.55;
+}
+
+.admission-details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, .8fr);
+    gap: 18px;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.admission-eligibility,
+.admission-documents,
+.admission-cancellation {
+    border: 1px solid #d5ad53;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(28, 48, 77, .05);
+}
+
+.admission-eligibility,
+.admission-documents,
+.admission-cancellation {
+    padding: 16px;
+}
+
+.admission-section-title {
+    margin: 0 0 12px;
+    padding: 10px 12px;
+    border: 0;
+    border-left: 5px solid #d5ad53;
+    border-radius: 5px;
+    color: #fff;
+    background: #10264b;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.admission-eligibility-list {
+    margin: 0;
+    padding-left: 26px;
+}
+
+.admission-eligibility-list li {
+    padding: 5px 2px;
+    border-bottom: 1px solid #e8edf3;
+    font-size: .92rem;
+    line-height: 1.48;
+}
+
+.admission-eligibility-list li:last-child {
+    border-bottom: 0;
+}
+
+.admission-eligibility-list li::marker,
+.admission-cancellation-list li::marker {
+    color: #c9a44c;
+    font-weight: 700;
+}
+
+.admission-documents-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admission-documents-list li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 2px;
+    border-bottom: 1px solid #e8edf3;
+    font-size: .95rem;
+}
+
+.admission-documents-list li:last-child {
+    border-bottom: 0;
+}
+
+.admission-documents-list i {
+    color: #174a91;
+}
+
+.admission-documents-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-left: 3px solid #d5ad53;
+    color: #174a91;
+    background: #fff9eb;
+    font-size: .88rem;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.admission-cancellation > p {
+    margin: 0 0 8px;
+    font-size: .92rem;
+    line-height: 1.5;
+}
+
+.admission-cancellation-list {
+    columns: 2;
+    column-gap: 36px;
+    margin: 0;
+    padding-left: 26px;
+}
+
+.admission-cancellation-list li {
+    break-inside: avoid;
+    padding: 5px 2px;
+    font-size: .92rem;
+    line-height: 1.48;
+}
+
+@media (max-width: 900px) {
+    .admission-timeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 30px;
+    }
+
+    .admission-timeline::before {
+        display: none;
+    }
+
+    .admission-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .admission-procedure-page {
+        padding: 18px 14px 36px;
+    }
+
+    .admission-procedure-heading {
+        margin-bottom: 19px;
+    }
+
+    .admission-timeline {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .admission-eligibility,
+    .admission-documents,
+    .admission-cancellation {
+        padding: 12px;
+    }
+
+    .admission-cancellation-list {
+        columns: 1;
+    }
+}

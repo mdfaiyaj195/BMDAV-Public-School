@@ -1,0 +1,79 @@
+{% extends "Content_creator/Base.html" %}
+{% load static %}
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% if messages %}
+    {% for message in messages %}
+    <script>
+        Swal.fire({
+            text: "{{ message|escapejs }}",
+            icon: "{% if message.tags == 'success' %}success{% else %}error{% endif %}"
+        });
+    </script>
+    {% endfor %}
+{% endif %}
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="row gx-5 gx-xl-10">
+                <div class="col-lg-12">
+                    <div class="card card-flush mb-5" style="padding:10px; box-shadow:0 4px 4px gray;">
+                        <div class="row">
+                            <div class="col-12">
+                                <a href="{% url 'content_creator_school_message_list' %}">
+                                    <i class="fa fa-backward" aria-hidden="true"></i> Back to School Messages
+                                </a>
+                            </div>
+                        </div>
+
+                        <h5 class="my-2 bg-success text-white p-2">Edit School Message</h5>
+
+                        <form action="{% url 'content_creator_edit_school_message' school_message.id %}"
+                              method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="row pt-2">
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="message_name">Name</label>
+                                    <input type="text" id="message_name" name="name"
+                                           class="form-control" value="{{ school_message.name }}" required>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="message_role">Message For</label>
+                                    <select id="message_role" name="role" class="form-select" required>
+                                        {% for role_value, role_label in role_choices %}
+                                        <option value="{{ role_value }}" {% if school_message.role == role_value %}selected{% endif %}>
+                                            {{ role_label }}
+                                        </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-12 mb-3">
+                                    <label for="message_text">Message</label>
+                                    <textarea id="message_text" name="message" rows="4"
+                                              class="form-control" required>{{ school_message.message }}</textarea>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-12 mb-3">
+                                    <label for="message_image">Replace Image (optional)</label>
+                                    <input type="file" id="message_image" name="image"
+                                           class="form-control" accept="image/*">
+                                    {% if school_message.image %}
+                                    <img src="{{ school_message.image.url }}" alt="Current school message image"
+                                         class="mt-2" style="width:100px;height:auto;">
+                                    {% endif %}
+                                </div>
+                                <div class="col-12 mb-3 text-end">
+                                    <button type="submit" class="btn btn-success">Update Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

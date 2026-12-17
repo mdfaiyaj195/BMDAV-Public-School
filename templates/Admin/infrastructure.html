@@ -1,0 +1,299 @@
+
+{% extends "Admin/Base.html" %}
+{% load static %}
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+    <script>
+        Swal.fire({
+            icon: "{% if message.tags == 'success' %}success{% else %}error{% endif %}",
+            text: "{{ message|escapejs }}"
+        });
+    </script>
+    {% endfor %}
+{% endif %}
+
+<div class="main-content">
+    <div class="page-content">
+        <div class="container-fluid">
+            <div class="row gx-5 gx-xl-10">
+                <div class="col-lg-12 col-md-12 col-12">
+                    <div class="card card-flush mb-5" style="padding:10px; box-shadow:0px 4px 4px gray;">
+
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 col-12">
+                                <a href="javascript:history.back()">
+                                    <i class="fa fa-backward"></i> Back
+                                </a>
+                            </div>
+                            <div class="col-lg-6 col-md-6 col-12">
+                                <button type="button" data-bs-toggle="modal" data-bs-target="#addInfrastructureModal" class="btn btn-info" style="float:right; margin-right:20px;">ADD</button>
+                            </div>
+                        </div>
+
+                        <h5 class="my-2 bg-success text-white p-2">Infrastructure Information</h5>
+
+                        <div class="row pt-2">
+                            <div class="col-lg-12 col-md-12 col-12">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>S.No.</th>
+                                                <th>Category</th>
+                                                <th>Image</th>
+                                                <th>Description</th>
+                                                <th>Details</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            {% for infrastructure in infrastructure_list %}
+                                            <tr>
+                                                <td>{{ forloop.counter }}</td>
+                                                <td>{{ infrastructure.category }}</td>
+                                                <td>
+                                                    {% if infrastructure.image %}
+                                                    <img src="{{ infrastructure.image.url }}" alt="Infrastructure Image" style="width:100px; height:70px; object-fit:cover;">
+                                                    {% else %}
+                                                    No Image
+                                                    {% endif %}
+                                                </td>
+                                                <td>{{ infrastructure.description|truncatewords:15 }}</td>
+                                                <td>
+                                                    <button type="button" class="btn btn-sm btn-primary view-details" data-details="{{ infrastructure.details|escape }}" data-bs-toggle="modal" data-bs-target="#viewDetailsModal">
+                                                        View Details
+                                                    </button>
+                                                </td>
+                                                <td>
+                                                    <a href="{% url 'edit_infrastructure' infrastructure.id %}" class="btn btn-sm btn-warning">
+                                                        Edit
+                                                    </a>
+                                                    <form action="{% url 'delete_infrastructure' infrastructure.id %}" method="post" class="d-inline delete-infrastructure-form">
+                                                        {% csrf_token %}
+                                                        <button type="button" class="btn btn-sm btn-danger delete-btn" aria-label="Delete {{ infrastructure.category }}">
+                                                            <i class="fa fa-trash-o" aria-hidden="true"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                            {% empty %}
+                                            <tr>
+                                                <td colspan="6" class="text-center">No infrastructure has been added yet.</td>
+                                            </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Add Infrastructure Modal -->
+                    <div class="modal fade" id="addInfrastructureModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+
+                                <form action="{% if editing_infrastructure %}{% url 'edit_infrastructure' editing_infrastructure.id %}{% else %}{% url 'infrastructure' %}{% endif %}" method="post" enctype="multipart/form-data" id="infrastructureForm">
+                                    {% csrf_token %}
+
+                                    <div class="modal-header bg-success">
+                                        <h5 class="modal-title text-white">{% if editing_infrastructure %}Edit Infrastructure{% else %}Add New Infrastructure{% endif %}</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+
+                                    <div class="modal-body">
+                                        <div class="row">
+
+                                            <div class="col-lg-12 mb-3">
+                                                <label class="form-label">Category</label>
+                                                {{ infrastructure_form.category }}
+                                                {% for error in infrastructure_form.category.errors %}
+                                                <div class="text-danger small">{{ error }}</div>
+                                                {% endfor %}
+                                            </div>
+
+                                            <div class="col-lg-12 mb-3">
+                                                <label class="form-label">Image{% if editing_infrastructure %} (leave blank to keep current image){% endif %}</label>
+                                                {% if editing_infrastructure and editing_infrastructure.image %}
+                                                <div class="mb-2">
+                                                    <img src="{{ editing_infrastructure.image.url }}" alt="Current {{ editing_infrastructure.category }} image" style="width:120px; height:80px; object-fit:cover;">
+                                                </div>
+                                                {% endif %}
+                                                {{ infrastructure_form.image }}
+                                                {% for error in infrastructure_form.image.errors %}
+                                                <div class="text-danger small">{{ error }}</div>
+                                                {% endfor %}
+                                            </div>
+
+                                            <div class="col-lg-12 mb-3">
+                                                <label class="form-label">Description</label>
+                                                {{ infrastructure_form.description }}
+                                                {% for error in infrastructure_form.description.errors %}
+                                                <div class="text-danger small">{{ error }}</div>
+                                                {% endfor %}
+                                            </div>
+
+                                            <div class="col-lg-12 mb-3">
+                                                <label class="form-label">Details</label>
+                                                <div id="infrastructureDetailsEditor" class="d-none" style="height:220px;"></div>
+                                                {{ infrastructure_form.details }}
+                                                {% for error in infrastructure_form.details.errors %}
+                                                <div class="text-danger small">{{ error }}</div>
+                                                {% endfor %}
+                                                <div id="infrastructureDetailsError" class="text-danger small d-none" role="alert"></div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-info">{% if editing_infrastructure %}Update{% else %}Submit{% endif %}</button>
+                                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- View Details Modal -->
+                    <div class="modal fade" id="viewDetailsModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header bg-success">
+                                    <h5 class="modal-title text-white">Infrastructure Details</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div id="infrastructureDetailsContent" style="white-space: pre-wrap;"></div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- End Modals -->
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const detailsInput = document.getElementById("infrastructureDetails");
+    const detailsEditorContainer = document.getElementById("infrastructureDetailsEditor");
+    const detailsError = document.getElementById("infrastructureDetailsError");
+    let infrastructureEditor = null;
+
+    document.getElementById("addInfrastructureModal").addEventListener("shown.bs.modal", function () {
+        if (infrastructureEditor) {
+            return;
+        }
+        if (!window.Quill) {
+            detailsError.textContent = "The rich text editor did not load. You can enter plain text instead.";
+            detailsInput.classList.remove("d-none");
+            detailsError.classList.remove("d-none");
+            return;
+        }
+
+        try {
+            const editor = new Quill(detailsEditorContainer, {
+                theme: "snow",
+                placeholder: "Enter infrastructure details",
+                modules: {
+                    toolbar: [
+                        [{ header: [1, 2, 3, false] }],
+                        ["bold", "italic", "underline", "strike"],
+                        ["blockquote", "link"],
+                        ["clean"]
+                    ]
+                }
+            });
+            if (detailsInput.value.trim()) {
+                editor.clipboard.dangerouslyPasteHTML(detailsInput.value);
+            }
+            infrastructureEditor = editor;
+            detailsEditorContainer.classList.remove("d-none");
+            detailsInput.classList.add("d-none");
+            detailsInput.removeAttribute("required");
+            infrastructureEditor.on("text-change", function () {
+                detailsInput.value = infrastructureEditor.root.innerHTML;
+                detailsError.classList.add("d-none");
+            });
+        } catch (error) {
+            console.error(error);
+            detailsInput.classList.remove("d-none");
+            detailsError.textContent = "The rich text editor could not start. You can enter plain text instead.";
+            detailsError.classList.remove("d-none");
+        }
+    });
+
+    detailsInput.addEventListener("input", function () {
+        detailsError.classList.add("d-none");
+    });
+
+    document.getElementById("infrastructureForm").addEventListener("submit", function (event) {
+        if (infrastructureEditor) {
+            detailsInput.value = infrastructureEditor.root.innerHTML;
+            if (!infrastructureEditor.getText().trim()) {
+                event.preventDefault();
+                detailsError.textContent = "Please enter infrastructure details.";
+                detailsError.classList.remove("d-none");
+                infrastructureEditor.focus();
+            }
+        } else if (!detailsInput.value.trim()) {
+            event.preventDefault();
+            detailsError.textContent = "Please enter infrastructure details.";
+            detailsError.classList.remove("d-none");
+            detailsInput.focus();
+        }
+    });
+
+    // View Details
+    document.querySelectorAll(".view-details").forEach(button => {
+        button.addEventListener("click", function () {
+            let details = this.getAttribute("data-details");
+            document.getElementById("infrastructureDetailsContent").innerHTML = details;
+        });
+    });
+
+    // Delete Confirmation
+    document.querySelectorAll(".delete-btn").forEach(button => {
+        button.addEventListener("click", function (e) {
+            const deleteForm = this.closest(".delete-infrastructure-form");
+
+            Swal.fire({
+                title: "Are you sure?",
+                text: "This action cannot be undone!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Yes, delete it!"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deleteForm.submit();
+                }
+            });
+        });
+    });
+
+});
+
+{% if show_add_infrastructure_modal %}
+document.addEventListener("DOMContentLoaded", function () {
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("addInfrastructureModal")
+    ).show();
+});
+{% endif %}
+</script>
+
+{% endblock %}

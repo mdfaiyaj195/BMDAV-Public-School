@@ -8,8 +8,32 @@
                     <a href="mailto:{{ brand.email }}"><i class="fa-solid fa-envelope"></i>{{ brand.email }}</a>
                     <span><i class="fa-solid fa-location-dot"></i>{{ brand.address }}</span>
                 </div>
-                <div class="topbar-right">
-                    <span><i class="fa-solid fa-graduation-cap"></i>Welcome to B.M. DAV Public School</span>
+                <div class="topbar-right topbar-notice-ticker">
+                    <i class="fa-solid fa-bullhorn topbar-notice-icon" aria-hidden="true"></i>
+                    <div class="topbar-notice-viewport" role="region" aria-label="Latest school notices" tabindex="0">
+                        {% if header_notices %}
+                        <div class="topbar-notice-track">
+                            <div class="topbar-notice-group">
+                                {% for notice in header_notices %}
+                                <span class="topbar-notice-item">
+                                    <span class="topbar-notice-label">NOTICE</span>
+                                    {{ notice.title|default:notice.description|striptags|truncatewords:12 }}
+                                </span>
+                                {% endfor %}
+                            </div>
+                            <div class="topbar-notice-group" aria-hidden="true">
+                                {% for notice in header_notices %}
+                                <span class="topbar-notice-item">
+                                    <span class="topbar-notice-label">NOTICE</span>
+                                    {{ notice.title|default:notice.description|striptags|truncatewords:12 }}
+                                </span>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% else %}
+                        <span class="topbar-welcome">Welcome to B.M. DAV Public School</span>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </div>
@@ -65,7 +89,7 @@
                             <i class="fa-solid fa-house"></i>Home
                         </a>
                     </li>
-                    <li class="nav-item"><a href="{% url 'about-school' %}" class="nav-link">About the School</a></li>
+                    <li class="nav-item"><a href="{% url 'about-school' %}" class="nav-link">About Us</a></li>
                     <li class="nav-item dropdown">
                         <a href="#" class="nav-link dropdown-toggle" id="leadershipMessagesMenu"
                            role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -77,8 +101,33 @@
                             <li><a class="dropdown-item" href="{% url 'principal-message' %}">Principal</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a href="{% url 'academics' %}" class="nav-link">Academics</a></li>
-                    <li class="nav-item"><a href="{% url 'admissions' %}" class="nav-link">Admissions</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="{% url 'academics' %}" class="nav-link dropdown-toggle"
+                           id="academicsMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Academics
+                        </a>
+                        <ul class="dropdown-menu school-about-menu" aria-labelledby="academicsMenu">
+                            <li><a class="dropdown-item" href="{% url 'academics' %}">Academic Overview</a></li>
+                            <li><a class="dropdown-item" href="{% url 'academic-classes' %}">Classes &amp; Subject</a></li>
+                            <li><a class="dropdown-item" href="{% url 'academic-calendar' %}">Year Planner</a></li>
+                            <li><a class="dropdown-item" href="{% url 'academic-exams' %}">Examination System</a></li>
+                            <li><a class="dropdown-item" href="{% url 'academic-results' %}">Results &amp; Achievements</a></li>
+                            <li><a class="dropdown-item" href="{% url 'academic-books' %}">Books &amp; Syllabus</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="{% url 'admissions' %}" class="nav-link dropdown-toggle"
+                           id="admissionsMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Admissions
+                        </a>
+                        <ul class="dropdown-menu school-about-menu" aria-labelledby="admissionsMenu">
+                            <li><a class="dropdown-item" href="{% url 'admissions' %}">Admission Overview</a></li>
+                            <li><a class="dropdown-item" href="{% url 'admission-process' %}">Admission Process</a></li>
+                            <li><a class="dropdown-item" href="{% url 'fee-structure' %}">Fee Structure</a></li>
+                            <li><a class="dropdown-item" href="{% url 'student-enquiry' %}">Online Admission Enquiry</a></li>
+                            <li><a class="dropdown-item" href="{% url 'admission-forms' %}">Download Admission Forms</a></li>
+                        </ul>
+                    </li>
                     <li class="nav-item"><a href="{% url 'facilities' %}" class="nav-link">Infrastructure &amp; Facilities</a></li>
                     <li class="nav-item"><a href="{% url 'student-life' %}" class="nav-link">Student Life</a></li>
                     <li class="nav-item dropdown">
@@ -92,7 +141,20 @@
                         </ul>
                     </li>
                     <li class="nav-item"><a href="{% url 'information-centre' %}" class="nav-link">Information Centre</a></li>
-                    <li class="nav-item"><a href="{% url 'public-disclosure' %}" class="nav-link">Mandatory Public Disclosure</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="{% url 'public-disclosure' %}" class="nav-link dropdown-toggle"
+                           id="publicDisclosureMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Mandatory Public Disclosure
+                        </a>
+                        <ul class="dropdown-menu school-about-menu" aria-labelledby="publicDisclosureMenu">
+                            <li><a class="dropdown-item" href="{% url 'public-disclosure' %}">Disclosure Overview</a></li>
+                            <li><a class="dropdown-item" href="{% static 'Documents/Fee_Structure.pdf' %}" target="_blank" rel="noopener">Fee Structure</a></li>
+                            <li><a class="dropdown-item" href="{% static 'Documents/Lease_Rental_Agreement.pdf' %}" target="_blank" rel="noopener">Lease &amp; Rental Agreement</a></li>
+                            <li><a class="dropdown-item" href="{% static 'Documents/RTE_Recognition_Certificate.pdf' %}" target="_blank" rel="noopener">RTE Recognition Certificate</a></li>
+                            <li><a class="dropdown-item" href="{% static 'Documents/Staff_Details.pdf' %}" target="_blank" rel="noopener">Staff Details</a></li>
+                            <li><a class="dropdown-item" href="{% static 'Documents/PROSPECTUS.pdf' %}" target="_blank" rel="noopener">Prospectus Certificate</a></li>
+                        </ul>
+                    </li>
                     <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link">Contact Us</a></li>
                 </ul>
                 <div class="mobile-login-area d-lg-none">
